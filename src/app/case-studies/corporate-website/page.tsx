@@ -53,36 +53,47 @@ export default function CorporateWebsiteCaseStudy() {
   return (
     <SiteFrame page="case-study">
       <section className="case-hero" aria-labelledby="page-title">
+        <nav className="breadcrumb" aria-label="ตำแหน่งปัจจุบัน">
+          <Link href="/">หน้าแรก</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">กรณีศึกษา</span>
+        </nav>
         <PageHeading title={caseStudy.title}>
           {caseStudy.context}
         </PageHeading>
-        <dl className="case-facts">
-          <div>
-            <dt>บทบาท</dt>
-            <dd>พัฒนาเว็บไซต์ร่วมกับทีม</dd>
-          </div>
-          <div>
-            <dt>เครื่องมือ</dt>
-            <dd>Next.js, Payload CMS, Figma</dd>
-          </div>
-          <div>
-            <dt>สถานะ</dt>
-            <dd>ต้นแบบ</dd>
-          </div>
-        </dl>
       </section>
 
       <div className="case-layout">
-        <nav className="contents" aria-labelledby="contents-title">
-          <h2 id="contents-title">ในกรณีศึกษานี้</h2>
-          <ul>
-            {contents.map(({ id, title }) => (
-              <li key={id}>
-                <a href={`#${id}`}>{title}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <aside className="case-side" aria-label="ข้อมูลโครงการและสารบัญ">
+          <section aria-labelledby="case-facts-title">
+            <h2 id="case-facts-title">ข้อมูลโครงการ</h2>
+            <dl className="case-facts">
+              <div>
+                <dt>บทบาท</dt>
+                <dd>พัฒนาเว็บไซต์ร่วมกับทีม</dd>
+              </div>
+              <div>
+                <dt>เครื่องมือ</dt>
+                <dd>Next.js, Payload CMS, Figma</dd>
+              </div>
+              <div>
+                <dt>สถานะ</dt>
+                <dd><span className="status-label">ต้นแบบ</span></dd>
+              </div>
+            </dl>
+          </section>
+
+          <nav className="contents" aria-labelledby="contents-title">
+            <h2 id="contents-title">ในกรณีศึกษานี้</h2>
+            <ul>
+              {contents.map(({ id, title }) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
 
         <article className="case-article" aria-label="รายละเอียดกรณีศึกษา">
           <section className="article-section" aria-labelledby="context">

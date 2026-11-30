@@ -20,7 +20,10 @@ export function SiteFrame({ page, children }: SiteFrameProps) {
       </a>
       <header className="site-header">
         <div className="container header-inner">
-          <span className="site-name">พอร์ตฝึกงาน</span>
+          <span className="site-name">
+            <span className="site-mark" aria-hidden="true" />
+            พอร์ตฝึกงาน
+          </span>
           <nav aria-label="เมนูหลัก">
             <ul className="site-nav">
               {navigation.map((item) => (
