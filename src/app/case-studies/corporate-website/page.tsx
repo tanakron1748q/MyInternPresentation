@@ -61,39 +61,33 @@ export default function CorporateWebsiteCaseStudy() {
         <PageHeading title={caseStudy.title}>
           {caseStudy.context}
         </PageHeading>
+        <dl className="case-facts" aria-label="ข้อมูลโครงการ">
+          <div>
+            <dt>ช่วงพัฒนา</dt>
+            <dd>{caseStudy.period}</dd>
+          </div>
+          <div>
+            <dt>เครื่องมือ</dt>
+            <dd>Next.js, Payload CMS, Figma</dd>
+          </div>
+          <div>
+            <dt>สถานะ</dt>
+            <dd>ต้นแบบ</dd>
+          </div>
+        </dl>
       </section>
 
       <div className="case-layout">
-        <aside className="case-side" aria-label="ข้อมูลโครงการและสารบัญ">
-          <section aria-labelledby="case-facts-title">
-            <h2 id="case-facts-title">ข้อมูลโครงการ</h2>
-            <dl className="case-facts">
-              <div>
-                <dt>บทบาท</dt>
-                <dd>พัฒนาเว็บไซต์ร่วมกับทีม</dd>
-              </div>
-              <div>
-                <dt>เครื่องมือ</dt>
-                <dd>Next.js, Payload CMS, Figma</dd>
-              </div>
-              <div>
-                <dt>สถานะ</dt>
-                <dd><span className="status-label">ต้นแบบ</span></dd>
-              </div>
-            </dl>
-          </section>
-
-          <nav className="contents" aria-labelledby="contents-title">
-            <h2 id="contents-title">ในกรณีศึกษานี้</h2>
-            <ul>
-              {contents.map(({ id, title }) => (
-                <li key={id}>
-                  <a href={`#${id}`}>{title}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
+        <nav className="contents" aria-labelledby="contents-title">
+          <h2 id="contents-title">ในกรณีศึกษานี้</h2>
+          <ul>
+            {contents.map(({ id, title }) => (
+              <li key={id}>
+                <a href={`#${id}`}>{title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <article className="case-article" aria-label="รายละเอียดกรณีศึกษา">
           <section className="article-section" aria-labelledby="context">
