@@ -1,3 +1,23 @@
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("/fonts/noto-sans-thai-thai.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("/fonts/noto-sans-thai-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --paper: #f9f6f0;
   --surface: #fffdf9;
@@ -10,7 +30,7 @@
   --on-accent: #fffdf9;
   --focus: #813026;
 
-  --font-reading: "Leelawadee UI", Thonburi, "Noto Sans Thai", system-ui, sans-serif;
+  --font-reading: "Noto Sans Thai", "Leelawadee UI", Thonburi, system-ui, sans-serif;
   --text-small: 0.9375rem;
   --text-body: 1.0625rem;
   --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
@@ -18,6 +38,9 @@
   --text-title: clamp(2.8rem, 1.45rem + 5vw, 6rem);
   --weight-regular: 400;
   --weight-strong: 700;
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+  --radius-media: 1.25rem;
   --gutter: clamp(1.125rem, 4.5vw, 4rem);
 }
 
@@ -73,6 +96,7 @@ a {
   inset: 0.75rem auto auto var(--gutter);
   transform: translateY(calc(-100% - 1rem));
   padding: 0.55rem 1rem;
+  border-radius: var(--radius-control);
   background: var(--surface);
   font-weight: var(--weight-strong);
 }
@@ -202,7 +226,7 @@ a {
   justify-content: space-between;
   margin-top: 1.65rem;
   padding: 0.55rem 1rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   background: var(--accent);
   color: var(--on-accent);
   text-decoration: none;
@@ -216,7 +240,7 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-media);
 }
 
 .hero-figure figcaption {
@@ -253,7 +277,9 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
-  border-block: 1px solid var(--line);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
   list-style: none;
 }
 
@@ -304,6 +330,7 @@ a {
 .case-facts {
   padding: 0.35rem 1.15rem;
   border-inline-start: 2px solid var(--accent);
+  border-radius: var(--radius-panel);
   background: var(--accent-wash);
 }
 
@@ -330,6 +357,13 @@ a {
   align-items: start;
   gap: clamp(2rem, 6vw, 6rem);
   margin-top: clamp(1.75rem, 5vw, 4rem);
+}
+
+.contents {
+  padding: 0.9rem 1rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
 }
 
 .contents h2 {
@@ -361,6 +395,10 @@ a {
 .contents a:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+.contents li:last-child a {
+  border-bottom: 0;
 }
 
 .contents a span {
@@ -411,8 +449,9 @@ a {
 }
 
 .work-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
   background: var(--surface);
-  border-block: 1px solid var(--line);
 }
 
 .work-details div {
@@ -434,6 +473,7 @@ a {
 .example {
   margin-top: 1.25rem;
   padding: clamp(0.8rem, 2.5vw, 1.25rem);
+  border-radius: var(--radius-panel);
   background: var(--accent-wash);
 }
 
@@ -454,6 +494,7 @@ a {
   gap: 0.25rem;
   padding: 0.35rem;
   border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   background: var(--surface);
   text-align: center;
 }
@@ -467,6 +508,7 @@ a {
   min-height: 2.25rem;
   place-items: center;
   padding: 0.2rem;
+  border-radius: 0.25rem;
   background: var(--paper);
   color: var(--muted);
 }
@@ -531,6 +573,6 @@ a {
   }
 
   .preview-topics a {
-    padding-inline: 0.45rem;
+    padding-inline: 0.9rem;
   }
 }
