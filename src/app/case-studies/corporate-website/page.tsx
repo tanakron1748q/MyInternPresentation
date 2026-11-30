@@ -18,26 +18,12 @@ const contents = [
 function WorkSection({ topic }: { topic: (typeof caseStudy.topics)[number] }) {
   return (
     <section className="article-section" aria-labelledby={topic.id}>
-      <header className="topic-heading">
-        <h2 id={topic.id} tabIndex={-1}>
-          {topic.title}
-        </h2>
-        <p>{topic.summary}</p>
-      </header>
-      <dl className="work-details">
-        <div>
-          <dt>โจทย์และปัญหา</dt>
-          <dd>{topic.problem}</dd>
-        </div>
-        <div>
-          <dt>งานที่ทำและวิธีแก้</dt>
-          <dd>{topic.approach}</dd>
-        </div>
-        <div>
-          <dt>ผลที่ตรวจสอบได้</dt>
-          <dd>{topic.outcome}</dd>
-        </div>
-      </dl>
+      <h2 id={topic.id} tabIndex={-1}>
+        {topic.title}
+      </h2>
+      <p>{topic.problem}</p>
+      <p>{topic.approach}</p>
+      <p className="work-outcome">{topic.outcome}</p>
       {topic.id === "blog-mobile-ui" && (
         <figure className="example">
           <figcaption>ตัวอย่างการวางภาพปกและคำโปรย</figcaption>
@@ -67,7 +53,7 @@ export default function CorporateWebsiteCaseStudy() {
   return (
     <SiteFrame page="case-study">
       <section className="case-hero" aria-labelledby="page-title">
-        <PageHeading label="กรณีศึกษาฝึกงาน" title={caseStudy.title}>
+        <PageHeading title={caseStudy.title}>
           {caseStudy.context}
         </PageHeading>
         <dl className="case-facts">
@@ -92,9 +78,7 @@ export default function CorporateWebsiteCaseStudy() {
           <ul>
             {contents.map(({ id, title }) => (
               <li key={id}>
-                <a href={`#${id}`}>
-                  {title} <span aria-hidden="true">↓</span>
-                </a>
+                <a href={`#${id}`}>{title}</a>
               </li>
             ))}
           </ul>
@@ -135,9 +119,7 @@ export default function CorporateWebsiteCaseStudy() {
             </p>
           </section>
 
-          <Link className="back-link" href="/">
-            <span aria-hidden="true">←</span> กลับหน้าแรก
-          </Link>
+          <Link className="back-link" href="/">กลับหน้าแรก</Link>
         </article>
       </div>
     </SiteFrame>

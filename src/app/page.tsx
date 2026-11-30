@@ -1,57 +1,73 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PageHeading } from "@/components/page-heading";
 import { SiteFrame } from "@/components/site-frame";
 import { caseStudy } from "./case-studies/corporate-website/content";
 
+function PortfolioExample() {
+  return (
+    <figure className="portfolio-example">
+      <figcaption>
+        <strong>ตัวอย่างการจัดการ์ดแบบ Masonry</strong>
+        <span>ข้อมูลสมมติสำหรับอธิบายรูปแบบ</span>
+      </figcaption>
+      <div className="example-columns">
+        <div>
+          <div className="example-item example-item-tall">
+            <span>เว็บไซต์</span>
+            <strong>หน้าแนะนำกิจกรรม</strong>
+            <p>รวมกำหนดการและรายละเอียดสำหรับผู้เข้าร่วม</p>
+          </div>
+          <div className="example-item">
+            <span>แกลเลอรี</span>
+            <strong>ภาพกิจกรรม</strong>
+          </div>
+        </div>
+        <div>
+          <div className="example-item">
+            <span>บทความ</span>
+            <strong>คู่มือเริ่มต้น</strong>
+          </div>
+          <div className="example-item example-item-tall">
+            <span>เว็บไซต์</span>
+            <strong>โครงการอาสา</strong>
+            <p>เล่าที่มาของโครงการและวิธีเข้าร่วม</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
 export default function Home() {
   return (
     <SiteFrame page="home">
-      <section className="home-hero" aria-labelledby="page-title">
-        <PageHeading
-          label="ผลงานช่วงแรก"
-          title={
-            <>
-              <span>บันทึก</span>
-              <span>การฝึกงาน</span>
-            </>
-          }
-          action={
-            <Link className="case-link" href={caseStudy.href}>
-              อ่านกรณีศึกษา <span aria-hidden="true">→</span>
-            </Link>
-          }
-        >
-          พัฒนาเว็บไซต์ร่วมกับทีม ตั้งแต่จัดการเนื้อหาผ่าน CMS ไปจนถึงปรับหน้าเว็บสำหรับมือถือและทำต้นแบบแบบฟอร์มสมัครงาน
+      <div className="home-intro">
+        <PageHeading title="บันทึกการฝึกงาน">
+          ช่วงแรกของการฝึกงาน ผมทำเว็บไซต์ต้นแบบร่วมกับทีม
+          งานที่ผมรับผิดชอบมีทั้งหน้าแสดงผลงาน หน้าบทความบนมือถือ และแบบฟอร์มสมัครงาน
         </PageHeading>
+      </div>
 
-        <figure className="hero-figure">
-          <Image
-            src="/images/corporate-prototype.webp"
-            alt="ภาพจำลองหน้าเว็บไซต์เดียวกันบนแล็ปท็อปและมือถือ"
-            width={1448}
-            height={1086}
-            unoptimized
-            loading="eager"
-            fetchPriority="high"
-          />
-          <figcaption>ภาพประกอบจำลองแนวคิดเว็บไซต์</figcaption>
-        </figure>
-      </section>
-
-      <section className="case-preview" aria-labelledby="case-preview-title">
-        <div className="case-preview-heading">
-          <h2 id="case-preview-title">{caseStudy.title}</h2>
-          <p>งานที่ทำในกรณีศึกษานี้</p>
+      <section aria-labelledby="case-preview-title">
+        <div className="case-preview">
+          <div className="case-preview-copy">
+            <h2 id="case-preview-title">{caseStudy.title}</h2>
+            <p>
+              ผมเชื่อมรายการผลงานจาก Payload CMS เข้ากับหน้า Portfolio
+              แล้วใช้ Masonry จัดการ์ดที่มีความสูงต่างกันให้อยู่บนกริดเดียวกัน
+            </p>
+            <Link className="case-link" href={caseStudy.href}>อ่านกรณีศึกษา</Link>
+          </div>
+          <PortfolioExample />
         </div>
-        <ul className="preview-topics">
+
+        <ul className="preview-topics" aria-label="หัวข้องานในกรณีศึกษา">
           {caseStudy.topics.map((topic) => (
             <li key={topic.id}>
-              <Link href={`${caseStudy.href}#${topic.id}`}>
-                <h3>{topic.title}</h3>
-                <span className="topic-arrow" aria-hidden="true">→</span>
-                <p>{topic.summary}</p>
-              </Link>
+              <h3>
+                <Link href={`${caseStudy.href}#${topic.id}`}>{topic.title}</Link>
+              </h3>
+              <p>{topic.summary}</p>
             </li>
           ))}
         </ul>
