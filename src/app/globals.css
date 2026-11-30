@@ -1,0 +1,340 @@
+:root {
+  --background: #f8f9fc;
+  --surface: #ffffff;
+  --ink: #202438;
+  --muted: #515b72;
+  --line: #d8ddec;
+  --accent: #40469c;
+  --accent-wash: #e9ebfa;
+  --feature: #292e60;
+  --on-feature: #ffffff;
+  --on-feature-muted: #d9def7;
+  --feature-line: #656b9a;
+  --focus: #3945bf;
+  --focus-on-feature: #f4d77d;
+
+  --font-reading: "Leelawadee UI", Thonburi, "Noto Sans Thai", system-ui, sans-serif;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-section: clamp(1.4rem, 1.2rem + 0.85vw, 1.9rem);
+  --text-title: clamp(2.25rem, 1.55rem + 3.45vw, 4.5rem);
+  --weight-regular: 400;
+  --weight-strong: 700;
+  --gutter: clamp(1rem, 4.5vw, 3.5rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-reading);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-strong);
+  line-height: 1.35;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.24em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.12em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), 67rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  inset: 0.75rem auto auto var(--gutter);
+  transform: translateY(calc(-100% - 1rem));
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background: var(--surface);
+  font-weight: var(--weight-strong);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.header-inner,
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-inner {
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.site-name {
+  font-weight: var(--weight-strong);
+}
+
+.site-nav {
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-small);
+}
+
+.site-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: clamp(0.5rem, 2vw, 1rem);
+  border-radius: 0.4rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"],
+.site-nav a:hover {
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+  font-weight: var(--weight-strong);
+}
+
+.page-main {
+  padding-block: clamp(2.5rem, 7vw, 5.75rem) clamp(3rem, 9vw, 7rem);
+}
+
+.page-heading {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+.page-label {
+  margin-bottom: 0.65rem;
+  color: var(--accent);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+}
+
+.page-heading h1 {
+  font-size: var(--text-title);
+}
+
+.page-intro {
+  max-width: 61ch;
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: var(--text-lead);
+}
+
+.case-preview {
+  padding: clamp(1.35rem, 4vw, 3rem);
+  border-radius: 1rem;
+  background: var(--feature);
+  color: var(--on-feature);
+}
+
+.case-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem 2rem;
+  flex-wrap: wrap;
+}
+
+.case-preview-label {
+  color: var(--on-feature-muted);
+  margin-bottom: 0.35rem;
+  font-size: var(--text-small);
+}
+
+.case-preview h2 {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+}
+
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.4rem;
+  background: var(--on-feature);
+  color: var(--feature);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+
+.case-link:hover {
+  background: var(--accent-wash);
+}
+
+.case-link:focus-visible {
+  outline-color: var(--focus-on-feature);
+}
+
+.preview-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+  padding: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  border-top: 1px solid var(--feature-line);
+  list-style: none;
+}
+
+.preview-topics h3 {
+  margin-bottom: 0.35rem;
+  font-size: var(--text-body);
+}
+
+.preview-topics p {
+  color: var(--on-feature-muted);
+  font-size: var(--text-small);
+}
+
+.case-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.contents {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.contents h2 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: var(--text-body);
+}
+
+.contents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents a,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.contents a {
+  font-size: var(--text-small);
+}
+
+.case-article {
+  max-width: 44rem;
+  min-width: 0;
+}
+
+.article-section {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.article-section h2 {
+  margin-bottom: 0.8rem;
+  scroll-margin-top: 1rem;
+  font-size: var(--text-section);
+}
+
+.article-section h3,
+.work-details dt {
+  margin-bottom: 0.25rem;
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+}
+
+.article-section p + p,
+.article-section p + h3,
+.work-details div + div {
+  margin-top: 1rem;
+}
+
+.work-details,
+.work-details dd {
+  margin: 0;
+}
+
+.case-article p,
+.work-details dd {
+  color: var(--muted);
+}
+
+.example {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.25rem;
+  background: var(--accent-wash);
+}
+
+.example figcaption {
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font-weight: var(--weight-strong);
+}
+
+.back-link {
+  margin-top: 0.5rem;
+  font-weight: var(--weight-strong);
+}
+
+@media (width > 43rem) and (min-height: 34rem) {
+  .contents {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+@media (max-width: 43rem) {
+  .preview-topics,
+  .case-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
