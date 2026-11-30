@@ -18,9 +18,12 @@ const contents = [
 function WorkSection({ topic }: { topic: (typeof caseStudy.topics)[number] }) {
   return (
     <section className="article-section" aria-labelledby={topic.id}>
-      <h2 id={topic.id} tabIndex={-1}>
-        {topic.title}
-      </h2>
+      <header className="topic-heading">
+        <h2 id={topic.id} tabIndex={-1}>
+          {topic.title}
+        </h2>
+        <p>{topic.summary}</p>
+      </header>
       <dl className="work-details">
         <div>
           <dt>โจทย์และปัญหา</dt>
@@ -37,12 +40,23 @@ function WorkSection({ topic }: { topic: (typeof caseStudy.topics)[number] }) {
       </dl>
       {topic.id === "blog-mobile-ui" && (
         <figure className="example">
-          <figcaption>ตัวอย่างจำลองการจัดเนื้อหาตามพื้นที่แสดงผล</figcaption>
-          <p>
-            สมมติว่าบทความมีภาพปกและคำโปรย บนเดสก์ท็อปวางภาพคู่กับคำโปรยได้
-            เมื่ออ่านบนมือถือให้ภาพกับคำโปรยเรียงลงมาในคอลัมน์เดียว
-            เพื่อให้เนื้อหาทั้งสองส่วนใช้ความกว้างของจอได้เต็มที่
-          </p>
+          <figcaption>ตัวอย่างการวางภาพปกและคำโปรย</figcaption>
+          <div className="example-layouts">
+            <div>
+              <p>เดสก์ท็อป</p>
+              <div className="example-screen example-wide" role="group" aria-label="วางสองส่วนข้างกัน">
+                <span>ภาพปก</span>
+                <span>คำโปรย</span>
+              </div>
+            </div>
+            <div>
+              <p>มือถือ</p>
+              <div className="example-screen" role="group" aria-label="เรียงสองส่วนจากบนลงล่าง">
+                <span>ภาพปก</span>
+                <span>คำโปรย</span>
+              </div>
+            </div>
+          </div>
         </figure>
       )}
     </section>
@@ -52,9 +66,25 @@ function WorkSection({ topic }: { topic: (typeof caseStudy.topics)[number] }) {
 export default function CorporateWebsiteCaseStudy() {
   return (
     <SiteFrame page="case-study">
-      <PageHeading label="กรณีศึกษาฝึกงาน" title={caseStudy.title}>
-        {caseStudy.context}
-      </PageHeading>
+      <section className="case-hero" aria-labelledby="page-title">
+        <PageHeading label="กรณีศึกษาฝึกงาน" title={caseStudy.title}>
+          {caseStudy.context}
+        </PageHeading>
+        <dl className="case-facts">
+          <div>
+            <dt>บทบาท</dt>
+            <dd>พัฒนาเว็บไซต์ร่วมกับทีม</dd>
+          </div>
+          <div>
+            <dt>เครื่องมือ</dt>
+            <dd>Next.js, Payload CMS, Figma</dd>
+          </div>
+          <div>
+            <dt>สถานะ</dt>
+            <dd>ต้นแบบ</dd>
+          </div>
+        </dl>
+      </section>
 
       <div className="case-layout">
         <nav className="contents" aria-labelledby="contents-title">
@@ -62,7 +92,9 @@ export default function CorporateWebsiteCaseStudy() {
           <ul>
             {contents.map(({ id, title }) => (
               <li key={id}>
-                <a href={`#${id}`}>{title}</a>
+                <a href={`#${id}`}>
+                  {title} <span aria-hidden="true">↓</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -103,7 +135,9 @@ export default function CorporateWebsiteCaseStudy() {
             </p>
           </section>
 
-          <Link className="back-link" href="/">กลับหน้าแรก</Link>
+          <Link className="back-link" href="/">
+            <span aria-hidden="true">←</span> กลับหน้าแรก
+          </Link>
         </article>
       </div>
     </SiteFrame>
