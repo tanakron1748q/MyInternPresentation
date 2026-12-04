@@ -173,12 +173,16 @@
 
 .problemSummary {
   display: grid;
-  grid-template-columns: minmax(0, 15.625rem) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.9375rem 0.625rem 0.9375rem 0.25rem;
   cursor: pointer;
   list-style: none;
+}
+
+.summaryWithHeading {
+  grid-template-columns: minmax(0, 15.625rem) minmax(0, 1fr) auto;
 }
 
 .problemSummary::-webkit-details-marker {
@@ -253,7 +257,11 @@
   }
 
   .problemChevron {
-    grid-row: 1 / span 2;
+    grid-row: 1;
     grid-column: 2;
+  }
+
+  .summaryWithHeading .problemChevron {
+    grid-row: 1 / span 2;
   }
 }
