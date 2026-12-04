@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudy, caseStudyTopicHref } from "../content";
-import { TopicIllustration } from "./topic-illustration";
+import { TopicContent } from "../topic-content";
 import styles from "./topic.module.css";
 
 export const dynamicParams = false;
@@ -37,11 +37,6 @@ export default async function TopicPage({ params }: TopicPageProps) {
   if (!entry) notFound();
 
   const nextTopic = caseStudy.topics[index + 1];
-  const sections = [
-    { heading: "ปัญหา", text: entry.problem },
-    { heading: "วิธีที่ผมใช้", text: entry.approach },
-    { heading: "ผลลัพธ์", text: entry.outcome },
-  ];
 
   return (
     <main className={styles.page}>
@@ -56,17 +51,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
           <p className={styles.lead}>{entry.summary}</p>
         </header>
 
-        <div className={styles.body}>
-          <div className={styles.copy}>
-            {sections.map(({ heading, text }) => (
-              <section key={heading}>
-                <h2>{heading}</h2>
-                <p>{text}</p>
-              </section>
-            ))}
-          </div>
-          <TopicIllustration topic={entry.id} />
-        </div>
+        <TopicContent topic={entry} />
 
         <footer className={styles.footer}>
           <span>กรณีศึกษา CODESMASH</span>

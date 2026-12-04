@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MasonryPreview } from "@/components/masonry-preview";
-import { caseStudy, caseStudyTopicHref } from "./case-studies/corporate-website/content";
+import { caseStudy } from "./case-studies/corporate-website/content";
+import { TopicContent } from "./case-studies/corporate-website/topic-content";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -84,16 +85,21 @@ export default function Home() {
         <section id="problems" className={styles.section} aria-labelledby="problems-title">
           <h2 id="problems-title">ปัญหาที่เจอระหว่างพัฒนา</h2>
           <p className={styles.sectionIntro}>
-            เปิดอ่านแต่ละเรื่องเพื่อดูปัญหา วิธีที่ใช้ และผลลัพธ์ในต้นแบบ
+            กดที่หัวข้อเพื่อเปิดหรือพับรายละเอียดของแต่ละปัญหา
           </p>
           <ul className={styles.problemList} role="list">
-            {caseStudy.topics.map(({ id, title, heading }) => (
-              <li key={id}>
-                <Link href={caseStudyTopicHref(id)}>
-                  <strong>{title}</strong>
-                  <span className={styles.problemHeading}>{heading}</span>
-                  <span className={styles.problemArrow} aria-hidden="true">→</span>
-                </Link>
+            {caseStudy.topics.map((topic) => (
+              <li key={topic.id}>
+                <details>
+                  <summary className={styles.problemSummary}>
+                    <strong>{topic.title}</strong>
+                    <span className={styles.problemHeading}>{topic.heading}</span>
+                    <span className={styles.problemChevron} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.problemContent}>
+                    <TopicContent topic={topic} headingLevel={3} />
+                  </div>
+                </details>
               </li>
             ))}
           </ul>

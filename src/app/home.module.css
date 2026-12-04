@@ -165,25 +165,51 @@
   list-style: none;
 }
 
-.problemList li {
+.problemList > li {
   border-block-start: 1px solid var(--home-line);
 }
 
-.problemList a {
+.problemSummary {
   display: grid;
   grid-template-columns: minmax(0, 15.625rem) minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.9375rem 0.25rem;
-  text-decoration: none;
+  padding: 0.9375rem 0.625rem 0.9375rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
 }
 
-.problemList strong {
+.problemSummary::-webkit-details-marker {
+  display: none;
+}
+
+.problemSummary:focus-visible {
+  outline-offset: -2px;
+}
+
+.problemSummary strong {
   font-weight: var(--weight-medium);
 }
 
-.problemList a:hover {
+.problemSummary:hover,
+.problemList details[open] > .problemSummary {
   background: var(--home-wash);
+}
+
+.problemChevron {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.problemList details[open] > .problemSummary .problemChevron {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.problemContent {
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(0.25rem, 2vw, 1rem);
 }
 
 .footer {
@@ -213,7 +239,7 @@
     display: none;
   }
 
-  .problemList a {
+  .problemSummary {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.25rem 0.75rem;
   }
@@ -224,7 +250,7 @@
     font-size: var(--text-small);
   }
 
-  .problemArrow {
+  .problemChevron {
     grid-row: 1 / span 2;
     grid-column: 2;
   }

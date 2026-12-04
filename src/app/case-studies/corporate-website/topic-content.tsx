@@ -1,8 +1,8 @@
 import { MasonryPreview } from "@/components/masonry-preview";
-import type { caseStudy } from "../content";
-import styles from "./topic.module.css";
+import type { caseStudy } from "./content";
+import styles from "./topic-content.module.css";
 
-type TopicId = (typeof caseStudy.topics)[number]["id"];
+type Topic = (typeof caseStudy.topics)[number];
 
 const careersSteps = [
   { title: "สถานะตำแหน่งงาน", description: "ทีมตั้งสถานะผ่าน CMS" },
@@ -10,7 +10,36 @@ const careersSteps = [
   { title: "ตรวจข้อมูล", description: "ทบทวนคำตอบก่อนยืนยัน" },
 ];
 
-export function TopicIllustration({ topic }: { topic: TopicId }) {
+export function TopicContent({
+  topic,
+  headingLevel = 2,
+}: {
+  topic: Topic;
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const sections = [
+    { heading: "ปัญหา", text: topic.problem },
+    { heading: "วิธีที่ผมใช้", text: topic.approach },
+    { heading: "ผลลัพธ์", text: topic.outcome },
+  ];
+
+  return (
+    <div className={styles.body}>
+      <div className={styles.copy}>
+        {sections.map(({ heading, text }) => (
+          <section key={heading}>
+            <Heading className={styles.heading}>{heading}</Heading>
+            <p>{text}</p>
+          </section>
+        ))}
+      </div>
+      <TopicIllustration topic={topic.id} />
+    </div>
+  );
+}
+
+function TopicIllustration({ topic }: { topic: Topic["id"] }) {
   switch (topic) {
     case "portfolio":
       return (
