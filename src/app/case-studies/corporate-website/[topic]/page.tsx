@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudy, caseStudyTopicHref } from "../content";
+import { TopicIllustration } from "./topic-illustration";
 import styles from "./topic.module.css";
+
+export const dynamicParams = false;
 
 type TopicPageProps = {
   params: Promise<{ topic: string }>;
@@ -62,6 +65,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               </section>
             ))}
           </div>
+          <TopicIllustration topic={entry.id} />
         </div>
 
         <footer className={styles.footer}>

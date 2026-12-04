@@ -81,8 +81,8 @@ export default function CorporateWebsiteCaseStudy() {
       </section>
 
       <div className="case-layout">
-        <nav className="contents" aria-labelledby="case-topics">
-          <h2 id="case-topics" tabIndex={-1}>ในกรณีศึกษานี้</h2>
+        <nav className="contents" id="case-topics" aria-labelledby="contents-title" tabIndex={-1}>
+          <h2 id="contents-title">ในกรณีศึกษานี้</h2>
           <ul>
             {contents.map(({ id, title }) => (
               <li key={id}>
