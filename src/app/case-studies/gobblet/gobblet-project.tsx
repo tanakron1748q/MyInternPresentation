@@ -99,6 +99,18 @@ export function GobbletProject() {
           </div>
         ),
       }))} />
+
+      <section id="gobblet-tech-stack" className={page.section} aria-labelledby="gobblet-tech-stack-title">
+        <h3 id="gobblet-tech-stack-title" className={page.sectionTitle}>Tech Stack และเครื่องมือที่ใช้</h3>
+        <div className={page.cmsDetails}>
+          {gobblet.technologies.map(({ title, description }) => (
+            <div key={title}>
+              <h4>{title}</h4>
+              <p>{description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }

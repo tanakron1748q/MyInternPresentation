@@ -6,6 +6,27 @@ export const gobblet = {
   development:
     "ช่วงแรกทีมได้รับมอบหมายให้ทำตัวเกมหลักให้เล่นได้ก่อน จากนั้นจึงพัฒนาโหมด Multiplayer สำหรับเล่นกับเพื่อน และระบบ Bot สำหรับเล่นคนเดียว",
   role: "ผมรับผิดชอบงานฝั่งหน้าเกม ตั้งแต่การลากหมาก การจัดกระดานบนหลายขนาดจอ ไปจนถึงการแสดงชื่อผู้เล่นในห้องรอ",
+  technologies: [
+    {
+      title: "Frontend",
+      description:
+        "Next.js, React และ TypeScript สำหรับหน้าจอและสถานะเกม ใช้ Tailwind CSS จัดเลย์เอาต์ และ dnd-kit สำหรับการลากหมาก",
+    },
+    {
+      title: "Backend",
+      description:
+        "Node.js และ Express สำหรับเซิร์ฟเวอร์ ใช้ Socket.IO จัดการห้องและส่งสถานะเกมระหว่างผู้เล่นแบบเรียลไทม์",
+    },
+    {
+      title: "เครื่องมือพัฒนา",
+      description:
+        "Git และ GitHub สำหรับจัดการเวอร์ชันและทำงานร่วมกัน ใช้ Docker Compose สำหรับรัน Frontend และ Backend พร้อมกัน",
+    },
+    {
+      title: "AI ที่ใช้",
+      description: "Claude Sonnet 5 ใช้งานผ่านหน้าแชตของ Claude",
+    },
+  ],
   developmentSteps: [
     {
       title: "พัฒนา Frontend และ Game Logic",
