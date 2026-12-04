@@ -11,7 +11,7 @@ type TopicPageProps = {
   params: Promise<{ topic: string }>;
 };
 
-const contentsHref = `${caseStudy.href}#case-topics`;
+const contentsHref = "/#problems";
 
 export function generateStaticParams() {
   return caseStudy.topics.map(({ id }) => ({ topic: id }));

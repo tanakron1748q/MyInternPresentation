@@ -1,0 +1,231 @@
+.page {
+  --home-ink: #151515;
+  --home-muted: #555;
+  --home-line: #d6d6d6;
+  --home-wash: #f3f3f3;
+  min-block-size: 100vh;
+  background: #fff;
+  color: var(--home-ink);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.page a {
+  color: var(--home-ink);
+}
+
+.page :focus-visible {
+  outline-color: var(--home-ink);
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), 71.25rem);
+  margin-inline: auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.375rem);
+  padding-block: clamp(3.25rem, 6vw, 6.375rem) clamp(2.75rem, 5vw, 4.8125rem);
+}
+
+.eyebrow,
+.intro,
+.sectionIntro,
+.flow p,
+.example p,
+.cmsDetails p,
+.problemHeading,
+.footer {
+  color: var(--home-muted);
+}
+
+.eyebrow {
+  margin-block-end: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.35rem, 1.9rem + 1.3vw, 3rem);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin-block: 0.375rem 0.875rem;
+  font-size: clamp(1.375rem, 1.15rem + 0.5vw, 1.625rem);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+}
+
+.intro {
+  max-inline-size: 26.25rem;
+}
+
+.heroLink {
+  display: inline-block;
+  margin-block-start: 1.4375rem;
+  padding-block: 0.125rem;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+
+.heroLink:hover,
+.footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.heroFigure img {
+  aspect-ratio: 2.37;
+  object-fit: cover;
+}
+
+.heroFigure figcaption {
+  margin-block-start: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.section {
+  padding-block: 2.5625rem 2.875rem;
+  border-block-start: 1px solid var(--home-line);
+  scroll-margin-block-start: 2.375rem;
+}
+
+.section h2 {
+  font-size: clamp(1.625rem, 1.35rem + 0.6vw, 1.875rem);
+  letter-spacing: -0.025em;
+}
+
+.section h3 {
+  font-size: 1.0625rem;
+}
+
+.sectionIntro {
+  max-inline-size: 49.375rem;
+  margin-block-start: 0.625rem;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.875rem;
+  margin-block: 1.4375rem;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  padding: 0.8125rem 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: 0.4375rem;
+  background: #f8f8f8;
+}
+
+.flow p {
+  margin-block-start: 0.1875rem;
+  font-size: 0.875rem;
+}
+
+.flowArrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: -1.625rem;
+  color: var(--home-muted);
+  transform: translateY(-50%);
+}
+
+.example {
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid var(--home-ink);
+  background: var(--home-wash);
+}
+
+.example p,
+.cmsDetails p {
+  margin-block-start: 0.25rem;
+  font-size: var(--text-small);
+}
+
+.cmsDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.875rem;
+  margin-block-start: 1.375rem;
+  padding-block-start: 1.125rem;
+  border-block-start: 1px solid var(--home-line);
+}
+
+.problemList {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-block-end: 1px solid var(--home-line);
+  list-style: none;
+}
+
+.problemList li {
+  border-block-start: 1px solid var(--home-line);
+}
+
+.problemList a {
+  display: grid;
+  grid-template-columns: minmax(0, 15.625rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9375rem 0.25rem;
+  text-decoration: none;
+}
+
+.problemList strong {
+  font-weight: var(--weight-medium);
+}
+
+.problemList a:hover {
+  background: var(--home-wash);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-start: 0.625rem;
+  padding-block: 1.25rem clamp(3.5rem, 7vw, 6.75rem);
+  border-block-start: 1px solid var(--home-line);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 48rem) {
+  .hero,
+  .flow,
+  .cmsDetails {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .hero {
+    gap: 1.875rem;
+  }
+
+  .flowArrow {
+    display: none;
+  }
+
+  .problemList a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .problemHeading {
+    grid-row: 2;
+    grid-column: 1;
+    font-size: var(--text-small);
+  }
+
+  .problemArrow {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}

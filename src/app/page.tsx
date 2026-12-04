@@ -1,49 +1,109 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeading } from "@/components/page-heading";
-import { SiteFrame } from "@/components/site-frame";
+import { MasonryPreview } from "@/components/masonry-preview";
 import { caseStudy, caseStudyTopicHref } from "./case-studies/corporate-website/content";
+import styles from "./home.module.css";
+
+export const metadata: Metadata = {
+  title: "CODESMASH",
+  description: caseStudy.context,
+};
+
+const contentFlow = [
+  { title: "หน้าแอดมิน", description: "ทีมแก้ชื่อ รูป และหมวดหมู่ของผลงาน" },
+  { title: "Collections", description: "จัดข้อมูลเป็นชุด เช่น ผลงานและตำแหน่งงาน" },
+  { title: "หน้าเว็บ Next.js", description: "นำข้อมูลไปแสดงเป็นการ์ดและใช้กับตัวกรอง" },
+];
 
 export default function Home() {
   return (
-    <SiteFrame page="home">
-      <div className="home-heading">
-        <PageHeading title="บันทึกการฝึกงาน">
-          ผมบันทึกงานพัฒนาเว็บไซต์ที่ทำร่วมกับทีมช่วงแรกของการฝึกงาน
-          ตั้งแต่เชื่อมข้อมูลผลงานกับ CMS ไปจนถึงปรับหน้าเว็บบนมือถือและทำต้นแบบฟอร์มสมัครงาน
-        </PageHeading>
-      </div>
+    <main className={styles.page}>
+      <div className={styles.container}>
+        <section className={styles.hero} aria-labelledby="project-title">
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>บันทึกการฝึกงาน</p>
+            <h1 id="project-title">CODESMASH</h1>
+            <p className={styles.subtitle}>ต้นแบบเว็บไซต์องค์กร</p>
+            <p className={styles.intro}>
+              ทีมฝึกงานรวมผลงาน บทความ และตำแหน่งงานไว้ในเว็บไซต์เดียว
+              ผมรับผิดชอบการเชื่อมข้อมูลผลงาน ปรับหน้า Blog บนมือถือ
+              และพัฒนาต้นแบบฟอร์มสมัครงาน
+            </p>
+            <a className={styles.heroLink} href="#payload">
+              ดูว่าเว็บไซต์จัดการเนื้อหาอย่างไร <span aria-hidden="true">↓</span>
+            </a>
+          </div>
 
-      <section className="project-spread" aria-labelledby="project-title">
-        <div className="project-cover">
-          <div>
-            <p className="project-period">{caseStudy.period}</p>
-            <h2 id="project-title">{caseStudy.title}</h2>
-            <p className="project-description">
-              ต้นแบบเว็บไซต์ที่รวมผลงาน บทความ และตำแหน่งงานไว้ในที่เดียว
+          <figure className={styles.heroFigure}>
+            <MasonryPreview priority />
+            <figcaption>ภาพจำลองหน้า Portfolio ของเว็บไซต์</figcaption>
+          </figure>
+        </section>
+
+        <section id="payload" className={styles.section} aria-labelledby="payload-title">
+          <h2 id="payload-title">Payload CMS คืออะไร?</h2>
+          <p className={styles.sectionIntro}>
+            Payload CMS เป็นระบบจัดการเนื้อหาแบบ Headless ทีมเพิ่มหรือแก้ไขข้อมูลในหน้าแอดมิน
+            ส่วนหน้าเว็บ Next.js ดึงข้อมูลนั้นไปจัดวางให้ผู้เข้าชมเห็น
+          </p>
+
+          <ol className={styles.flow} role="list">
+            {contentFlow.map(({ title, description }, index) => (
+              <li key={title}>
+                {index > 0 && <span className={styles.flowArrow} aria-hidden="true">→</span>}
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className={styles.example}>
+            <h3>ตัวอย่างในโปรเจกต์</h3>
+            <p>
+              เมื่อทีมเพิ่มผลงานใน CMS หน้า Portfolio จะนำรูป ชื่อ และหมวดหมู่มาใช้ในรายการผลงานและตัวกรอง
             </p>
           </div>
-          <Link className="primary-link" href={caseStudy.href}>
-            อ่านกรณีศึกษา <span className="link-arrow" aria-hidden="true">→</span>
-          </Link>
-        </div>
 
-        <div className="project-index">
-          <h3>งานที่ผมรับผิดชอบ</h3>
-          <ul className="preview-topics">
-            {caseStudy.topics.map((topic) => (
-              <li key={topic.id}>
-                <Link className="topic-link" href={caseStudyTopicHref(topic.id)}>
-                  <div>
-                    <h4>{topic.title}</h4>
-                    <p>{topic.summary}</p>
-                  </div>
-                  <span className="link-arrow" aria-hidden="true">→</span>
+          <div className={styles.cmsDetails}>
+            <div>
+              <h3>Collections เก็บข้อมูลแบบไหน?</h3>
+              <p>
+                ชุดผลงานเก็บชื่อ รูป และหมวดหมู่ ส่วนชุดตำแหน่งงานมีสถานะเปิดรับที่ทีมเปลี่ยนได้จากหน้าแอดมิน
+              </p>
+            </div>
+            <div>
+              <h3>หน้าเว็บเอาข้อมูลไปใช้อย่างไร?</h3>
+              <p>
+                Next.js ใช้ชื่อและรูปทำการ์ดผลงาน ใช้หมวดหมู่ทำตัวกรอง
+                และจัดจำนวนคอลัมน์ให้เหมาะกับขนาดจอ
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="problems" className={styles.section} aria-labelledby="problems-title">
+          <h2 id="problems-title">ปัญหาที่เจอระหว่างพัฒนา</h2>
+          <p className={styles.sectionIntro}>
+            เปิดอ่านแต่ละเรื่องเพื่อดูปัญหา วิธีที่ใช้ และผลลัพธ์ในต้นแบบ
+          </p>
+          <ul className={styles.problemList} role="list">
+            {caseStudy.topics.map(({ id, title, heading }) => (
+              <li key={id}>
+                <Link href={caseStudyTopicHref(id)}>
+                  <strong>{title}</strong>
+                  <span className={styles.problemHeading}>{heading}</span>
+                  <span className={styles.problemArrow} aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-    </SiteFrame>
+        </section>
+
+        <footer className={styles.footer}>
+          <span>บันทึกการฝึกงาน · CODESMASH</span>
+          <Link href={caseStudy.href}>กรณีศึกษาเว็บไซต์องค์กร</Link>
+        </footer>
+      </div>
+    </main>
   );
 }

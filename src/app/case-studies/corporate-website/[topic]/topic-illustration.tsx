@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MasonryPreview } from "@/components/masonry-preview";
 import type { caseStudy } from "../content";
 import styles from "./topic.module.css";
 
@@ -15,19 +15,7 @@ export function TopicIllustration({ topic }: { topic: TopicId }) {
     case "portfolio":
       return (
         <figure className={styles.figure}>
-          <div className={styles.window}>
-            <div className={styles.windowBar} aria-hidden="true">
-              <span /><span /><span />
-            </div>
-            <Image
-              className={styles.gallery}
-              src="/case-studies/codesmash/masonry.jpg"
-              alt="การ์ดภาพสถาปัตยกรรมขนาดต่างกัน เรียงชิดกันเป็นกลุ่ม"
-              width={1080}
-              height={491}
-              unoptimized
-            />
-          </div>
+          <MasonryPreview />
           <figcaption>ภาพจำลองการจัดการ์ดหลายความสูงแบบ Masonry</figcaption>
         </figure>
       );

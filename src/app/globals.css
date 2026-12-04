@@ -27,7 +27,6 @@
   --accent: #8b2d26;
   --accent-deep: #6e211c;
   --accent-wash: #f6eae3;
-  --cover-text: #f9e8df;
 
   --font-reading: "Noto Sans Thai", "Leelawadee UI", Thonburi, system-ui, sans-serif;
   --text-small: 0.9375rem;
@@ -160,17 +159,6 @@ a:hover {
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 
-.home-heading {
-  padding-block: clamp(2.4rem, 6.2vw, 5rem) clamp(2rem, 5vw, 3.5rem);
-}
-
-.home-heading .page-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  align-items: end;
-  gap: 1.25rem clamp(2.15rem, 6vw, 5rem);
-}
-
 .page-heading h1 {
   font-size: var(--text-title);
   line-height: 1.25;
@@ -182,45 +170,6 @@ a:hover {
   font-size: var(--text-lead);
 }
 
-.project-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-}
-
-.project-cover {
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: clamp(1.35rem, 4.2vw, 3.5rem);
-  border-radius: calc(var(--radius-panel) - 1px) 0 0 calc(var(--radius-panel) - 1px);
-  background: var(--accent);
-  color: var(--surface);
-}
-
-.project-period {
-  margin-bottom: clamp(0.85rem, 2vw, 1.35rem);
-  color: var(--cover-text);
-  font-size: var(--text-small);
-}
-
-.project-cover h2 {
-  font-size: clamp(2rem, 1.4rem + 2.3vw, 3.65rem);
-  line-height: 1.25;
-  overflow-wrap: break-word;
-}
-
-.project-description {
-  max-width: 24rem;
-  margin-top: 0.85rem;
-  color: var(--cover-text);
-}
-
-.primary-link,
 .back-link {
   display: inline-flex;
   min-height: 2.75rem;
@@ -231,85 +180,6 @@ a:hover {
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
   text-decoration: none;
-}
-
-.primary-link {
-  background: var(--surface);
-  color: var(--accent-deep);
-}
-
-.primary-link:hover {
-  background: var(--accent-wash);
-}
-
-.primary-link:focus-visible {
-  outline-color: var(--surface);
-}
-
-.link-arrow {
-  flex: none;
-  line-height: 1;
-}
-
-.project-index {
-  padding: clamp(1.15rem, 3.3vw, 2.7rem);
-}
-
-.project-index h3 {
-  padding-inline: 0.55rem;
-  color: var(--muted);
-  font-size: var(--text-small);
-  font-weight: var(--weight-medium);
-}
-
-.preview-topics {
-  margin: 0.55rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.preview-topics li + li {
-  border-top: 1px solid var(--line);
-}
-
-.topic-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 4.5rem;
-  padding: clamp(0.8rem, 2vw, 1.25rem) 0.55rem;
-  border-radius: var(--radius-control);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.topic-link h4 {
-  font-size: clamp(1.125rem, 1.025rem + 0.6vw, 1.45rem);
-}
-
-.topic-link p {
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: var(--text-small);
-}
-
-.topic-link .link-arrow {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--accent);
-}
-
-.topic-link:hover {
-  background: var(--paper);
-}
-
-.topic-link:hover .link-arrow {
-  border-color: var(--accent);
 }
 
 .case-hero {
@@ -497,18 +367,8 @@ a:hover {
 }
 
 @media (max-width: 50rem) {
-  .home-heading .page-heading,
-  .project-spread,
   .case-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home-heading .page-intro {
-    max-width: 39rem;
-  }
-
-  .project-cover {
-    border-radius: calc(var(--radius-panel) - 1px) calc(var(--radius-panel) - 1px) 0 0;
   }
 
   .case-layout {
