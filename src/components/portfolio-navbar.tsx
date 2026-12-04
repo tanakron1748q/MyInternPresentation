@@ -124,7 +124,6 @@ export function PortfolioNavbar() {
             >
               โปรเจกต์ <span aria-hidden="true" className={styles.chevron} />
             </button>
-            <span className={styles.mobileHeading}>โปรเจกต์</span>
             <ul id="portfolio-projects" className={styles.projectLinks}>
               {projects.map(({ id, label }) => (
                 <li key={id}>

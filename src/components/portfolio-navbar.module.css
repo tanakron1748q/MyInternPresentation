@@ -101,7 +101,7 @@
   background: #fff;
 }
 
-.projectButton[aria-expanded="true"] ~ .projectLinks {
+.projectButton[aria-expanded="true"] + .projectLinks {
   display: block;
 }
 
@@ -123,12 +123,15 @@
   font-weight: var(--weight-strong);
 }
 
-.mobileButton,
-.mobileHeading {
+.mobileButton {
   display: none;
 }
 
 @media (max-width: 42rem) {
+  .header {
+    box-shadow: none;
+  }
+
   .mobileButton {
     display: grid;
     place-items: center;
@@ -167,7 +170,6 @@
     overflow: auto;
     overscroll-behavior-block: contain;
     padding-inline: var(--gutter);
-    border-block: 1px solid #d6d6d6;
     background: #fff;
   }
 
@@ -179,33 +181,33 @@
     min-block-size: 2.75rem;
   }
 
-  .navigation > a:last-child {
-    border-block-start: 1px solid #d6d6d6;
+  .navigation > a[aria-current] {
+    box-shadow: none;
+  }
+
+  .navigation a:hover {
+    text-decoration: none;
   }
 
   .projectButton {
     display: none;
   }
 
-  .mobileHeading {
-    display: block;
-    margin-block-start: 0.25rem;
-    color: #555;
-  }
-
   .projectGroup .projectLinks {
     position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 0.25rem;
+    display: block;
     min-inline-size: 0;
     padding: 0;
     border: 0;
   }
 
   .projectLinks a {
-    padding-inline: 0.5rem;
+    padding-inline: 0;
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+
+  .projectLinks a:is(:hover, [aria-current]) {
+    background: transparent;
   }
 }
