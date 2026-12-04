@@ -5,6 +5,7 @@ import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
 import styles from "@/components/project-page.module.css";
+import { BetterStorageProject } from "./case-studies/better-storage/better-storage-project";
 import { caseStudy } from "./case-studies/corporate-website/content";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
 import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
@@ -13,8 +14,8 @@ import { SpookflyProject } from "./case-studies/spookfly/spookfly-project";
 import { SquestProject } from "./case-studies/squest/squest-project";
 
 export const metadata: Metadata = {
-  title: "CODESMASH, Gobblet, Squest Game และ Spooky Fly",
-  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH เกมกระดาน Gobblet เกมตอบคำถาม Squest Game และเกมหลบกับดัก Spooky Fly",
+  title: "CODESMASH, Gobblet, Squest Game, Spooky Fly และ Better Storage",
+  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH เกม Gobblet, Squest Game และ Spooky Fly รวมถึงคลังผลงาน AI Better Storage",
 };
 
 const contentFlow = [
@@ -43,6 +44,7 @@ export default function Home() {
               </a>
               <a className={styles.heroLink} href="#squest">ข้ามไป Squest Game <span aria-hidden="true">↓</span></a>
               <a className={styles.heroLink} href="#spookfly">ข้ามไป Spooky Fly <span aria-hidden="true">↓</span></a>
+              <a className={styles.heroLink} href="#better-storage">ข้ามไป Better Storage <span aria-hidden="true">↓</span></a>
               <a className={styles.heroLink} href="#game-prototypes">ลองเล่นเกมต้นแบบ <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -129,10 +131,12 @@ export default function Home() {
 
         <SpookflyProject />
 
+        <BetterStorageProject />
+
         <PrototypeProject />
 
         <footer className={styles.footer}>
-          <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game และ Spooky Fly</span>
+          <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game, Spooky Fly และ Better Storage</span>
           <Link href={caseStudy.href}>กรณีศึกษาเว็บไซต์องค์กร</Link>
         </footer>
       </div>

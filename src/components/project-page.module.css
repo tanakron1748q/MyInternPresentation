@@ -98,6 +98,24 @@
   font-size: 0.8125rem;
 }
 
+.projectScreenshot a,
+.projectScreenshot img {
+  display: block;
+}
+
+.projectScreenshot img {
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--home-line);
+  border-radius: 0.4375rem;
+}
+
+.projectScreenshot figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--home-muted);
+  font-size: 0.8125rem;
+}
+
 .project {
   border-block-start: 1px solid var(--home-line);
   scroll-margin-block-start: 2.375rem;
