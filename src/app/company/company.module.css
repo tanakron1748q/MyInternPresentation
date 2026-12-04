@@ -51,7 +51,7 @@
   gap: 0.65rem;
   padding-inline: 0.9rem;
   border-radius: 0.25rem;
-  background: #dc321d;
+  background: var(--primary);
   color: #fff;
   text-decoration: none;
 }
