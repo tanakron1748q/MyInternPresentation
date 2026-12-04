@@ -6,6 +6,7 @@ import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
 import styles from "@/components/project-page.module.css";
 import { BetterStorageProject } from "./case-studies/better-storage/better-storage-project";
+import { CarCareAiProject } from "./case-studies/carcare-ai/carcare-ai-project";
 import { caseStudy } from "./case-studies/corporate-website/content";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
 import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
@@ -14,8 +15,8 @@ import { SpookflyProject } from "./case-studies/spookfly/spookfly-project";
 import { SquestProject } from "./case-studies/squest/squest-project";
 
 export const metadata: Metadata = {
-  title: "CODESMASH, Gobblet, Squest Game, Spooky Fly และ Better Storage",
-  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH เกม Gobblet, Squest Game และ Spooky Fly รวมถึงคลังผลงาน AI Better Storage",
+  title: "CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI",
+  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH เกม Gobblet, Squest Game และ Spooky Fly คลังผลงาน Better Storage และแอป CarCare AI",
 };
 
 const contentFlow = [
@@ -45,6 +46,7 @@ export default function Home() {
               <a className={styles.heroLink} href="#squest">ข้ามไป Squest Game <span aria-hidden="true">↓</span></a>
               <a className={styles.heroLink} href="#spookfly">ข้ามไป Spooky Fly <span aria-hidden="true">↓</span></a>
               <a className={styles.heroLink} href="#better-storage">ข้ามไป Better Storage <span aria-hidden="true">↓</span></a>
+              <a className={styles.heroLink} href="#carcare-ai">ข้ามไป CarCare AI <span aria-hidden="true">↓</span></a>
               <a className={styles.heroLink} href="#game-prototypes">ลองเล่นเกมต้นแบบ <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -133,10 +135,12 @@ export default function Home() {
 
         <BetterStorageProject />
 
+        <CarCareAiProject />
+
         <PrototypeProject />
 
         <footer className={styles.footer}>
-          <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game, Spooky Fly และ Better Storage</span>
+          <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI</span>
           <Link href={caseStudy.href}>กรณีศึกษาเว็บไซต์องค์กร</Link>
         </footer>
       </div>
