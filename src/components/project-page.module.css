@@ -72,6 +72,17 @@
   font-weight: var(--weight-medium);
 }
 
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-block-start: 1.4375rem;
+}
+
+.heroLinks .heroLink {
+  margin-block-start: 0;
+}
+
 .heroLink:hover,
 .footer a:hover {
   text-decoration-thickness: 2px;
