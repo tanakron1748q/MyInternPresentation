@@ -11,7 +11,7 @@ const media = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/case-studies/spookfly`
 export function SpookflyProject() {
   return (
     <article id="spookfly" className={page.project} aria-labelledby="spookfly-title">
-      <div className={page.hero}>
+      <div className={page.hero} data-project-intro>
         <div>
           <h2 id="spookfly-title" className={page.heroTitle}>{spookfly.title}</h2>
           <p className={page.subtitle}>{spookfly.subtitle}</p>

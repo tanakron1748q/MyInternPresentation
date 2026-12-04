@@ -38,7 +38,7 @@ function BoardPreview() {
 export function GobbletProject() {
   return (
     <article id="gobblet" className={page.project} aria-labelledby="gobblet-title">
-      <div className={page.hero}>
+      <div className={page.hero} data-project-intro>
         <div>
           <p className={page.eyebrow}>โปรเจกต์ถัดไป</p>
           <h2 id="gobblet-title" className={page.heroTitle}>{gobblet.title}</h2>

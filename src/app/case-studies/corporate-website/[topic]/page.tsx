@@ -45,7 +45,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
           <span aria-hidden="true">←</span> กลับไปที่ปัญหาทั้งหมด
         </Link>
 
-        <header className={styles.header}>
+        <header className={styles.header} data-page-intro>
           <p className={styles.topicName}>{entry.title}</p>
           <h1>{entry.heading}</h1>
           <p className={styles.lead}>{entry.summary}</p>

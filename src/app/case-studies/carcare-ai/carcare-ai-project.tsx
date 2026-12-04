@@ -10,7 +10,7 @@ const quotationImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/case-studies/
 export function CarCareAiProject() {
   return (
     <article id="carcare-ai" className={styles.project} aria-labelledby="carcare-ai-title">
-      <div className={styles.hero}>
+      <div className={styles.hero} data-project-intro>
         <div>
           <h2 id="carcare-ai-title" className={styles.heroTitle}>{carCare.title}</h2>
           <p className={styles.subtitle}>{carCare.subtitle}</p>

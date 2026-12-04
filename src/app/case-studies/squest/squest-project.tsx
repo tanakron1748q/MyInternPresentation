@@ -39,7 +39,7 @@ function QuizPreview() {
 export function SquestProject() {
   return (
     <article id="squest" className={page.project} aria-labelledby="squest-title">
-      <div className={page.hero}>
+      <div className={page.hero} data-project-intro>
         <div>
           <h2 id="squest-title" className={page.heroTitle}>{squest.title}</h2>
           <p className={page.subtitle}>{squest.subtitle}</p>

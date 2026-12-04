@@ -10,7 +10,7 @@ const reviewImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/case-studies/bet
 export function BetterStorageProject() {
   return (
     <article id="better-storage" className={styles.project} aria-labelledby="better-storage-title">
-      <div className={styles.hero}>
+      <div className={styles.hero} data-project-intro>
         <div>
           <h2 id="better-storage-title" className={styles.heroTitle}>{betterStorage.title}</h2>
           <p className={styles.subtitle}>{betterStorage.subtitle}</p>

@@ -55,7 +55,7 @@ function WorkSection({ topic }: { topic: (typeof caseStudy.topics)[number] }) {
 export default function CorporateWebsiteCaseStudy() {
   return (
     <SiteFrame page="case-study">
-      <section className="case-hero" aria-labelledby="page-title">
+      <section className="case-hero" aria-labelledby="page-title" data-page-intro>
         <nav className="breadcrumb" aria-label="ตำแหน่งปัจจุบัน">
           <Link href="/">หน้าแรก</Link>
           <span aria-hidden="true">/</span>

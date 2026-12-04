@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <div className={styles.container}>
-        <section className={styles.hero} aria-labelledby="project-title">
+        <section className={styles.hero} aria-labelledby="project-title" data-page-intro>
           <div>
             <p className={styles.eyebrow}>บันทึกการฝึกงาน</p>
             <h1 id="project-title" className={styles.heroTitle}>CODESMASH</h1>
