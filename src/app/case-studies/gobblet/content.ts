@@ -32,6 +32,7 @@ export const gobblet = {
         { name: "Git", icon: "git" },
         { name: "GitHub", icon: "github" },
         { name: "Docker Compose", icon: "docker" },
+        { name: "Antigravity", icon: "antigravity" },
       ],
     },
     {

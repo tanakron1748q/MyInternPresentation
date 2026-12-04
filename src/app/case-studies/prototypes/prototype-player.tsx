@@ -141,17 +141,29 @@ export function PrototypePlayer({ games }: { games: readonly Prototype[] }) {
                       </button>
                     )}
                   </div>
-                  <div className={styles.actions}>
-                    {isPlaying && <button type="button" onClick={closeGame}>ปิดเกม</button>}
+                  <div className={styles.actions} role="group" aria-label="ตัวควบคุมเกม">
                     {isPlaying && canFullscreen && (
-                      <button type="button" onClick={toggleFullscreen}>
-                        <span className={styles.enterFullscreen}>เต็มจอ</span>
-                        <span className={styles.exitFullscreen}>ออกจากเต็มจอ</span>
+                      <button className={styles.action} type="button" onClick={toggleFullscreen}>
+                        <span className={styles.enterFullscreen}>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" /></svg>
+                          เต็มจอ
+                        </span>
+                        <span className={styles.exitFullscreen}>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5" /></svg>
+                          ออกจากเต็มจอ
+                        </span>
                       </button>
                     )}
-                    <a ref={gameLink} href={gameUrl} target="_blank" rel="noopener noreferrer" aria-label={`เปิด ${title} ในแท็บใหม่`}>
-                      เปิดในแท็บใหม่ <span aria-hidden="true">↗</span>
+                    <a className={styles.action} ref={gameLink} href={gameUrl} target="_blank" rel="noopener noreferrer" aria-label={`เปิด ${title} ในแท็บใหม่`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-8 8m8 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></svg>
+                      เปิดในแท็บใหม่
                     </a>
+                    {isPlaying && (
+                      <button className={`${styles.action} ${styles.closeAction}`} type="button" onClick={closeGame}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                        ปิดเกม
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

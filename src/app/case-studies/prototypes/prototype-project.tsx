@@ -27,13 +27,19 @@ const games = [
   },
 ];
 
-const technologies = [{
-  title: "เกมบนเว็บ",
-  items: [
-    { name: "HTML5 Canvas", icon: "html5" },
-    { name: "JavaScript", icon: "javascript" },
-  ],
-}];
+const technologies = [
+  {
+    title: "เกมบนเว็บ",
+    items: [
+      { name: "HTML5 Canvas", icon: "html5" },
+      { name: "JavaScript", icon: "javascript" },
+    ],
+  },
+  {
+    title: "AI ที่ใช้",
+    items: [{ name: "GLM 5.3 · Chat", icon: "zai" }],
+  },
+];
 
 export function PrototypeProject() {
   return (
