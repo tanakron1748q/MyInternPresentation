@@ -49,6 +49,10 @@
     scroll-behavior: smooth;
   }
 
+  a {
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
   [data-page-intro] {
     animation: portfolio-enter 320ms var(--motion-ease);
   }
@@ -59,11 +63,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 65%;
     }
-  }
-
-  [data-page-intro]:focus-within,
-  [data-project-intro]:focus-within {
-    animation: none;
   }
 }
 
