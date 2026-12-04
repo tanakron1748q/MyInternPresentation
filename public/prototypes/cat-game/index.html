@@ -1,0 +1,4426 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#161210" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>ผู้พิทักษ์ — เกมแมวเฝ้าสวิต</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #f2e6d0;
+        --sub: #b7a68e;
+        --amber: #ffb03a;
+        --amber-soft: #ffd98c;
+        --red: #ff5347;
+        --green: #9fd07c;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #161210;
+        color: var(--ink);
+        font-family: "Mitr", sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      #cv {
+        position: fixed;
+        inset: 0;
+        display: block;
+        touch-action: none;
+      }
+
+      /* ---------- HUD ---------- */
+      #hud {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 14px;
+        padding-top: calc(12px + env(safe-area-inset-top, 0px));
+        pointer-events: none;
+      }
+      .hud-side {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        background: rgba(20, 15, 11, 0.62);
+        border: 1px solid rgba(242, 230, 208, 0.13);
+        border-radius: 999px;
+        padding: 5px 14px;
+      }
+      .hud-label {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--sub);
+        letter-spacing: 0.06em;
+      }
+      .hud-strong {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--amber-soft);
+      }
+      #hudDots {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 2px 2px;
+        flex-wrap: wrap;
+        max-width: 150px;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #3a3128;
+        border: 1px solid rgba(242, 230, 208, 0.16);
+        transition: background 0.2s;
+      }
+      .dot.on {
+        background: var(--amber);
+        border-color: var(--amber);
+        box-shadow: 0 0 9px rgba(255, 176, 58, 0.85);
+      }
+      #statusPill {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(20, 15, 11, 0.62);
+        border: 1px solid rgba(242, 230, 208, 0.13);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: nowrap;
+        transition:
+          border-color 0.25s,
+          background 0.25s;
+      }
+      #statusPill .dot {
+        width: 10px;
+        height: 10px;
+        flex: none;
+        background: var(--green);
+        box-shadow: 0 0 9px rgba(159, 208, 124, 0.7);
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      #statusPill.peek .dot {
+        background: #ffd257;
+        box-shadow: 0 0 9px rgba(255, 210, 87, 0.7);
+      }
+      #statusPill.peek {
+        border-color: rgba(255, 210, 87, 0.4);
+      }
+      #statusPill.peekwarn .dot {
+        background: #d9c07f;
+        box-shadow: 0 0 9px rgba(217, 192, 127, 0.7);
+      }
+      #statusPill.peekwarn {
+        border-color: rgba(217, 192, 127, 0.45);
+      }
+      #statusPill.danger .dot,
+      #statusPill.clear .dot,
+      #statusPill.warn .dot {
+        background: var(--red);
+        box-shadow: 0 0 11px rgba(255, 83, 71, 0.9);
+      }
+      #statusPill.danger {
+        border-color: rgba(255, 83, 71, 0.5);
+        color: #ffd9d4;
+      }
+      #statusPill.clear {
+        border-color: rgba(255, 176, 58, 0.55);
+      }
+      #statusPill.warn {
+        border-color: rgba(255, 83, 71, 0.7);
+        color: #ffe2dd;
+        background: rgba(64, 13, 9, 0.75);
+        animation: pillBlink 0.5s infinite;
+      }
+      @keyframes pillBlink {
+        0%,
+        100% {
+          background: rgba(64, 13, 9, 0.75);
+        }
+        50% {
+          background: rgba(158, 28, 18, 0.8);
+        }
+      }
+      @keyframes pillPulse {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.35);
+        }
+      }
+      #statusPill.danger .dot {
+        animation: pillPulse 0.45s infinite alternate;
+      }
+      #statusPill.warn .dot {
+        animation: pillPulse 0.28s infinite alternate;
+      }
+
+      #hint {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        z-index: 4;
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--sub);
+        pointer-events: none;
+        letter-spacing: 0.02em;
+        padding: 0 14px;
+      }
+      #hint b {
+        color: var(--amber-soft);
+        font-weight: 500;
+      }
+      @keyframes hintPulse {
+        0%,
+        100% {
+          opacity: 0.65;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      #hint {
+        animation: hintPulse 2.4s infinite;
+      }
+
+      /* ---------- ปุ่มทั่วไป ---------- */
+      .btn {
+        font-family: inherit;
+        font-size: 19px;
+        font-weight: 600;
+        color: #241605;
+        background: var(--amber);
+        border: none;
+        border-radius: 999px;
+        padding: 14px 46px;
+        cursor: pointer;
+        box-shadow:
+          0 6px 0 #9c6210,
+          0 14px 30px rgba(0, 0, 0, 0.45);
+        transition:
+          transform 0.12s,
+          box-shadow 0.12s;
+      }
+      .btn:active {
+        transform: translateY(4px);
+        box-shadow:
+          0 2px 0 #9c6210,
+          0 8px 16px rgba(0, 0, 0, 0.4);
+      }
+      .btn.sm {
+        font-size: 15px;
+        padding: 11px 26px;
+        box-shadow:
+          0 4px 0 #9c6210,
+          0 8px 18px rgba(0, 0, 0, 0.4);
+      }
+      .btn.sm:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #9c6210;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid rgba(242, 230, 208, 0.28);
+        box-shadow: none;
+      }
+      .btn.ghost:active {
+        transform: translateY(1px);
+        box-shadow: none;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(20, 15, 11, 0.62);
+        border: 1px solid rgba(242, 230, 208, 0.18);
+        border-radius: 12px;
+        color: var(--amber-soft);
+        cursor: pointer;
+        transition: 0.15s;
+        pointer-events: auto;
+      }
+      .icon-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+      .foot {
+        margin-top: 16px;
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--sub);
+        letter-spacing: 0.03em;
+      }
+
+      @media (hover: hover) {
+        .btn:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 8px 0 #9c6210,
+            0 18px 34px rgba(0, 0, 0, 0.5);
+        }
+        .btn.ghost:hover {
+          transform: none;
+          border-color: var(--amber-soft);
+          color: var(--amber-soft);
+        }
+        .icon-btn:hover {
+          border-color: var(--amber);
+          color: var(--amber);
+        }
+      }
+
+      /* ---------- Overlay screens ---------- */
+      .screen {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        background: rgba(13, 9, 6, 0.52);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        overflow: auto;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .title-wrap {
+        max-width: 640px;
+        width: 100%;
+        text-align: center;
+        padding: 26px 10px;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+      }
+      .kicker {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.42em;
+        color: var(--amber);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: clamp(46px, 11vw, 84px);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: 0.01em;
+      }
+      h1.small {
+        font-size: clamp(36px, 8vw, 60px);
+      }
+      .rule-line {
+        width: 52px;
+        height: 3px;
+        background: var(--amber);
+        border-radius: 2px;
+        margin: 18px auto 14px;
+        opacity: 0.9;
+      }
+      .tagline {
+        font-size: 16.5px;
+        font-weight: 300;
+        color: var(--ink);
+        opacity: 0.92;
+        max-width: 460px;
+        margin: 0 auto 22px;
+        line-height: 1.65;
+      }
+      .title-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .legend {
+        max-width: 490px;
+        margin: 0 auto 20px;
+        text-align: left;
+        border-top: 1px solid rgba(242, 230, 208, 0.14);
+        border-bottom: 1px solid rgba(242, 230, 208, 0.14);
+      }
+      .lg {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 6px;
+      }
+      .lg + .lg {
+        border-top: 1px solid rgba(242, 230, 208, 0.09);
+      }
+      .lg svg {
+        flex: none;
+        width: 64px;
+        height: 50px;
+      }
+      .lg b {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .lg span {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 300;
+        color: var(--sub);
+        line-height: 1.5;
+      }
+      .tag {
+        margin-left: auto;
+        flex: none;
+        font-style: normal;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 11px;
+        border-radius: 999px;
+        letter-spacing: 0.05em;
+      }
+      .tag.ok {
+        color: #cfeab6;
+        background: rgba(159, 208, 124, 0.14);
+        border: 1px solid rgba(159, 208, 124, 0.35);
+      }
+      .tag.bad {
+        color: #ffc9c3;
+        background: rgba(255, 83, 71, 0.13);
+        border: 1px solid rgba(255, 83, 71, 0.4);
+      }
+
+      .rules {
+        list-style: none;
+        max-width: 490px;
+        margin: 0 auto 26px;
+        text-align: left;
+      }
+      .rules li {
+        display: flex;
+        gap: 13px;
+        align-items: baseline;
+        padding: 7px 6px;
+        font-size: 14px;
+        font-weight: 300;
+        color: var(--ink);
+        opacity: 0.9;
+        line-height: 1.6;
+      }
+      .rules li span {
+        flex: none;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--amber);
+        opacity: 0.85;
+      }
+      .rules li b {
+        color: var(--amber-soft);
+        font-weight: 500;
+      }
+      .rules li em {
+        font-style: normal;
+        color: #ffc9c3;
+        font-weight: 500;
+      }
+
+      /* Game over */
+      #overScreen {
+        align-items: flex-end;
+        padding-bottom: calc(8vh + env(safe-area-inset-bottom, 0px));
+      }
+      .over-wrap {
+        text-align: center;
+        max-width: 520px;
+      }
+      .over-kicker {
+        font-size: 12px;
+        letter-spacing: 0.4em;
+        color: var(--red);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .over-wrap h2 {
+        font-size: clamp(34px, 7vw, 52px);
+        font-weight: 700;
+        color: #ffd9d4;
+        margin-bottom: 6px;
+      }
+      #overTitle {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--amber-soft);
+        margin-bottom: 6px;
+      }
+      #overDesc {
+        font-size: 15px;
+        font-weight: 300;
+        color: var(--ink);
+        opacity: 0.9;
+        line-height: 1.7;
+        max-width: 420px;
+        margin: 0 auto 10px;
+      }
+      #overSub {
+        font-size: 13px;
+        color: var(--sub);
+        margin-bottom: 20px;
+      }
+      .over-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      /* Clear toast */
+      #clearToast {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        text-shadow: 0 3px 26px rgba(0, 0, 0, 0.6);
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .ct-title {
+        font-size: clamp(36px, 8vw, 60px);
+        font-weight: 700;
+        color: var(--amber-soft);
+        animation: toastIn 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+      }
+      .ct-line {
+        width: 64px;
+        height: 3px;
+        background: var(--amber);
+        border-radius: 2px;
+        margin: 6px 0;
+        animation: toastIn 0.4s 0.08s both;
+      }
+      .ct-sub {
+        font-size: 15px;
+        font-weight: 300;
+        color: var(--ink);
+        animation: toastIn 0.4s 0.14s both;
+      }
+
+      /* ---------- หน้าพักเกม ---------- */
+      .pause-box {
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+        padding: 34px 30px;
+        background: #201811;
+        border: 1px solid rgba(242, 230, 208, 0.16);
+        border-radius: 20px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      }
+      .pause-box h2 {
+        font-size: 34px;
+        font-weight: 700;
+        margin: 2px 0 6px;
+      }
+      #pauseInfo {
+        font-size: 14px;
+        color: var(--sub);
+        margin-bottom: 22px;
+      }
+      .pause-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pause-btns .btn {
+        width: 100%;
+      }
+
+      /* ---------- หน้าตั้งค่า ---------- */
+      #settingsScreen {
+        z-index: 30;
+      }
+      .settings-panel {
+        width: min(740px, 96vw);
+        max-height: min(88vh, 920px);
+        display: flex;
+        flex-direction: column;
+        background: #201811;
+        border: 1px solid rgba(242, 230, 208, 0.16);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      }
+      .settings-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 22px;
+        padding-top: calc(16px + env(safe-area-inset-top, 0px));
+        border-bottom: 1px solid rgba(242, 230, 208, 0.12);
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .settings-head .kicker {
+        margin-bottom: 2px;
+      }
+      .settings-title {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .settings-body {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 4px 22px 18px;
+        scrollbar-width: thin;
+        scrollbar-color: #4a3b2c transparent;
+      }
+      .settings-body::-webkit-scrollbar {
+        width: 9px;
+      }
+      .settings-body::-webkit-scrollbar-thumb {
+        background: #4a3b2c;
+        border-radius: 5px;
+      }
+      .set-sec {
+        padding: 16px 0 14px;
+        border-bottom: 1px dashed rgba(242, 230, 208, 0.1);
+      }
+      .set-sec:last-child {
+        border-bottom: none;
+      }
+      .set-sec-title {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--amber);
+        letter-spacing: 0.1em;
+        margin-bottom: 6px;
+      }
+      .settings-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 14px 22px;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid rgba(242, 230, 208, 0.12);
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .settings-foot-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .settings-note {
+        font-size: 11.5px;
+        color: var(--sub);
+      }
+      #howToScreen {
+        z-index: 30;
+      }
+      .howto-panel .legend,
+      .howto-panel .rules {
+        max-width: none;
+      }
+
+      /* chips พรีเซ็ต */
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .chip {
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 7px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        background: rgba(255, 235, 200, 0.06);
+        border: 1px solid rgba(242, 230, 208, 0.18);
+        color: var(--ink);
+        transition: 0.15s;
+      }
+      .chip.on {
+        background: var(--amber);
+        color: #241605;
+        border-color: var(--amber);
+        font-weight: 600;
+      }
+      .chip.custom {
+        cursor: default;
+        opacity: 0.75;
+        border-style: dashed;
+      }
+      .chip.custom.on {
+        background: rgba(255, 235, 200, 0.12);
+        color: var(--amber-soft);
+        border-color: var(--amber-soft);
+      }
+
+      /* แถบสัดส่วน action */
+      .probwrap {
+        margin: 6px 0 4px;
+      }
+      .probbar {
+        display: flex;
+        height: 16px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.45);
+        background: #141110;
+      }
+      .probbar i {
+        height: 100%;
+        transition: width 0.25s;
+      }
+      .pb-peek {
+        background: #9fd07c;
+      }
+      .pb-close {
+        background: #ff5347;
+      }
+      .pb-watch {
+        background: #ffd257;
+      }
+      .prolegend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .pl {
+        font-size: 12.5px;
+        color: var(--sub);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pl b {
+        color: var(--ink);
+        font-weight: 600;
+        min-width: 34px;
+      }
+      .pl::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--pc);
+        box-shadow: 0 0 6px var(--pc);
+      }
+      .pl.peek {
+        --pc: #9fd07c;
+      }
+      .pl.close {
+        --pc: #ff5347;
+      }
+      .pl.watch {
+        --pc: #ffd257;
+      }
+      .probnote {
+        font-size: 11.5px;
+        color: var(--sub);
+        margin-top: 8px;
+        opacity: 0.85;
+        line-height: 1.5;
+      }
+
+      /* สไลเดอร์ */
+      .ctl {
+        margin: 13px 0;
+      }
+      .ctl-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 2px;
+      }
+      .ctl-name {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.35;
+      }
+      .ctl-name small {
+        display: block;
+        font-size: 11px;
+        color: var(--sub);
+        font-weight: 300;
+        margin-top: 1px;
+      }
+      .ctl-val {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--amber-soft);
+        min-width: 78px;
+        text-align: right;
+        flex: none;
+      }
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 26px;
+        background: transparent;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      input[type="range"]::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 3px;
+        background: #3a2f24;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--amber);
+        border: 3px solid #241605;
+        margin-top: -6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      }
+      input[type="range"]::-moz-range-track {
+        height: 6px;
+        border-radius: 3px;
+        background: #3a2f24;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--amber);
+        border: 3px solid #241605;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      }
+
+      /* toggle */
+      .tgl {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 13px 0;
+        cursor: pointer;
+      }
+      .tgl input {
+        display: none;
+      }
+      .tgl .tr {
+        flex: none;
+        width: 42px;
+        height: 24px;
+        border-radius: 999px;
+        background: #3a2f24;
+        position: relative;
+        transition: background 0.2s;
+        margin-top: 2px;
+      }
+      .tgl .tr::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #8a7a64;
+        transition: 0.2s;
+      }
+      .tgl input:checked + .tr {
+        background: var(--amber);
+      }
+      .tgl input:checked + .tr::after {
+        left: 21px;
+        background: #241605;
+      }
+
+      /* ============================================================
+     มือถือ / จอสัมผัส
+  ============================================================ */
+      @media (pointer: coarse) {
+        .btn,
+        .chip,
+        .icon-btn,
+        .tgl {
+          touch-action: manipulation;
+        }
+        input[type="range"] {
+          height: 34px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+          width: 26px;
+          height: 26px;
+          margin-top: -10px;
+        }
+        input[type="range"]::-moz-range-thumb {
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      /* จอแคบ (มือถือแนวตั้ง): HUD 2 แถว + ตั้งค่าเต็มจอ */
+      @media (max-width: 639px) {
+        #hud {
+          padding: 8px 10px;
+          padding-top: calc(8px + env(safe-area-inset-top, 0px));
+          row-gap: 6px;
+        }
+        .hud-side {
+          padding: 4px 10px;
+        }
+        .hud-strong {
+          font-size: 15px;
+        }
+        #hudDots {
+          max-width: 132px;
+        }
+        #statusPill {
+          order: 5;
+          flex-basis: 100%;
+          justify-content: center;
+          font-size: 13px;
+          padding: 6px 12px;
+        }
+        #hint {
+          top: 116px;
+          font-size: 12px;
+        }
+        .screen {
+          padding: 14px;
+        }
+        #settingsScreen {
+          padding: 0;
+        }
+        .settings-panel {
+          width: 100%;
+          max-height: 100vh;
+          max-height: 100dvh;
+          height: 100vh;
+          height: 100dvh;
+          border-radius: 0;
+          border-left: none;
+          border-right: none;
+        }
+        .settings-head {
+          padding: 12px 14px;
+          padding-top: calc(12px + env(safe-area-inset-top, 0px));
+        }
+        .settings-body {
+          padding: 4px 14px 14px;
+        }
+        .settings-foot {
+          padding: 12px 14px;
+          padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        }
+        .settings-note {
+          display: none;
+        }
+        .settings-title {
+          font-size: 20px;
+        }
+        .title-wrap {
+          padding: 18px 6px;
+        }
+        .lg svg {
+          width: 52px;
+          height: 42px;
+        }
+        .lg b {
+          font-size: 13.5px;
+        }
+        .lg span {
+          font-size: 11.5px;
+        }
+        .rules li {
+          font-size: 12.5px;
+        }
+        .tagline {
+          font-size: 14.5px;
+        }
+        .title-actions {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+        .title-actions .btn {
+          width: 100%;
+        }
+        .btn {
+          font-size: 16px;
+          padding: 12px 28px;
+        }
+        .btn.sm {
+          font-size: 13.5px;
+          padding: 9px 18px;
+        }
+        .icon-btn {
+          width: 36px;
+          height: 36px;
+        }
+        .icon-btn svg {
+          width: 14px;
+          height: 14px;
+        }
+        .howto-panel .lg svg {
+          width: 48px;
+          height: 38px;
+        }
+        .ct-title {
+          font-size: clamp(30px, 10vw, 44px);
+        }
+        .pause-box {
+          padding: 26px 20px;
+        }
+      }
+
+      /* จอแคบมาก (มือถือจอเล็ก เช่น iPhone SE) */
+      @media (max-width: 360px) {
+        .btn {
+          font-size: 14.5px;
+          padding: 11px 20px;
+        }
+        .btn.sm {
+          font-size: 12.5px;
+          padding: 8px 14px;
+        }
+        h1 {
+          font-size: clamp(38px, 12vw, 60px);
+        }
+        .tagline {
+          font-size: 13px;
+          line-height: 1.55;
+        }
+        .settings-title {
+          font-size: 17px;
+        }
+        .lg b {
+          font-size: 12.5px;
+        }
+        .lg span {
+          font-size: 11px;
+        }
+        .rules li {
+          font-size: 11.5px;
+          gap: 9px;
+          padding: 6px 4px;
+        }
+        .lg {
+          gap: 10px;
+          padding: 8px 4px;
+        }
+        .lg svg {
+          width: 44px;
+          height: 34px;
+        }
+      }
+
+      /* จอเตี้ย (มือถือแนวนอน): HUD กระชับแถวเดียว */
+      @media (max-height: 620px) {
+        #hud {
+          padding: 6px 10px;
+          padding-top: calc(6px + env(safe-area-inset-top, 0px));
+          gap: 8px;
+        }
+        .hud-label {
+          display: none;
+        }
+        .hud-side {
+          padding: 3px 9px;
+        }
+        .hud-strong {
+          font-size: 14px;
+        }
+        #hudDots {
+          max-width: 110px;
+        }
+        #statusPill {
+          font-size: 11.5px;
+          padding: 4px 10px;
+          gap: 6px;
+        }
+        #hint {
+          display: none;
+        }
+        .screen {
+          padding: 10px;
+        }
+        .settings-panel {
+          max-height: 100vh;
+          max-height: 100dvh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="cv"></canvas>
+
+    <!-- HUD ระหว่างเล่น -->
+    <header id="hud" class="hidden">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button id="pauseBtn" class="icon-btn" aria-label="พักเกม">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="7" y="5" width="3.5" height="14" rx="1.5" />
+            <rect x="13.5" y="5" width="3.5" height="14" rx="1.5" />
+          </svg>
+        </button>
+        <div class="hud-side">
+          <span class="hud-label">ด่าน</span
+          ><span class="hud-strong" id="hudLevel">1</span>
+        </div>
+      </div>
+      <div id="statusPill">
+        <span class="dot"></span
+        ><span id="statusText">ปลอดภัย — เปิดไฟต่อได้</span>
+      </div>
+      <div class="hud-side">
+        <span class="hud-label">ไฟ</span><span id="hudDots"></span>
+      </div>
+    </header>
+    <div id="hint" class="hidden">
+      กดค้างจน <b>วงแหวนวนครบ 1 วินาที</b> ไฟจึงติด —
+      <b>กล่องสั่นแรง + ! แดง = ปล่อยมือทันที</b> · ปุ่ม ⏸ มุมซ้ายบน = พักเกม
+    </div>
+
+    <!-- หน้าแรก -->
+    <div id="titleScreen" class="screen">
+      <div class="title-wrap">
+        <div class="kicker">Reflex · Stealth Timing</div>
+        <h1>ผู้พิทักษ์</h1>
+        <div class="rule-line"></div>
+        <p class="tagline">
+          แมวตัวหนึ่งเฝ้าแผงสวิตไฟอยู่ในกล่อง<br />เปิดไฟให้ครบทุกดวง
+          โดยไม่ให้มันจับได้คาหนังคาเขา
+        </p>
+
+
+        <div class="title-actions">
+          <button id="startBtn" class="btn">เริ่มเล่นด่านแรก</button>
+          <button id="howToBtn" class="btn ghost">วิธีเล่น</button>
+          <button id="settingsBtn" class="btn ghost">ตั้งค่าเกม</button>
+        </div>
+        <div class="foot" id="footNote">
+          Esc = พักเกม · ปุ่มตัวเลข 1–9, 0 บนคีย์บอร์ด (กดค้างได้) ·
+          ปรับความถี่/สัดส่วนแมวได้ในหน้าตั้งค่า
+        </div>
+      </div>
+    </div>
+
+    <!-- หน้าวิธีเล่น -->
+    <div id="howToScreen" class="screen hidden">
+      <div class="settings-panel howto-panel">
+        <div class="settings-head">
+          <div>
+            <div class="kicker">How To Play</div>
+            <div class="settings-title">วิธีเล่น &amp; กติกา</div>
+          </div>
+          <button id="howToClose" class="icon-btn" aria-label="ปิด">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <path d="M6 6 L18 18 M18 6 L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="settings-body" id="howToBody">
+        <div class="legend">
+          <div class="lg">
+            <svg viewBox="0 0 72 56" aria-hidden="true">
+              <text
+                x="46"
+                y="15"
+                font-size="11"
+                fill="#ffd98c"
+                font-family="Mitr, sans-serif"
+                font-weight="600"
+              >
+                z z
+              </text>
+              <path
+                d="M8 38 q-5 -6 0 -12 M12 42 q-5 -6 0 -12"
+                stroke="#b7a68e"
+                fill="none"
+                stroke-width="1.5"
+                opacity=".55"
+                stroke-linecap="round"
+              />
+              <path
+                d="M64 38 q5 -6 0 -12 M60 42 q5 -6 0 -12"
+                stroke="#b7a68e"
+                fill="none"
+                stroke-width="1.5"
+                opacity=".55"
+                stroke-linecap="round"
+              />
+              <g transform="rotate(-4 36 42)">
+                <rect
+                  x="14"
+                  y="26"
+                  width="44"
+                  height="24"
+                  rx="3"
+                  fill="#b28a5b"
+                />
+                <rect x="14" y="26" width="44" height="5" fill="#8f6c43" />
+                <rect
+                  x="25"
+                  y="22"
+                  width="22"
+                  height="8"
+                  rx="3"
+                  fill="#0d0a08"
+                />
+                <path
+                  d="M30 26.5 q3 3.4 6 0 M38 26.5 q3 3.4 6 0"
+                  stroke="#ffcf8a"
+                  stroke-width="1.8"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </g>
+            </svg>
+            <div>
+              <b>กล่องแกว่งช้า ๆ + zZ</b
+              ><span>แมวง่วย ๆ กำลังจะแง้มหัวออกมา — ปลอดภัย กดได้ตามปกติ</span>
+            </div>
+            <i class="tag ok">จะแง้ม</i>
+          </div>
+          <div class="lg">
+            <svg viewBox="0 0 72 56" aria-hidden="true">
+              <g fill="#ff5347">
+                <rect x="34" y="1" width="4" height="13" rx="2" />
+                <circle cx="36" cy="19" r="2.6" />
+              </g>
+              <path
+                d="M6 36 q-4 -5 0 -10 M10 40 q-4 -5 0 -10 M66 36 q4 -5 0 -10 M62 40 q4 -5 0 -10"
+                stroke="#ff8a76"
+                fill="none"
+                stroke-width="1.6"
+                opacity=".65"
+                stroke-linecap="round"
+              />
+              <g transform="rotate(4 36 42)">
+                <rect
+                  x="14"
+                  y="26"
+                  width="44"
+                  height="24"
+                  rx="3"
+                  fill="#b28a5b"
+                />
+                <rect x="14" y="26" width="44" height="5" fill="#8f6c43" />
+                <rect
+                  x="25"
+                  y="22"
+                  width="22"
+                  height="8"
+                  rx="3"
+                  fill="#0d0a08"
+                />
+                <circle cx="31" cy="26" r="2.5" fill="#ff5347" />
+                <circle cx="41" cy="26" r="2.5" fill="#ff5347" />
+              </g>
+            </svg>
+            <div>
+              <b>กล่องสั่นแรง + ตาแดง + !</b
+              ><span
+                >แมวกำลังจะโผล่เต็มตัว! ปล่อยมือทันที
+                และห้ามเริ่มกดดวงใหม่</span
+              >
+            </div>
+            <i class="tag bad">เตือนภัย</i>
+          </div>
+          <div class="lg">
+            <svg viewBox="0 0 72 56" aria-hidden="true">
+              <path d="M6 30 L1 21 L26 21 L26 30 Z" fill="#a17a4e" />
+              <path d="M66 30 L71 21 L46 21 L46 30 Z" fill="#a17a4e" />
+              <path d="M23 27 L19 9 L33 18 Z" fill="#17141b" />
+              <path d="M49 27 L53 9 L39 18 Z" fill="#17141b" />
+              <circle cx="36" cy="26" r="14" fill="#17141b" />
+              <path
+                d="M28 26 q3 3.4 6 0 M38 26 q3 3.4 6 0"
+                stroke="#93857a"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path d="M34.5 31 h3 l-1.5 2.6 z" fill="#c98a92" />
+              <rect x="6" y="30" width="60" height="24" rx="3" fill="#b28a5b" />
+              <rect x="6" y="30" width="60" height="4.5" fill="#8f6c43" />
+            </svg>
+            <div>
+              <b>แง้มแค่หัว ตาปิดสนิท</b
+              ><span>แค่แอบดูเฉย ๆ — ยังกดสวิตได้</span>
+            </div>
+            <i class="tag ok">ปลอดภัย</i>
+          </div>
+          <div class="lg">
+            <svg viewBox="0 0 72 56" aria-hidden="true">
+              <path d="M22 20 L17 2 L32 11 Z" fill="#17141b" />
+              <path d="M50 20 L55 2 L40 11 Z" fill="#17141b" />
+              <ellipse cx="36" cy="19" rx="15" ry="14" fill="#17141b" />
+              <ellipse cx="29.5" cy="18" rx="3" ry="4.6" fill="#ffd257" />
+              <ellipse cx="42.5" cy="18" rx="3" ry="4.6" fill="#ffd257" />
+              <circle cx="29.5" cy="18" r="1.6" fill="#241a10" />
+              <circle cx="42.5" cy="18" r="1.6" fill="#241a10" />
+              <path
+                d="M29.5 22 L12 34 M29.5 22 L22 42 M42.5 22 L60 34 M42.5 22 L50 42"
+                stroke="#ff8a5f"
+                stroke-width="1.6"
+                opacity=".5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M35.5 44 h-14 q-4 -8 2 -11"
+                stroke="#17141b"
+                stroke-width="7"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <ellipse cx="36" cy="36" rx="13" ry="12" fill="#17141b" />
+              <rect x="6" y="40" width="60" height="14" rx="3" fill="#b28a5b" />
+              <rect x="6" y="40" width="60" height="3.5" fill="#8f6c43" />
+            </svg>
+            <div>
+              <b>โผล่เต็มตัว + ลำแสงแดงกวาด</b
+              ><span
+                >กำลังเฝ้าสอดส่องทั้งแผง หรือบุกไปปิดไฟที่ติดอยู่ —
+                ห้ามกดเด็ดขาดทุกดวง</span
+              >
+            </div>
+            <i class="tag bad">อันตราย</i>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>
+            <span>01</span>กดค้างที่สวิตจนวงแหวนวนครบ <b>1 วินาที</b> ไฟจึงติด
+            (ปล่อยก่อน = ยกเลิก กดใหม่ได้)
+          </li>
+          <li>
+            <span>02</span>เปิดไฟสำเร็จแต่ละดวง ต้องพักครึ่งวินาทีก่อนกดดวงถัดไป
+            — แต่แมวไม่พักตาม
+          </li>
+          <li>
+            <span>03</span><b>กล่องแมวคือสัญญาณเตือนล่วงหน้า</b> —
+            <em>สั่นแรง + ! แดง = ปล่อยมือทันที</em> / แกว่งเบา + zZ = แมวง่วย
+            ปลอดภัย
+          </li>
+          <li>
+            <span>04</span
+            ><b>แมวปิดไฟที่ติดอยู่ได้!</b> ดวงที่มันพุ่งไปจะดับและต้องกดเปิดใหม่
+            — สวิตที่แมวเกาะอยู่คือกับดัก
+          </li>
+          <li>
+            <span>05</span>โดนจับเมื่อไหร่ = เริ่มด่านนั้นใหม่ทันที
+            ไม่มีระบบชีวิต ไม่มีคะแนน ผ่านด่านคือชัยชนะ
+          </li>
+        </ul>
+        </div>
+        <div class="settings-foot">
+          <div class="settings-foot-right" style="margin-left: auto">
+            <button id="howToDone" class="btn sm">เข้าใจแล้ว</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- หน้าตั้งค่า -->
+    <div id="settingsScreen" class="screen hidden">
+      <div class="settings-panel">
+        <div class="settings-head">
+          <div>
+            <div class="kicker">Game Settings</div>
+            <div class="settings-title">ตั้งค่าเกม</div>
+          </div>
+          <button id="settingsClose" class="icon-btn" aria-label="ปิด">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <path d="M6 6 L18 18 M18 6 L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="settings-body" id="settingsBody"></div>
+        <div class="settings-foot">
+          <button id="settingsReset" class="btn sm ghost">
+            คืนค่าเริ่มต้น
+          </button>
+          <div class="settings-foot-right">
+            <span class="settings-note"
+              >บันทึกอัตโนมัติไว้ในเครื่อง · สัดส่วน/จังหวะมีผลตั้งแต่รอบถัดไป ·
+              โครงสร้างด่านใช้ตอนเริ่มด่านใหม่</span
+            >
+            <button id="settingsDone" class="btn sm">เสร็จแล้ว</button>
+            <button id="settingsPlay" class="btn sm hidden">
+              เริ่มเล่นเลย
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- หน้าพักเกม -->
+    <div id="pauseScreen" class="screen hidden">
+      <div class="pause-box">
+        <div class="kicker">Paused</div>
+        <h2>พักเกม</h2>
+        <p id="pauseInfo"></p>
+        <div class="pause-btns">
+          <button id="resumeBtn" class="btn sm">เล่นต่อ</button>
+          <button id="pRestartBtn" class="btn sm ghost">
+            เริ่มด่านนี้ใหม่
+          </button>
+          <button id="pSettingsBtn" class="btn sm ghost">ตั้งค่า</button>
+          <button id="pMenuBtn" class="btn sm ghost">กลับเมนูหลัก</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div id="overScreen" class="screen hidden">
+      <div class="over-wrap">
+        <div class="over-kicker">CAUGHT</div>
+        <h2>จับได้แล้ว!</h2>
+        <div id="overTitle"></div>
+        <p id="overDesc"></p>
+        <div id="overSub"></div>
+        <button id="retryBtn" class="btn">ลองอีกครั้ง</button>
+        <div class="over-actions">
+          <button id="overSettingsBtn" class="btn sm ghost">ตั้งค่า</button>
+          <button id="overMenuBtn" class="btn sm ghost">กลับเมนูหลัก</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast ผ่านด่าน -->
+    <div id="clearToast" class="hidden">
+      <div class="ct-title">ผ่านด่าน <span id="ctLevel">1</span></div>
+      <div class="ct-line"></div>
+      <div class="ct-sub" id="ctNext"></div>
+    </div>
+
+    <!-- ชนะทั้งหมด -->
+    <div id="wonScreen" class="screen hidden">
+      <div class="title-wrap">
+        <div class="kicker">Mission Complete</div>
+        <h1 class="small">ครบทุกด่านแล้ว!</h1>
+        <div class="rule-line"></div>
+        <p class="tagline">
+          คุณเปิดไฟครบทุกดวง โดยที่แมวผู้พิทักษ์ไม่เคยจับตัวได้เลยสักครั้ง<br />...แมวกำลังนั่งมองคุณอยู่นะ
+          ตอนนี้
+        </p>
+        <div class="title-actions">
+          <button id="againBtn" class="btn">เล่นใหม่ตั้งแต่ด่านแรก</button>
+          <button id="wonMenuBtn" class="btn ghost">กลับเมนูหลัก</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        /* ============================================================
+   1) การตั้งค่าเกม (CFG) — ค่าเริ่มต้น + พรีเซ็ต + บันทึกลงเครื่อง
+============================================================ */
+        const LS_KEY = "guardianSwitchCfg_v1";
+
+        const DEFAULTS = {
+          peek: 35,
+          close: 35,
+          watch: 30,
+          probShift: true,
+          probShiftAmt: 6,
+          delayMin: 1000,
+          delayMax: 2200,
+          scaleDelay: true,
+          delayReduce: 9,
+          warnDur: 0.85,
+          warnReduce: 10,
+          showWarn: true,
+          peekDur: 0.7,
+          watchDur: 1.1,
+          watchGrow: 12,
+          closeDur: 1.7,
+          holdDur: 1.0,
+          cooldown: 0.5,
+          maxLevel: 7,
+          swStart: 2,
+          swPerLevel: 1,
+          swMax: 8,
+          startLevel: 1,
+          catCloses: true,
+          warnKill: false,
+          simCatWins: true,
+          practice: false,
+        };
+        const CFG = Object.assign({}, DEFAULTS);
+
+        const PRESETS = {
+          easy: {
+            peek: 60,
+            close: 20,
+            watch: 20,
+            probShift: true,
+            probShiftAmt: 4,
+            delayMin: 2200,
+            delayMax: 4200,
+            scaleDelay: true,
+            delayReduce: 6,
+            warnDur: 1.25,
+            warnReduce: 5,
+            showWarn: true,
+            peekDur: 0.85,
+            watchDur: 0.9,
+            watchGrow: 8,
+            closeDur: 2.0,
+            holdDur: 0.7,
+            cooldown: 0.4,
+          },
+          normal: {
+            peek: 35,
+            close: 35,
+            watch: 30,
+            probShift: true,
+            probShiftAmt: 6,
+            delayMin: 1000,
+            delayMax: 2200,
+            scaleDelay: true,
+            delayReduce: 9,
+            warnDur: 0.85,
+            warnReduce: 10,
+            showWarn: true,
+            peekDur: 0.7,
+            watchDur: 1.1,
+            watchGrow: 12,
+            closeDur: 1.7,
+            holdDur: 1.0,
+            cooldown: 0.5,
+          },
+          hard: {
+            peek: 18,
+            close: 42,
+            watch: 40,
+            probShift: true,
+            probShiftAmt: 8,
+            delayMin: 750,
+            delayMax: 1500,
+            scaleDelay: true,
+            delayReduce: 11,
+            warnDur: 0.6,
+            warnReduce: 13,
+            showWarn: true,
+            peekDur: 0.55,
+            watchDur: 1.35,
+            watchGrow: 16,
+            closeDur: 1.5,
+            holdDur: 1.1,
+            cooldown: 0.5,
+          },
+          insane: {
+            peek: 8,
+            close: 46,
+            watch: 46,
+            probShift: true,
+            probShiftAmt: 10,
+            delayMin: 450,
+            delayMax: 1000,
+            scaleDelay: true,
+            delayReduce: 13,
+            warnDur: 0.45,
+            warnReduce: 16,
+            showWarn: true,
+            peekDur: 0.45,
+            watchDur: 1.6,
+            watchGrow: 20,
+            closeDur: 1.3,
+            holdDur: 1.2,
+            cooldown: 0.45,
+          },
+        };
+        const PRESET_NAMES = {
+          easy: "ชิล ๆ",
+          normal: "ปกติ",
+          hard: "ยาก",
+          insane: "โหด",
+        };
+
+        function saveCfg() {
+          try {
+            localStorage.setItem(LS_KEY, JSON.stringify(CFG));
+          } catch (e) {}
+        }
+        function loadCfg() {
+          try {
+            const s = localStorage.getItem(LS_KEY);
+            if (s) {
+              const o = JSON.parse(s);
+              for (const k in DEFAULTS) if (o[k] !== undefined) CFG[k] = o[k];
+            }
+          } catch (e) {}
+        }
+
+        const CAT = "#17141b",
+          CAT_RIM = "#5c4f41";
+
+        // ตรวจหน้าจอสัมผัสครั้งเดียว (hit area / ข้อความเฉพาะมือถือ / สั่นเตือน)
+        const COARSE = !!(
+          window.matchMedia && matchMedia("(pointer:coarse)").matches
+        );
+        function vib(p) {
+          try {
+            if (navigator.vibrate) navigator.vibrate(p);
+          } catch (e) {}
+        }
+
+        const REASON_TEXT = {
+          caught: {
+            t: "แมวจับได้คาหนังคาเขา",
+            d: "คุณกดค้างทะลุช่วงที่กล่องสั่นเตือน จนแมวโผล่มาเห็นคา ๆ — กล่องสั่นแรงเมื่อไหร่ ให้ปล่อยมือทันที",
+          },
+          pressed: {
+            t: "แมวเห็นคุณกดสวิต",
+            d: "ตอนแมวโผล่เต็มตัวอยู่บนจอ การกดสวิตแม้แต่ดวงเดียว = โดนจับทันที ไม่ว่าแมวจะกำลังสอดส่องหรือบุกไปปิดไฟอยู่",
+          },
+          simultaneous: {
+            t: "จังหวะชนกันพอดีเป๊ะ",
+            d: "นิ้วของคุณลงบนสวิตในวินาทีเดียวกับที่แมวโผล่ขึ้นมา — ตามกติกาที่ตั้งไว้: จังหวะชนกัน แมวชนะเสมอ (เปลี่ยนได้ในหน้าตั้งค่า)",
+          },
+          trap: {
+            t: "เสียบมือเข้าไปในกับดัก",
+            d: "ไฟดวงนั้นแมวเพิ่งกดปิดไปและยังเกาะอยู่ตรงนั้นพอดี — สวิตที่แมวเกาะอยู่คือกับดัก รอให้มันกลับกล่องก่อนแล้วค่อยกดเปิดใหม่",
+          },
+          warnpress: {
+            t: "กดตอนกล่องกำลังสั่นเตือน",
+            d: 'แมวยังไม่โผล่ แต่คุณตั้งกติกาให้ "กดช่วงเตือน = แพ้ทันที" — ปรับกลับเป็นแค่สั่นปฏิเสธได้ในหน้าตั้งค่า',
+          },
+        };
+
+        // m = ข้อความสั้นสำหรับจอแคบ/เตี้ย
+        const STATUS = {
+          safe: { c: "", t: "ปลอดภัย — เปิดไฟต่อได้", m: "ปลอดภัย กดได้" },
+          peekwarn: {
+            c: "peekwarn",
+            t: "แมวง่วย ๆ กำลังจะแง้ม… ยังกดได้",
+            m: "แมวง่วง ๆ กดได้",
+          },
+          warn: {
+            c: "warn",
+            t: "แมวกำลังตื่น — ปล่อยมือเดี๋ยวนี้!",
+            m: "ปล่อยมือเดี๋ยวนี้!",
+          },
+          peek: {
+            c: "peek",
+            t: "แมวแง้มหัวง่วย ๆ — กดได้",
+            m: "แมวแง้ม กดได้",
+          },
+          watch: {
+            c: "danger",
+            t: "แมวสอดส่องทั้งแผง — ห้ามกด!",
+            m: "แมวเฝ้า — ห้ามกด!",
+          },
+          close: {
+            c: "danger",
+            t: "แมวบุกไปปิดไฟ — ห้ามแตะ!",
+            m: "แมวบุกปิดไฟ — ห้ามแตะ!",
+          },
+          clear: { c: "clear", t: "ครบทุกดวงแล้ว!", m: "ครบทุกดวงแล้ว!" },
+          over: { c: "danger", t: "โดนจับแล้ว…", m: "โดนจับแล้ว…" },
+        };
+
+        /* ============================================================
+   2) DOM
+============================================================ */
+        const $ = (s) => document.querySelector(s);
+        const cv = $("#cv"),
+          ctx = cv.getContext("2d");
+        const hud = $("#hud"),
+          statusPill = $("#statusPill"),
+          statusText = $("#statusText"),
+          hudLevel = $("#hudLevel"),
+          hudDots = $("#hudDots"),
+          hintEl = $("#hint"),
+          titleScreen = $("#titleScreen"),
+          overScreen = $("#overScreen"),
+          wonScreen = $("#wonScreen"),
+          clearToast = $("#clearToast"),
+          ctLevel = $("#ctLevel"),
+          ctNext = $("#ctNext"),
+          overTitle = $("#overTitle"),
+          overDesc = $("#overDesc"),
+          overSub = $("#overSub"),
+          startBtn = $("#startBtn"),
+          retryBtn = $("#retryBtn"),
+          againBtn = $("#againBtn"),
+          settingsScreen = $("#settingsScreen"),
+          settingsBody = $("#settingsBody"),
+          howToScreen = $("#howToScreen"),
+          pauseScreen = $("#pauseScreen"),
+          pauseInfo = $("#pauseInfo"),
+          footNote = $("#footNote");
+        const show = (el) => el.classList.remove("hidden"),
+          hide = (el) => el.classList.add("hidden");
+
+        /* ============================================================
+   3) ยูทิลิตี
+============================================================ */
+        const TAU = Math.PI * 2;
+        const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const rand = (a = 1, b) =>
+          b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+        const easeIn = (t) => t * t * t;
+        const easeInOut = (t) =>
+          t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        function pickWeighted(obj) {
+          let sum = 0;
+          for (const k in obj) sum += obj[k];
+          const ks = Object.keys(obj);
+          if (sum <= 0) return ks[(Math.random() * ks.length) | 0];
+          let r = Math.random() * sum,
+            acc = 0;
+          for (const k of ks) {
+            acc += obj[k];
+            if (r < acc) return k;
+          }
+          return ks[ks.length - 1];
+        }
+        function rr(g, x, y, w, h, r) {
+          r = Math.min(r, w / 2, h / 2);
+          g.beginPath();
+          g.moveTo(x + r, y);
+          g.arcTo(x + w, y, x + w, y + h, r);
+          g.arcTo(x + w, y + h, x, y + h, r);
+          g.arcTo(x, y + h, x, y, r);
+          g.arcTo(x, y, x + w, y, r);
+          g.closePath();
+        }
+        function hexMix(a, b, t) {
+          const pa = parseInt(a.slice(1), 16),
+            pb = parseInt(b.slice(1), 16);
+          const r = lerp(pa >> 16, pb >> 16, t) | 0,
+            g1 = lerp((pa >> 8) & 255, (pb >> 8) & 255, t) | 0,
+            bl = lerp(pa & 255, pb & 255, t) | 0;
+          return `rgb(${r},${g1},${bl})`;
+        }
+
+        /* ============================================================
+   4) สถานะเกม
+   Guardian: HIDDEN -> WARNING (กล่องสั่นเตือน) -> ACTIVE -> HIDDEN
+============================================================ */
+        const game = {
+          state: "menu",
+          paused: false,
+          level: 1,
+          n: 2,
+          switches: [],
+          guardian: null,
+          time: 0,
+          frame: 0,
+          cooldownUntil: -1,
+          amb: 0,
+          shake: 0,
+          flash: 0,
+          firstOpen: false,
+          notice: null,
+          overAt: 0,
+          overShown: false,
+          overReason: "caught",
+          clearAt: 0,
+          clearShown: false,
+        };
+        const L = {
+          sw: [],
+          board: null,
+          boxX: 0,
+          boxTop: 0,
+          boxW: 0,
+          boxH: 0,
+          boxBottom: 0,
+          floorY: 0,
+          shortScr: false,
+        };
+        const inputQueue = [];
+        const pointerMap = new Map();
+        const keyHeld = new Set();
+        let lastPointer = null,
+          hoverId = null;
+        const parts = [];
+        let catEyes = null;
+        let vign = null;
+
+        /* ============================================================
+   5) Canvas / Layout (ปรับตัวตามขนาด+แนวจอ รองรับมือถือ) / ฉากนิ่ง
+============================================================ */
+        let W = 0,
+          H = 0,
+          DPR = 1;
+        const staticCv = document.createElement("canvas");
+
+        function computeLayout() {
+          const n = game.n;
+          L.floorY = H * 0.76;
+          const narrow = W < 640,
+            shortScr = H < 620;
+          L.shortScr = shortScr;
+
+          // กล่องแมว: เล็กลงบนจอเตี้ย (มือถือแนวนอน) เพื่อเหลือพื้นที่ให้แผงสวิต
+          const bw = clamp(
+            Math.min(W * 0.36, H * (shortScr ? 0.4 : 0.46), 240),
+            120,
+            260,
+          );
+          L.boxW = bw;
+          L.boxH = bw * 0.72;
+          L.boxX = W / 2 - bw / 2;
+          L.boxBottom = Math.min(H - 12, L.floorY + H * 0.09);
+          L.boxTop = L.boxBottom - L.boxH;
+
+          // จุดเริ่มแผงสวิต: มือถือแนวตั้ง (HUD 2 แถว) เริ่มต่ำกว่า / จอเตี้ย เริ่มสูงขึ้น
+          const top = narrow && !shortScr ? 124 : shortScr ? 58 : 96;
+          const bottom = L.boxTop - (shortScr ? 40 : 52);
+          const availW = Math.min(W * 0.9, 880);
+          const availH = Math.max(100, bottom - top);
+          const gap = clamp(availW * 0.035, 12, 30);
+
+          // ค้นหาการจัดกริดที่ให้ปุ่มใหญ่สุด (จอกว้าง = เอนไปทางหลายคอลัมน์ เหมาะกับนิ้ว)
+          let best = null;
+          for (let rows = 1; rows <= Math.min(n, 3); rows++) {
+            const cols = Math.ceil(n / rows);
+            const s = Math.min(
+              120,
+              (availW - gap * (cols - 1)) / cols,
+              (availH - gap * (rows - 1)) / rows,
+            );
+            if (s < 42) continue;
+            const w = cols * s + (cols - 1) * gap,
+              h = rows * s + (rows - 1) * gap;
+            const score = s - Math.abs(w / Math.max(1, h) - 1.6) * 30;
+            if (!best || score > best.score) best = { rows, cols, s, score };
+          }
+          if (!best)
+            best = { rows: Math.ceil(n / 3), cols: 3, s: 42, score: 0 };
+          const { rows, cols, s } = best;
+
+          const pos = [];
+          for (let i = 0; i < n; i++) {
+            const r = (i / cols) | 0,
+              c = i % cols;
+            const rowLen = Math.min(cols, n - r * cols);
+            const startX = W / 2 - (rowLen * s + (rowLen - 1) * gap) / 2;
+            const x = startX + c * (s + gap) + s / 2;
+            const totalH = rows * s + (rows - 1) * gap;
+            const y = top + (availH - totalH) / 2 + r * (s + gap) + s / 2;
+            pos.push({ x, y, r: s / 2 });
+          }
+          L.sw = pos;
+
+          const xs = pos.map((p) => p.x - p.r),
+            xe = pos.map((p) => p.x + p.r),
+            ys = pos.map((p) => p.y - p.r),
+            ye = pos.map((p) => p.y + p.r + s * 0.34);
+          const pad = Math.max(26, s * 0.34);
+          L.board = {
+            x: Math.min(...xs) - pad,
+            y: Math.min(...ys) - pad - 16,
+            w: Math.max(...xe) - Math.min(...xs) + pad * 2,
+            h: Math.max(...ye) - Math.min(...ys) + pad * 2 + 16,
+          };
+        }
+
+        function buildStatic() {
+          staticCv.width = W * DPR;
+          staticCv.height = H * DPR;
+          const g = staticCv.getContext("2d");
+          g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+          g.fillStyle = "#261e17";
+          g.fillRect(0, 0, W, L.floorY);
+          g.fillStyle = "rgba(255,235,200,.024)";
+          for (let x = 0; x < W; x += 84) g.fillRect(x, 0, 42, L.floorY);
+          g.fillStyle = "rgba(0,0,0,.28)";
+          g.fillRect(0, 64, W, 2);
+          g.fillStyle = "rgba(255,240,220,.05)";
+          g.fillRect(0, 66, W, 1);
+
+          g.fillStyle = "#191310";
+          g.fillRect(0, L.floorY, W, H - L.floorY);
+          g.fillStyle = "#2e241b";
+          g.fillRect(0, L.floorY - 11, W, 11);
+          g.fillStyle = "rgba(255,235,200,.06)";
+          g.fillRect(0, L.floorY - 11, W, 2);
+          g.strokeStyle = "rgba(0,0,0,.3)";
+          g.lineWidth = 1.5;
+          const rows = 4,
+            fh = (H - L.floorY) / rows;
+          for (let i = 1; i <= rows; i++) {
+            const y = L.floorY + i * fh;
+            g.beginPath();
+            g.moveTo(0, y);
+            g.lineTo(W, y);
+            g.stroke();
+            const off = (i * 97) % Math.max(1, W);
+            g.beginPath();
+            g.moveTo(off, y - fh);
+            g.lineTo(off, y);
+            g.stroke();
+          }
+
+          if (L.board) {
+            const b = L.board;
+            g.fillStyle = "rgba(0,0,0,.3)";
+            rr(g, b.x + 5, b.y + 7, b.w, b.h, 16);
+            g.fill();
+            g.fillStyle = "#1a1410";
+            rr(g, b.x, b.y, b.w, b.h, 16);
+            g.fill();
+            g.strokeStyle = "#3a3026";
+            g.lineWidth = 2;
+            rr(g, b.x, b.y, b.w, b.h, 16);
+            g.stroke();
+            g.strokeStyle = "rgba(255,240,215,.06)";
+            g.lineWidth = 1;
+            g.beginPath();
+            g.moveTo(b.x + 14, b.y + 2.5);
+            g.lineTo(b.x + b.w - 14, b.y + 2.5);
+            g.stroke();
+            const sx = [b.x + 13, b.x + b.w - 13, b.x + 13, b.x + b.w - 13],
+              sy = [b.y + 13, b.y + 13, b.y + b.h - 13, b.y + b.h - 13];
+            for (let i = 0; i < 4; i++) {
+              g.beginPath();
+              g.arc(sx[i], sy[i], 3.6, 0, TAU);
+              g.fillStyle = "#0f0b09";
+              g.fill();
+              g.strokeStyle = "#4a3e33";
+              g.lineWidth = 1;
+              g.stroke();
+              g.beginPath();
+              g.moveTo(sx[i] - 2.2, sy[i]);
+              g.lineTo(sx[i] + 2.2, sy[i]);
+              g.stroke();
+            }
+            g.fillStyle = "rgba(240,225,200,.38)";
+            g.font = "500 11px Mitr, sans-serif";
+            g.textAlign = "left";
+            g.fillText("แผงสวิตไฟ · ห้องแมว", b.x + 26, b.y + 18);
+          }
+          vign = null;
+        }
+
+        function resize() {
+          DPR = Math.min(2, window.devicePixelRatio || 1);
+          W = innerWidth;
+          H = innerHeight;
+          cv.width = W * DPR;
+          cv.height = H * DPR;
+          cv.style.width = W + "px";
+          cv.style.height = H + "px";
+          computeLayout();
+          buildStatic();
+          if (L.shortScr) hide(hintEl);
+          setStatus(lastStatusKey, true); // รีเฟรชข้อความสถานะ สั้น/ยาว ตามขนาดจอใหม่
+        }
+
+        /* ============================================================
+   6) สร้างค่าต่อด่านจาก CFG
+============================================================ */
+        function levelConfig(lv) {
+          const c = CFG,
+            k = Math.max(0, lv - 1);
+          const n = clamp(Math.round(c.swStart + k * c.swPerLevel), 2, c.swMax);
+          const df = c.scaleDelay
+            ? Math.max(0.25, 1 - (k * c.delayReduce) / 100)
+            : 1;
+          const dMin = Math.max(300, c.delayMin * df);
+          const dMax = Math.max(dMin + 250, c.delayMax * df);
+          let peek = c.peek,
+            close = c.close,
+            watch = c.watch;
+          if (c.probShift && k > 0 && c.close + c.watch > 0) {
+            const shift = Math.min(c.peek * 0.7, k * c.probShiftAmt);
+            peek = c.peek - shift;
+            const rest = c.close + c.watch;
+            close = c.close + (shift * c.close) / rest;
+            watch = c.watch + (shift * c.watch) / rest;
+          }
+          const warn = c.showWarn
+            ? Math.max(0.15, c.warnDur * (1 - (k * c.warnReduce) / 100))
+            : 0;
+          return {
+            n,
+            delay: [dMin, dMax],
+            stage: { peek, close, watch },
+            warn,
+            peekDur: c.peekDur,
+            watchDur: Math.max(0.4, c.watchDur * (1 + (k * c.watchGrow) / 100)),
+            closeDur: c.closeDur,
+          };
+        }
+
+        /* ============================================================
+   7) Logic : สวิต + ผู้พิทักษ์
+============================================================ */
+        function prepareLevel(lv) {
+          game.level = lv;
+          const lc = levelConfig(lv);
+          game.n = lc.n;
+          computeLayout();
+          buildStatic();
+          game.switches = Array.from({ length: game.n }, (_, i) => ({
+            id: i,
+            state: "CLOSED",
+            holdStart: 0,
+            rejectT: 0,
+            flick: 0,
+          }));
+          buildDots();
+          return lc;
+        }
+
+        function startLevel(lv) {
+          lv = clamp(lv, 1, CFG.maxLevel);
+          const lc = prepareLevel(lv);
+          game.cooldownUntil = -1;
+          game.notice = null;
+          game.paused = false;
+          game.guardian = {
+            lc,
+            lv,
+            state: "HIDDEN",
+            stage: null,
+            appearAt: 0,
+            dur: 0,
+            appearFrame: -1,
+            target: null,
+            hasClosed: false,
+            warnAt: 0,
+            warnDur: 0,
+            nextAt: game.time + rand(lc.delay[0], lc.delay[1]) / 1000,
+          };
+          game.state = "playing";
+          game.overShown = false;
+          game.clearShown = false;
+          inputQueue.length = 0;
+          pointerMap.clear();
+          keyHeld.clear();
+          hide(overScreen);
+          hide(wonScreen);
+          hide(pauseScreen);
+          hide(clearToast);
+          show(hud);
+          hudLevel.textContent = lv;
+          if (lv === 1 && !game.firstOpen && !L.shortScr) show(hintEl);
+          else hide(hintEl);
+          setStatus("safe");
+        }
+
+        function updateGuardian() {
+          const gU = game.guardian;
+          if (!gU) return;
+          const lc = gU.lc;
+          if (gU.state === "HIDDEN") {
+            if (game.time >= gU.nextAt) {
+              gU.state = "WARNING";
+              gU.stage = pickWeighted(lc.stage);
+              gU.warnAt = game.time;
+              gU.warnDur = lc.warn;
+              gU.appearAt = game.time + lc.warn;
+              gU.appearFrame = -1;
+              gU.target = null;
+              gU.hasClosed = false;
+
+              if (gU.stage === "close") {
+                const lit = game.switches.filter((s) => s.state === "OFF");
+                if (lit.length)
+                  gU.target = lit[(Math.random() * lit.length) | 0].id;
+                else gU.stage = "watch";
+              }
+              if (gU.stage === "peek") gU.dur = lc.peekDur + rand(0.3);
+              else if (gU.stage === "watch") gU.dur = lc.watchDur + rand(0.35);
+              else gU.dur = lc.closeDur + rand(0.15);
+              if (gU.stage !== "peek") vib(45); // สั่นเตือนบนมือถือ (Android) ตอนกล่องเริ่มสั่นอันตราย
+            }
+          } else if (gU.state === "WARNING") {
+            if (game.time >= gU.appearAt) {
+              gU.state = "ACTIVE";
+              gU.appearFrame = game.frame;
+              if (gU.stage !== "peek") {
+                const holding = game.switches.find(
+                  (s) => s.state === "HOLDING",
+                );
+                if (holding) {
+                  gameOver("caught", holding.id);
+                  return;
+                }
+              }
+            }
+          } else {
+            // ACTIVE
+            if (gU.stage === "close" && gU.target != null && !gU.hasClosed) {
+              const ph = (game.time - gU.appearAt) / gU.dur;
+              if (ph >= 0.45) {
+                gU.hasClosed = true;
+                if (CFG.catCloses) {
+                  const s = game.switches[gU.target];
+                  if (s && s.state === "OFF") {
+                    s.state = "CLOSED";
+                    s.flick = 0.32;
+                    const p = L.sw[s.id];
+                    if (p) puff(p.x, p.y);
+                    updateDots();
+                  }
+                }
+              }
+            }
+            if (game.time >= gU.appearAt + gU.dur) {
+              gU.state = "HIDDEN";
+              gU.stage = null;
+              gU.target = null;
+              gU.nextAt = game.time + rand(lc.delay[0], lc.delay[1]) / 1000;
+            }
+          }
+        }
+
+        function dangerNow() {
+          const gU = game.guardian;
+          return !!(gU && gU.state === "ACTIVE" && gU.stage !== "peek");
+        }
+        function lockStarted() {
+          const gU = game.guardian;
+          if (game.state !== "playing" || !gU) return false;
+          if (gU.state === "WARNING")
+            return gU.warnDur > 0 && gU.stage !== "peek";
+          if (gU.state === "ACTIVE") return gU.stage !== "peek";
+          return false;
+        }
+        function warnInfo() {
+          const gU = game.guardian;
+          if (
+            !gU ||
+            game.state !== "playing" ||
+            gU.state !== "WARNING" ||
+            gU.warnDur <= 0
+          )
+            return null;
+          return {
+            stage: gU.stage,
+            target: gU.target,
+            k: clamp((game.time - gU.warnAt) / gU.warnDur, 0, 1),
+          };
+        }
+
+        function drainInput() {
+          for (const ev of inputQueue) {
+            if (game.state !== "playing") break;
+            if (ev.type === "press") doPress(ev.id);
+            else doRelease(ev.id);
+          }
+          inputQueue.length = 0;
+        }
+
+        function doPress(id) {
+          const s = game.switches[id];
+          if (!s) return;
+          if (s.state !== "CLOSED") return;
+          if (game.time < game.cooldownUntil) {
+            s.rejectT = 0.3;
+            return;
+          }
+          const gU = game.guardian;
+          if (
+            gU &&
+            gU.state === "WARNING" &&
+            gU.warnDur > 0 &&
+            gU.stage !== "peek"
+          ) {
+            if (CFG.warnKill) {
+              gameOver("warnpress", id);
+              return;
+            }
+            s.rejectT = 0.3;
+            return;
+          }
+          if (gU && gU.state === "ACTIVE" && gU.stage !== "peek") {
+            const sim = game.frame === gU.appearFrame;
+            if (sim && !CFG.simCatWins) {
+              s.state = "HOLDING";
+              s.holdStart = game.time;
+              return;
+            }
+            const trap = gU.stage === "close" && gU.target === id;
+            gameOver(trap ? "trap" : sim ? "simultaneous" : "pressed", id);
+            return;
+          }
+          s.state = "HOLDING";
+          s.holdStart = game.time;
+        }
+
+        function doRelease(id) {
+          const s = game.switches[id];
+          if (s && s.state === "HOLDING") s.state = "CLOSED";
+        }
+
+        function completeSwitch(s) {
+          s.state = "OFF";
+          game.cooldownUntil = game.time + CFG.cooldown;
+          game.firstOpen = true;
+          hide(hintEl);
+          vib(12);
+          const p = L.sw[s.id];
+          if (p) burst(p.x, p.y);
+          updateDots();
+          if (game.switches.every((x) => x.state === "OFF")) levelCleared();
+        }
+
+        function levelCleared() {
+          game.state = "clear";
+          game.clearAt = game.time;
+          game.clearShown = false;
+          if (game.guardian) {
+            game.guardian.state = "HIDDEN";
+            game.guardian.stage = null;
+            game.guardian.target = null;
+          }
+          inputQueue.length = 0;
+          pointerMap.clear();
+          vib(35);
+          setStatus("clear");
+        }
+
+        function gameOver(reason, switchId) {
+          if (game.state !== "playing") return;
+          vib([70, 50, 130]); // สั่นแบบแรง-หยุด-แรง ตอนโดนจับ
+          if (CFG.practice) {
+            game.flash = 0.9;
+            game.shake = 0.8;
+            for (const s of game.switches)
+              if (s.state === "HOLDING") s.state = "CLOSED";
+            inputQueue.length = 0;
+            pointerMap.clear();
+            const r = REASON_TEXT[reason];
+            game.notice = {
+              text: "โดนจับ! " + (r ? r.t : "") + " — โหมดฝึกหัด ไปต่อได้",
+              until: game.time + 1.8,
+            };
+            return;
+          }
+          game.state = "over";
+          game.overAt = game.time;
+          game.overShown = false;
+          game.overReason = reason;
+          game.shake = 1;
+          game.flash = 1;
+          inputQueue.length = 0;
+          pointerMap.clear();
+          for (const s of game.switches)
+            if (s.state === "HOLDING") s.state = "CLOSED";
+          setStatus("over");
+        }
+
+        /* ============================================================
+   8) HUD
+============================================================ */
+        let curStatusKey = "",
+          lastStatusKey = "safe";
+        function setStatus(k, force) {
+          lastStatusKey = k;
+          if (!force && k === curStatusKey) return;
+          curStatusKey = k;
+          const st = STATUS[k];
+          const short = W < 640 || H < 620;
+          statusPill.className = st.c;
+          statusText.textContent = short && st.m ? st.m : st.t;
+        }
+        function updateStatus() {
+          const gU = game.guardian;
+          let k = "safe";
+          if (gU && game.state === "playing") {
+            if (gU.state === "WARNING" && gU.warnDur > 0)
+              k = gU.stage === "peek" ? "peekwarn" : "warn";
+            else if (gU.state === "ACTIVE")
+              k =
+                gU.stage === "peek"
+                  ? "peek"
+                  : gU.stage === "close"
+                    ? "close"
+                    : "watch";
+          }
+          setStatus(k);
+        }
+        function buildDots() {
+          hudDots.innerHTML = "";
+          for (let i = 0; i < game.n; i++) {
+            const d = document.createElement("i");
+            d.className = "dot";
+            hudDots.appendChild(d);
+          }
+          updateDots();
+        }
+        function updateDots() {
+          [...hudDots.children].forEach((el, i) => {
+            el.className =
+              "dot" +
+              (game.switches[i] && game.switches[i].state === "OFF"
+                ? " on"
+                : "");
+          });
+        }
+        const countOn = () =>
+          game.switches.reduce((a, s) => a + (s.state === "OFF" ? 1 : 0), 0);
+
+        /* ============================================================
+   9) Particles / FX
+============================================================ */
+        function burst(x, y) {
+          for (let i = 0; i < 16; i++) {
+            const a = rand(TAU),
+              sp = rand(30, 130);
+            parts.push({
+              x: x + Math.cos(a) * 8,
+              y: y + Math.sin(a) * 8,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp - 40,
+              life: 1,
+              r: rand(1.5, 3.2),
+            });
+          }
+        }
+        function puff(x, y) {
+          for (let i = 0; i < 14; i++) {
+            const a = rand(TAU),
+              sp = rand(24, 95);
+            parts.push({
+              x: x + Math.cos(a) * 9,
+              y: y + Math.sin(a) * 9,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp - 22,
+              life: 1,
+              r: rand(1.4, 3),
+              col: "#a9bccd",
+            });
+          }
+        }
+        function drawParticles(g) {
+          g.save();
+          g.globalCompositeOperation = "lighter";
+          for (const p of parts) {
+            g.globalAlpha = clamp(p.life, 0, 1);
+            g.fillStyle = p.col || "#ffcf7d";
+            g.beginPath();
+            g.arc(p.x, p.y, p.r * (0.5 + p.life * 0.5), 0, TAU);
+            g.fill();
+          }
+          g.restore();
+          g.globalAlpha = 1;
+        }
+        function drawDust(g, t) {
+          for (let i = 0; i < 24; i++) {
+            const bx = ((i * 0.61803) % 1) * W,
+              by = ((i * 0.75498) % 1) * H;
+            const x = bx + Math.sin(t * 0.22 + i * 1.7) * 26;
+            let y = (by - t * 7 - i * 13) % H;
+            if (y < 0) y += H;
+            const a = 0.028 + 0.026 * Math.sin(t * 0.8 + i);
+            g.fillStyle = `rgba(255,220,170,${a.toFixed(3)})`;
+            g.beginPath();
+            g.arc(x, y, 1.6, 0, TAU);
+            g.fill();
+          }
+        }
+
+        /* ============================================================
+   10) วาด : สวิต
+============================================================ */
+        function drawSwitch(g, s, spec) {
+          const p = L.sw[s.id];
+          if (!p) return;
+          const { x, y, r } = p;
+
+          let press = 0;
+          if (s.state === "OFF") press = 1;
+          else if (s.state === "HOLDING")
+            press = clamp((game.time - s.holdStart) / CFG.holdDur, 0, 1);
+          if (spec && spec.mode === "press" && spec.target === s.id)
+            press = Math.max(press, spec.pressAmt * 0.9);
+
+          const cooling =
+            game.state === "playing" && game.cooldownUntil > game.time;
+          const locked =
+            game.state === "playing" && lockStarted() && s.state !== "OFF";
+          const hov =
+            hoverId === s.id &&
+            !cooling &&
+            !locked &&
+            s.state === "CLOSED" &&
+            game.state === "playing";
+
+          g.save();
+          if (s.rejectT > 0) g.translate(Math.sin(s.rejectT * 70) * 3, 0);
+          if (cooling && s.state !== "OFF") g.globalAlpha = 0.55;
+          const R = r * (hov ? 1.05 : 1);
+
+          g.beginPath();
+          g.arc(x, y, R, 0, TAU);
+          g.fillStyle = "#141110";
+          g.fill();
+          g.lineWidth = Math.max(3, R * 0.1);
+          g.strokeStyle = "#3b3129";
+          g.stroke();
+          g.beginPath();
+          g.arc(x, y, R * 0.92, Math.PI * 1.06, Math.PI * 1.94);
+          g.lineWidth = 2;
+          g.strokeStyle = "rgba(255,240,210,.09)";
+          g.stroke();
+
+          if (locked) {
+            const pk = 0.5 + 0.5 * Math.sin(game.time * 7);
+            g.beginPath();
+            g.arc(x, y, R * 1.1, 0, TAU);
+            g.strokeStyle = `rgba(255,84,62,${(0.22 + 0.22 * pk).toFixed(2)})`;
+            g.lineWidth = 2.5;
+            g.stroke();
+          }
+
+          const dr = R * 0.66,
+            lift = (1 - press) * R * 0.1;
+          g.beginPath();
+          g.ellipse(x, y + dr * 0.55, dr * 0.92, dr * 0.34, 0, 0, TAU);
+          g.fillStyle = "rgba(0,0,0,.5)";
+          g.fill();
+
+          let col =
+            s.state === "OFF"
+              ? "#ffb03a"
+              : s.state === "HOLDING"
+                ? hexMix("#4d423a", "#e89b3c", press)
+                : "#4d423a";
+          if (s.flick > 0 && Math.sin(s.flick * 60) > 0) col = "#ffb03a";
+          g.beginPath();
+          g.arc(x, y - lift * 0.5, dr * (1 - press * 0.12), 0, TAU);
+          g.fillStyle = col;
+          g.fill();
+          g.beginPath();
+          g.arc(x, y - lift * 0.5, dr * 0.44, 0, TAU);
+          g.fillStyle = s.state === "OFF" ? "#ffd98c" : "rgba(0,0,0,.28)";
+          g.fill();
+          if (press < 1) {
+            g.beginPath();
+            g.ellipse(
+              x - dr * 0.3,
+              y - lift * 0.5 - dr * 0.36,
+              dr * 0.32,
+              dr * 0.18,
+              -0.5,
+              0,
+              TAU,
+            );
+            g.fillStyle = "rgba(255,250,240,.15)";
+            g.fill();
+          }
+
+          if (s.state === "HOLDING") {
+            g.beginPath();
+            g.arc(x, y, R * 0.85, -Math.PI / 2, -Math.PI / 2 + press * TAU);
+            g.lineWidth = Math.max(4, R * 0.09);
+            g.lineCap = "round";
+            g.strokeStyle = "#ffc866";
+            g.stroke();
+          }
+
+          g.globalAlpha *= 0.9;
+          g.fillStyle = "rgba(230,215,190,.3)";
+          g.font = `500 ${Math.max(10, R * 0.17)}px Mitr, sans-serif`;
+          g.textAlign = "center";
+          g.textBaseline = "alphabetic";
+          g.fillText(String(s.id + 1), x, y + R + Math.max(13, R * 0.3));
+          g.restore();
+        }
+
+        function drawTargetRing(g) {
+          const gU = game.guardian;
+          if (!gU || game.state !== "playing") return;
+
+          if (
+            gU.state === "WARNING" &&
+            gU.warnDur > 0 &&
+            gU.stage === "close" &&
+            gU.target != null
+          ) {
+            const p = L.sw[gU.target];
+            if (!p) return;
+            const pk = 0.5 + 0.5 * Math.sin(game.time * 8);
+            g.save();
+            g.translate(p.x, p.y);
+            g.rotate(game.time * 1.5);
+            g.strokeStyle = `rgba(255,83,71,${(0.3 + 0.25 * pk).toFixed(2)})`;
+            g.lineWidth = 2.5;
+            g.setLineDash([8, 7]);
+            g.beginPath();
+            g.arc(0, 0, p.r * 1.22, 0, TAU);
+            g.stroke();
+            g.restore();
+            return;
+          }
+          if (
+            gU.state !== "ACTIVE" ||
+            gU.stage !== "close" ||
+            gU.target == null
+          )
+            return;
+          const ph = (game.time - gU.appearAt) / gU.dur;
+          if (ph > 0.72) return;
+          const p = L.sw[gU.target];
+          if (!p) return;
+          g.save();
+          g.translate(p.x, p.y);
+          g.rotate(game.time * 2.2);
+          g.strokeStyle = "rgba(255,83,71,.85)";
+          g.lineWidth = 3;
+          g.setLineDash([10, 8]);
+          g.beginPath();
+          g.arc(0, 0, p.r * 1.28, 0, TAU);
+          g.stroke();
+          g.restore();
+          const k = (game.time * 2) % 1;
+          g.strokeStyle = `rgba(255,83,71,${(0.5 * (1 - k)).toFixed(2)})`;
+          g.lineWidth = 2;
+          g.beginPath();
+          g.arc(p.x, p.y, p.r * (1.15 + k * 0.5), 0, TAU);
+          g.stroke();
+        }
+
+        /* ============================================================
+   11) วาด : แมวผู้พิทักษ์
+============================================================ */
+        function catHead(g, x, y, r, o) {
+          o = o || {};
+          const tilt = o.tilt || 0;
+          g.save();
+          g.translate(x, y);
+          g.rotate(tilt);
+          const flat = o.earFlat || 0,
+            tw = o.earTw || 0;
+
+          const drawEar = (sx) => {
+            g.save();
+            g.translate(sx * r * 0.58, -r * 0.5);
+            g.rotate(sx * (-0.14 + tw * 0.25 + flat * 0.55));
+            g.beginPath();
+            g.moveTo(-r * 0.34, r * 0.16);
+            g.quadraticCurveTo(-r * 0.3, -r * 0.42, 0, -r * 0.86);
+            g.quadraticCurveTo(r * 0.3, -r * 0.42, r * 0.34, r * 0.16);
+            g.closePath();
+            g.fillStyle = CAT;
+            g.fill();
+            g.strokeStyle = CAT_RIM;
+            g.lineWidth = 1.4;
+            g.stroke();
+            g.beginPath();
+            g.moveTo(-r * 0.15, r * 0.05);
+            g.quadraticCurveTo(-r * 0.12, -r * 0.28, 0, -r * 0.55);
+            g.quadraticCurveTo(r * 0.12, -r * 0.28, r * 0.15, r * 0.05);
+            g.closePath();
+            g.fillStyle = "#7e4f55";
+            g.fill();
+            g.restore();
+          };
+          drawEar(-1);
+          drawEar(1);
+
+          g.beginPath();
+          g.ellipse(0, 0, r * 1.02, r * 0.95, 0, 0, TAU);
+          g.fillStyle = CAT;
+          g.fill();
+          g.strokeStyle = CAT_RIM;
+          g.lineWidth = 1.4;
+          g.stroke();
+
+          const ey = -r * 0.05,
+            ex = r * 0.42;
+          if (o.eyes === "sleep") {
+            g.strokeStyle = "#93857a";
+            g.lineWidth = r * 0.09;
+            g.lineCap = "round";
+            [-1, 1].forEach((s) => {
+              g.beginPath();
+              g.moveTo(s * ex - r * 0.13, ey);
+              g.quadraticCurveTo(s * ex, ey + r * 0.11, s * ex + r * 0.13, ey);
+              g.stroke();
+            });
+          } else if (o.eyes === "happy") {
+            g.strokeStyle = "#ffd257";
+            g.lineWidth = r * 0.1;
+            g.lineCap = "round";
+            [-1, 1].forEach((s) => {
+              g.beginPath();
+              g.moveTo(s * ex - r * 0.14, ey + r * 0.07);
+              g.quadraticCurveTo(
+                s * ex,
+                ey - r * 0.13,
+                s * ex + r * 0.14,
+                ey + r * 0.07,
+              );
+              g.stroke();
+            });
+          } else {
+            const sc = o.eyes === "wide" ? 1.18 : 1;
+            const px = (o.lookX || 0) * r * 0.055,
+              py = (o.lookY || 0) * r * 0.055;
+            [-1, 1].forEach((s) => {
+              g.beginPath();
+              g.ellipse(s * ex, ey, r * 0.155 * sc, r * 0.21 * sc, 0, 0, TAU);
+              g.fillStyle = "#ffd257";
+              g.fill();
+              g.beginPath();
+              g.ellipse(
+                s * ex + px,
+                ey + py,
+                r * 0.065 * sc,
+                r * 0.1 * sc,
+                0,
+                0,
+                TAU,
+              );
+              g.fillStyle = "#241a10";
+              g.fill();
+              g.beginPath();
+              g.arc(
+                s * ex + px - r * 0.045,
+                ey + py - r * 0.06,
+                r * 0.024,
+                0,
+                TAU,
+              );
+              g.fillStyle = "rgba(255,255,255,.85)";
+              g.fill();
+            });
+            if (o.brow) {
+              g.strokeStyle = "#3a3128";
+              g.lineWidth = r * 0.06;
+              g.lineCap = "round";
+              [-1, 1].forEach((s) => {
+                g.beginPath();
+                g.moveTo(s * ex - r * 0.16, ey - r * 0.3);
+                g.lineTo(s * ex + r * 0.16, ey - r * 0.22 * s);
+                g.stroke();
+              });
+            }
+          }
+
+          g.beginPath();
+          g.moveTo(-r * 0.07, r * 0.3);
+          g.lineTo(r * 0.07, r * 0.3);
+          g.lineTo(0, r * 0.4);
+          g.closePath();
+          g.fillStyle = "#c98a92";
+          g.fill();
+          g.strokeStyle = "#93857a";
+          g.lineWidth = r * 0.055;
+          g.lineCap = "round";
+          if (o.mouth === "open") {
+            g.beginPath();
+            g.moveTo(-r * 0.16, r * 0.44);
+            g.quadraticCurveTo(0, r * 0.66, r * 0.16, r * 0.44);
+            g.closePath();
+            g.fillStyle = "#3a2430";
+            g.fill();
+            g.stroke();
+            g.fillStyle = "#e8e0d2";
+            g.fillRect(-r * 0.12, r * 0.44, r * 0.05, r * 0.07);
+            g.fillRect(r * 0.07, r * 0.44, r * 0.05, r * 0.07);
+          } else {
+            g.beginPath();
+            g.moveTo(0, r * 0.4);
+            g.lineTo(0, r * 0.46);
+            g.moveTo(0, r * 0.46);
+            g.quadraticCurveTo(-r * 0.12, r * 0.55, -r * 0.22, r * 0.45);
+            g.moveTo(0, r * 0.46);
+            g.quadraticCurveTo(r * 0.12, r * 0.55, r * 0.22, r * 0.45);
+            g.stroke();
+          }
+
+          g.strokeStyle = "rgba(235,225,205,.4)";
+          g.lineWidth = 1.2;
+          [-1, 1].forEach((s) => {
+            for (let i = 0; i < 3; i++) {
+              g.beginPath();
+              g.moveTo(s * r * 0.5, r * 0.28 + i * r * 0.1);
+              g.quadraticCurveTo(
+                s * r * 0.85,
+                r * 0.2 + i * r * 0.12,
+                s * r * 1.05,
+                r * 0.12 + i * r * 0.14,
+              );
+              g.stroke();
+            }
+          });
+          g.restore();
+        }
+
+        function catWatch(g, cx, topY, unit, amt, t, o) {
+          o = o || {};
+          const r = unit * 0.14,
+            up = easeOut(clamp(amt, 0, 1));
+          const headY = topY - r * 0.15 - up * unit * 0.36;
+          const bw = r * 1.6;
+
+          g.fillStyle = CAT;
+          g.strokeStyle = CAT_RIM;
+          g.lineWidth = 1.4;
+          g.beginPath();
+          g.moveTo(cx - bw / 2, headY + r * 0.9);
+          g.quadraticCurveTo(
+            cx - bw * 0.62,
+            topY + unit * 0.06,
+            cx - bw * 0.55,
+            topY + unit * 0.3,
+          );
+          g.lineTo(cx + bw * 0.55, topY + unit * 0.3);
+          g.quadraticCurveTo(
+            cx + bw * 0.62,
+            topY + unit * 0.06,
+            cx + bw / 2,
+            headY + r * 0.9,
+          );
+          g.closePath();
+          g.fill();
+          g.stroke();
+
+          if (up > 0.5) {
+            const k = (up - 0.5) / 0.5,
+              py = topY - 3 + (1 - k) * 12;
+            [-1, 1].forEach((s) => {
+              g.fillStyle = CAT;
+              g.beginPath();
+              g.ellipse(cx + s * bw * 0.4, py, r * 0.44, r * 0.27, 0, 0, TAU);
+              g.fill();
+              g.strokeStyle = CAT_RIM;
+              g.lineWidth = 1.2;
+              g.stroke();
+              g.strokeStyle = "rgba(235,225,205,.3)";
+              g.lineWidth = 1;
+              for (let i = -1; i <= 1; i++) {
+                g.beginPath();
+                g.moveTo(cx + s * bw * 0.4 + i * 3.2, py - r * 0.16);
+                g.lineTo(cx + s * bw * 0.4 + i * 3.2, py - r * 0.02);
+                g.stroke();
+              }
+            });
+          }
+
+          const look = o.look || { x: 0, y: 0.2 };
+          catHead(g, cx, headY, r, {
+            eyes: o.eyes || "alert",
+            lookX: look.x,
+            lookY: look.y,
+            tilt: o.tilt || 0,
+            brow: o.brow,
+            mouth: o.mouth,
+            earTw:
+              o.eyes === "happy"
+                ? Math.sin(t * 6) > 0
+                  ? 0.5
+                  : 0
+                : Math.sin(t * 7) > 0.75
+                  ? 0.45
+                  : 0,
+          });
+          return {
+            lx: cx - r * 0.42,
+            ly: headY - r * 0.05,
+            rx: cx + r * 0.42,
+            ry: headY - r * 0.05,
+            headX: cx,
+            headY,
+            r,
+          };
+        }
+
+        function catJump(g, x, y, unit, dir) {
+          const s = Math.max(24, unit * 0.15);
+          g.save();
+          g.translate(x, y);
+          g.scale(dir, 1);
+          g.rotate(-0.22);
+          g.lineCap = "round";
+          g.lineWidth = s * 0.28 + 3;
+          g.strokeStyle = CAT_RIM;
+          g.beginPath();
+          g.moveTo(-s * 0.85, 0);
+          g.quadraticCurveTo(-s * 1.55, -s * 0.3, -s * 1.85, s * 0.18);
+          g.stroke();
+          g.lineWidth = s * 0.28;
+          g.strokeStyle = CAT;
+          g.stroke();
+          g.beginPath();
+          g.ellipse(0, 0, s * 1.05, s * 0.78, 0, 0, TAU);
+          g.fillStyle = CAT;
+          g.fill();
+          g.strokeStyle = CAT_RIM;
+          g.lineWidth = 1.5;
+          g.stroke();
+          g.lineWidth = s * 0.24;
+          g.strokeStyle = CAT;
+          g.beginPath();
+          g.moveTo(s * 0.5, s * 0.08);
+          g.quadraticCurveTo(s * 1.1, 0, s * 1.35, -s * 0.28);
+          g.stroke();
+          g.beginPath();
+          g.moveTo(s * 0.42, s * 0.34);
+          g.quadraticCurveTo(s * 1.02, s * 0.42, s * 1.22, s * 0.2);
+          g.stroke();
+          g.beginPath();
+          g.moveTo(-s * 0.5, s * 0.28);
+          g.quadraticCurveTo(-s * 0.92, s * 0.6, -s * 0.68, s * 0.95);
+          g.stroke();
+          g.restore();
+          catHead(g, x + dir * s * 0.82, y - s * 0.5, s * 0.52, {
+            eyes: "wide",
+            tilt: dir * 0.14,
+          });
+        }
+
+        function catPress(g, spec, t) {
+          const x = spec.x,
+            y = spec.y,
+            r = spec.r;
+          const cr = r * 0.6;
+          const bob = Math.sin(spec.k * Math.PI * 4) * 2;
+          const bodyY = y - r * 1.5 + bob;
+
+          g.fillStyle = "rgba(0,0,0,.35)";
+          g.beginPath();
+          g.ellipse(x, y - r * 0.3, r * 0.78, r * 0.2, 0, 0, TAU);
+          g.fill();
+
+          const side = x > W / 2 ? 1 : -1;
+          g.lineCap = "round";
+          g.lineWidth = r * 0.16 + 3;
+          g.strokeStyle = CAT_RIM;
+          g.beginPath();
+          g.moveTo(x + side * r * 0.55, bodyY);
+          g.quadraticCurveTo(
+            x + side * r * 1.5,
+            bodyY - r * 0.15,
+            x + side * r * 1.3,
+            bodyY - r * 0.85 + Math.sin(t * 6) * r * 0.12,
+          );
+          g.stroke();
+          g.lineWidth = r * 0.16;
+          g.strokeStyle = CAT;
+          g.stroke();
+
+          g.fillStyle = CAT;
+          g.strokeStyle = CAT_RIM;
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.ellipse(x, bodyY, r * 0.82, r * 0.6, 0, 0, TAU);
+          g.fill();
+          g.stroke();
+
+          const pawY = y - r * 0.26 - spec.pressAmt * r * 0.14;
+          [-1, 1].forEach((s) => {
+            g.fillStyle = CAT;
+            g.beginPath();
+            g.ellipse(x + s * r * 0.35, pawY, r * 0.22, r * 0.3, 0, 0, TAU);
+            g.fill();
+            g.strokeStyle = CAT_RIM;
+            g.lineWidth = 1;
+            g.stroke();
+          });
+
+          catHead(g, x, bodyY - cr * 0.72, cr, {
+            eyes: "alert",
+            lookY: 0.95,
+            brow: true,
+            tilt: 0.06,
+          });
+        }
+
+        function catSpec(t) {
+          if (game.state === "menu") {
+            const c = t % 4.4;
+            if (c < 1.6) {
+              const k =
+                c < 0.4
+                  ? easeOut(c / 0.4)
+                  : c > 1.25
+                    ? 1 - easeIn((c - 1.25) / 0.35)
+                    : 1;
+              return {
+                mode: "peek",
+                amt: clamp(k, 0, 1),
+                look: Math.sin(t * 2.6),
+              };
+            }
+            return { mode: "hidden" };
+          }
+          if (game.state === "over")
+            return { mode: "happy", amt: clamp((t - game.overAt) / 0.3, 0, 1) };
+          if (game.state === "clear")
+            return {
+              mode: "shock",
+              amt: clamp((t - game.clearAt) / 0.22, 0, 1),
+            };
+          if (game.state === "won") return { mode: "happy", amt: 1 };
+
+          const gU = game.guardian;
+          if (!gU || gU.state !== "ACTIVE") return { mode: "hidden" };
+          const ph = clamp((t - gU.appearAt) / gU.dur, 0, 1);
+
+          if (gU.stage === "peek") {
+            const amt =
+              ph < 0.22
+                ? easeOut(ph / 0.22)
+                : ph > 0.8
+                  ? 1 - easeIn((ph - 0.8) / 0.2)
+                  : 1;
+            return {
+              mode: "peek",
+              amt,
+              look: Math.sin((t - gU.appearAt) * 3.4),
+            };
+          }
+          if (gU.stage === "watch") {
+            const amt =
+              ph < 0.18
+                ? easeOut(ph / 0.18)
+                : ph > 0.86
+                  ? 1 - easeIn((ph - 0.86) / 0.14)
+                  : 1;
+            return { mode: "watch", amt };
+          }
+          const tgt = gU.target,
+            sw = tgt != null ? L.sw[tgt] : null;
+          if (ph < 0.1)
+            return { mode: "watch", amt: easeOut(ph / 0.1), prep: tgt };
+          if (ph < 0.36 && sw) {
+            const k = easeInOut((ph - 0.1) / 0.26);
+            const sx = L.boxX + L.boxW / 2,
+              sy = L.boxTop - 12,
+              ex = sw.x,
+              ey = sw.y - sw.r * 1.45;
+            return {
+              mode: "jump",
+              x: lerp(sx, ex, k),
+              y: lerp(sy, ey, k) - Math.sin(k * Math.PI) * L.boxH * 0.5,
+              dir: ex >= sx ? 1 : -1,
+              target: tgt,
+            };
+          }
+          if (ph < 0.72 && sw) {
+            const k = (ph - 0.36) / 0.36;
+            return {
+              mode: "press",
+              x: sw.x,
+              y: sw.y,
+              r: sw.r,
+              pressAmt: 0.35 + 0.65 * Math.abs(Math.sin(k * Math.PI * 2.2)),
+              k,
+              target: tgt,
+            };
+          }
+          if (ph < 0.9 && sw) {
+            const k = easeInOut((ph - 0.72) / 0.18);
+            const sx = sw.x,
+              sy = sw.y - sw.r * 1.45,
+              ex = L.boxX + L.boxW / 2,
+              ey = L.boxTop - 12;
+            return {
+              mode: "jump",
+              x: lerp(sx, ex, k),
+              y: lerp(sy, ey, k) - Math.sin(k * Math.PI) * L.boxH * 0.45,
+              dir: ex >= sx ? 1 : -1,
+            };
+          }
+          return { mode: "watch", amt: 1 - easeOut((ph - 0.9) / 0.1) };
+        }
+
+        function getLook(x, y) {
+          if (!lastPointer) return { x: 0, y: 0.2 };
+          const dx = lastPointer.x - x,
+            dy = lastPointer.y - y,
+            d = Math.hypot(dx, dy) || 1;
+          return {
+            x: clamp(dx / d, -1, 1) * 0.9,
+            y: clamp(dy / d, -1, 1) * 0.7,
+          };
+        }
+
+        function watchSweep() {
+          const gU = game.guardian;
+          if (!gU) return 0.5;
+          const cyc = clamp((game.time - gU.appearAt) / gU.dur, 0, 1);
+          return (Math.sin(cyc * Math.PI * 3 - Math.PI / 2) + 1) / 2;
+        }
+
+        function drawCat(g, spec, t) {
+          const cx = L.boxX + L.boxW / 2,
+            top = L.boxTop,
+            unit = L.boxW;
+
+          if (spec.mode === "hidden") return;
+
+          if (spec.mode === "peek" || spec.mode === "shock") {
+            const r = unit * 0.14,
+              isShock = spec.mode === "shock";
+            const headY = top + r * 1.35 - spec.amt * (r * 2.05);
+            g.fillStyle = CAT;
+            rr(
+              g,
+              cx - r * 0.75,
+              headY + r * 0.3,
+              r * 1.5,
+              top - headY + unit * 0.22,
+              r * 0.5,
+            );
+            g.fill();
+            catHead(g, cx, headY, r, {
+              eyes: isShock ? "wide" : "sleep",
+              tilt: isShock ? 0 : (spec.look || 0) * 0.22,
+              earFlat: isShock ? 1 : 0,
+              earTw: isShock ? 0 : Math.sin(t * 6) > 0.85 ? 0.6 : 0,
+              lookY: isShock ? 0.5 : 0,
+              mouth: isShock ? "open" : null,
+            });
+            if (!isShock) drawZzz(g, cx + r * 1.05, headY - r * 0.7, t, 1);
+            return;
+          }
+
+          if (spec.mode === "watch" || spec.mode === "happy") {
+            const isHappy = spec.mode === "happy";
+            const gU = game.guardian;
+            let look,
+              tilt = 0;
+            if (spec.prep != null) {
+              const p = L.sw[spec.prep];
+              look = p
+                ? {
+                    x: clamp((p.x - cx) / 300, -1, 1) * 0.9,
+                    y: clamp((p.y - top) / 400, -1, 1) * 0.7,
+                  }
+                : getLook(cx, top);
+              tilt = 0.05;
+            } else if (
+              !isHappy &&
+              gU &&
+              gU.state === "ACTIVE" &&
+              gU.stage === "watch"
+            ) {
+              const xs = L.sw.map((p) => p.x);
+              const tx = lerp(
+                Math.min(...xs) - 40,
+                Math.max(...xs) + 40,
+                watchSweep(),
+              );
+              look = { x: clamp((tx - cx) / (W * 0.5), -1, 1) * 0.95, y: 0.5 };
+              tilt = (0.5 - look.x) * 0.1;
+            } else look = getLook(cx, top - unit * 0.3);
+            const info = catWatch(g, cx, top, unit, spec.amt, t, {
+              eyes: isHappy ? "happy" : "alert",
+              look,
+              brow: spec.prep != null,
+              mouth: isHappy ? "open" : null,
+              tilt,
+            });
+            catEyes = info;
+            return;
+          }
+
+          if (spec.mode === "jump") {
+            catJump(g, spec.x, spec.y, unit, spec.dir);
+            return;
+          }
+          if (spec.mode === "press") {
+            catPress(g, spec, t);
+            return;
+          }
+        }
+
+        function drawBoxBack(g) {
+          g.fillStyle = "#0d0a08";
+          rr(g, L.boxX + L.boxW * 0.28, L.boxTop - 2, L.boxW * 0.44, 10, 3);
+          g.fill();
+        }
+
+        function drawSlit(g, t, wi) {
+          const cx = L.boxX + L.boxW / 2;
+          const ow = L.boxW * 0.34,
+            oh = 13;
+          g.fillStyle = "#0c0908";
+          rr(g, cx - ow / 2, L.boxTop - oh, ow, oh + 3, 4);
+          g.fill();
+          const cy = L.boxTop - 6;
+
+          if (wi.stage === "peek") {
+            const br = 1 + 0.15 * Math.sin(t * 2.4);
+            g.strokeStyle = "rgba(255,205,125,.85)";
+            g.lineWidth = 2;
+            g.lineCap = "round";
+            [-1, 1].forEach((s) => {
+              g.beginPath();
+              g.moveTo(cx + s * 10 - 5.5, cy - 1);
+              g.quadraticCurveTo(
+                cx + s * 10,
+                cy + 3.5 * br,
+                cx + s * 10 + 5.5,
+                cy - 1,
+              );
+              g.stroke();
+            });
+          } else {
+            if (wi.stage === "watch") {
+              const dx = Math.sin(t * 8) * 6.5;
+              [-1, 1].forEach((s) => {
+                g.beginPath();
+                g.ellipse(cx + s * 9 + dx, cy, 3, 4.1, 0, 0, TAU);
+                g.fillStyle = "#ff6a4d";
+                g.fill();
+                g.beginPath();
+                g.arc(cx + s * 9 + dx, cy + 0.7, 1.4, 0, TAU);
+                g.fillStyle = "#260b06";
+                g.fill();
+              });
+            } else {
+              [-1, 1].forEach((s) => {
+                g.save();
+                g.translate(cx + s * 9, cy);
+                g.rotate(-s * 0.45);
+                g.beginPath();
+                g.ellipse(0, 0, 4.6, 2.1, 0, 0, TAU);
+                g.fillStyle = "#ff6a4d";
+                g.fill();
+                g.restore();
+              });
+            }
+            const pk = 0.6 + 0.4 * Math.sin(t * 11);
+            const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 30);
+            gr.addColorStop(0, `rgba(255,70,45,${(0.28 * pk).toFixed(2)})`);
+            gr.addColorStop(1, "rgba(255,70,45,0)");
+            g.fillStyle = gr;
+            g.beginPath();
+            g.arc(cx, cy, 30, 0, TAU);
+            g.fill();
+          }
+        }
+
+        function drawBox(g) {
+          const x = L.boxX,
+            y = L.boxTop,
+            w = L.boxW,
+            h = L.boxH;
+          g.fillStyle = "rgba(0,0,0,.45)";
+          g.beginPath();
+          g.ellipse(x + w / 2, y + h + 5, w * 0.58, h * 0.09, 0, 0, TAU);
+          g.fill();
+
+          g.fillStyle = "#a17a4e";
+          g.beginPath();
+          g.moveTo(x, y);
+          g.lineTo(x - w * 0.15, y - h * 0.17);
+          g.lineTo(x + w * 0.3, y - h * 0.17);
+          g.lineTo(x + w * 0.3, y);
+          g.closePath();
+          g.fill();
+          g.beginPath();
+          g.moveTo(x + w, y);
+          g.lineTo(x + w + w * 0.15, y - h * 0.17);
+          g.lineTo(x + w * 0.7, y - h * 0.17);
+          g.lineTo(x + w * 0.7, y);
+          g.closePath();
+          g.fill();
+
+          g.fillStyle = "#b28a5b";
+          rr(g, x, y, w, h, 4);
+          g.fill();
+          g.fillStyle = "#8f6c43";
+          g.fillRect(x, y, w, h * 0.1);
+          g.fillStyle = "rgba(235,215,180,.22)";
+          g.fillRect(x + w * 0.44, y, w * 0.12, h);
+          g.strokeStyle = "rgba(60,42,24,.55)";
+          g.lineWidth = 1.5;
+          rr(g, x + 0.5, y + 0.5, w - 1, h - 1, 4);
+          g.stroke();
+
+          g.fillStyle = "#6b4d2e";
+          g.font = `600 ${Math.max(11, w * 0.105)}px Mitr, sans-serif`;
+          g.textAlign = "center";
+          g.fillText("ระวังแมว", x + w / 2, y + h * 0.44);
+          g.strokeStyle = "rgba(107,77,46,.8)";
+          g.lineWidth = 1.4;
+          g.beginPath();
+          g.moveTo(x + w * 0.3, y + h * 0.52);
+          g.lineTo(x + w * 0.7, y + h * 0.52);
+          g.stroke();
+          const paw = (px, py, s) => {
+            g.fillStyle = "rgba(107,77,46,.85)";
+            g.beginPath();
+            g.ellipse(px, py + s * 0.45, s * 0.55, s * 0.42, 0, 0, TAU);
+            g.fill();
+            for (let i = -1; i <= 1; i++) {
+              g.beginPath();
+              g.ellipse(px + i * s * 0.42, py, s * 0.2, s * 0.3, 0, 0, TAU);
+              g.fill();
+            }
+          };
+          paw(x + w * 0.4, y + h * 0.72, w * 0.055);
+          paw(x + w * 0.6, y + h * 0.66, w * 0.04);
+        }
+
+        function drawTail(g, t, spec, wi) {
+          if (spec.mode === "jump" || spec.mode === "press") return;
+          const cx = L.boxX + L.boxW / 2,
+            top = L.boxTop;
+          const alert = wi && wi.stage !== "peek";
+          const sway = alert ? Math.sin(t * 13) * 1.5 : Math.sin(t * 1.8);
+          const wdt = Math.max(6, L.boxW * 0.045) * (alert ? 1.5 : 1);
+          g.lineCap = "round";
+          g.beginPath();
+          g.moveTo(cx + L.boxW * 0.05, top + L.boxH * 0.25);
+          g.bezierCurveTo(
+            cx + L.boxW * 0.28,
+            top + L.boxH * 0.05,
+            cx + L.boxW * 0.34,
+            top - L.boxH * 0.25,
+            cx + L.boxW * 0.24 + sway * L.boxW * 0.09,
+            top - L.boxH * 0.42,
+          );
+          g.lineWidth = wdt + 3;
+          g.strokeStyle = CAT_RIM;
+          g.stroke();
+          g.lineWidth = wdt;
+          g.strokeStyle = CAT;
+          g.stroke();
+        }
+
+        /* ============================================================
+   12) สัญญาณเตือน & อัตลักษณ์ WATCH
+============================================================ */
+        function drawBang(g, x, y, t) {
+          const b = 1 + 0.14 * Math.sin(t * 10);
+          g.save();
+          g.translate(x, y);
+          g.scale(b, b);
+          g.fillStyle = "#ff5347";
+          rr(g, -3.2, -30, 6.4, 19, 3.2);
+          g.fill();
+          g.beginPath();
+          g.arc(0, -1, 3.8, 0, TAU);
+          g.fill();
+          g.restore();
+          const k = (t * 1.6) % 1;
+          g.strokeStyle = `rgba(255,83,71,${(0.45 * (1 - k)).toFixed(2)})`;
+          g.lineWidth = 2.5;
+          g.beginPath();
+          g.arc(x, y - 14, 16 + k * 16, 0, TAU);
+          g.stroke();
+        }
+
+        function drawZzz(g, x, y, t, scale) {
+          scale = scale || 1;
+          g.save();
+          g.textAlign = "left";
+          g.textBaseline = "alphabetic";
+          for (let i = 0; i < 3; i++) {
+            const c = (t * 0.55 + i / 3) % 1;
+            const a = c < 0.12 ? c / 0.12 : c > 0.75 ? (1 - c) / 0.25 : 1;
+            const sz = (8 + i * 3) * (0.75 + c * 0.5) * scale;
+            g.font = `600 ${sz.toFixed(1)}px Mitr, sans-serif`;
+            g.fillStyle = `rgba(255,222,166,${(a * 0.85).toFixed(2)})`;
+            g.fillText(
+              "z",
+              x + i * 7 * scale + c * 8 * scale,
+              y - c * 24 * scale,
+            );
+          }
+          g.restore();
+        }
+
+        function drawReleaseText(g, t) {
+          const cx = L.boxX + L.boxW / 2;
+          const y = L.boxTop - 42;
+          const fs = L.shortScr ? 17 : 23;
+          const pk = 1 + 0.06 * Math.sin(t * 13);
+          g.save();
+          g.translate(cx, y);
+          g.scale(pk, pk);
+          g.font = "700 " + fs + "px Mitr, sans-serif";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillStyle = "rgba(0,0,0,.55)";
+          g.fillText("ปล่อยมือเดี๋ยวนี้!", 0, 2.5);
+          g.fillStyle = "#ff5347";
+          g.fillText("ปล่อยมือเดี๋ยวนี้!", 0, 0);
+          g.restore();
+        }
+
+        function drawHeldArrow(g, t) {
+          for (const s of game.switches) {
+            if (s.state !== "HOLDING") continue;
+            const p = L.sw[s.id];
+            const bob = Math.sin(t * 10) * 4;
+            const y = p.y - p.r - 26 + bob;
+            g.fillStyle = "#ff5347";
+            g.beginPath();
+            g.moveTo(p.x, y - 12);
+            g.lineTo(p.x - 9, y + 2);
+            g.lineTo(p.x - 3.5, y + 2);
+            g.lineTo(p.x - 3.5, y + 12);
+            g.lineTo(p.x + 3.5, y + 12);
+            g.lineTo(p.x + 3.5, y + 2);
+            g.lineTo(p.x + 9, y + 2);
+            g.closePath();
+            g.fill();
+            const pk = 0.5 + 0.5 * Math.sin(t * 9);
+            g.strokeStyle = `rgba(255,83,71,${(0.4 + 0.4 * pk).toFixed(2)})`;
+            g.lineWidth = 3;
+            g.beginPath();
+            g.arc(p.x, p.y, p.r * 1.15 + pk * 4, 0, TAU);
+            g.stroke();
+          }
+        }
+
+        function drawNoTouch(g, t) {
+          const gU = game.guardian;
+          if (
+            game.state !== "playing" ||
+            !gU ||
+            gU.state !== "ACTIVE" ||
+            gU.stage !== "watch" ||
+            !catEyes
+          )
+            return;
+          const x = catEyes.headX,
+            y = catEyes.headY - catEyes.r * 2.35;
+          const r = Math.max(10, L.boxW * 0.058);
+          const pk = 1 + 0.09 * Math.sin(t * 7);
+          g.save();
+          g.translate(x, y + Math.sin(t * 3) * 3);
+          g.scale(pk, pk);
+          g.fillStyle = "rgba(22,8,6,.6)";
+          g.beginPath();
+          g.arc(0, 0, r, 0, TAU);
+          g.fill();
+          g.strokeStyle = "#ff5f4b";
+          g.lineWidth = Math.max(3, r * 0.16);
+          g.beginPath();
+          g.arc(0, 0, r, 0, TAU);
+          g.stroke();
+          g.beginPath();
+          g.moveTo(-r * 0.66, -r * 0.66);
+          g.lineTo(r * 0.66, r * 0.66);
+          g.stroke();
+          g.restore();
+        }
+
+        function dangerEdge(g, t, strength) {
+          const pk = 0.5 + 0.5 * Math.sin(t * 6);
+          const rg = g.createRadialGradient(
+            W / 2,
+            H / 2,
+            Math.min(W, H) * 0.42,
+            W / 2,
+            H / 2,
+            Math.max(W, H) * 0.75,
+          );
+          rg.addColorStop(0, "rgba(255,45,35,0)");
+          rg.addColorStop(
+            1,
+            `rgba(255,45,35,${(strength * (0.08 + 0.1 * pk)).toFixed(3)})`,
+          );
+          g.fillStyle = rg;
+          g.fillRect(0, 0, W, H);
+        }
+
+        function drawWatchBeam(g, t) {
+          const gU = game.guardian;
+          if (
+            game.state !== "playing" ||
+            !gU ||
+            gU.state !== "ACTIVE" ||
+            gU.stage !== "watch" ||
+            !catEyes ||
+            !L.sw.length
+          )
+            return;
+          const ox = catEyes.headX,
+            oy = catEyes.headY;
+          const xs = L.sw.map((p) => p.x),
+            ys = L.sw.map((p) => p.y);
+          const minX = Math.min(...xs) - 40,
+            maxX = Math.max(...xs) + 40;
+          const ty = ys.reduce((a, b) => a + b, 0) / ys.length;
+          const sweep = watchSweep();
+          const tx = lerp(minX, maxX, sweep);
+
+          let dx = tx - ox,
+            dy = ty - oy;
+          const len = Math.hypot(dx, dy) || 1;
+          dx /= len;
+          dy /= len;
+          const r = len + 120,
+            sp = 0.14;
+          const ax = ox + dx * r - dy * r * sp,
+            ay = oy + dy * r + dx * r * sp;
+          const bx = ox + dx * r + dy * r * sp,
+            by = oy + dy * r - dx * r * sp;
+
+          const grad = g.createLinearGradient(
+            ox,
+            oy,
+            ox + dx * len,
+            oy + dy * len,
+          );
+          grad.addColorStop(0, "rgba(255,130,80,.32)");
+          grad.addColorStop(0.7, "rgba(255,80,50,.14)");
+          grad.addColorStop(1, "rgba(255,70,45,.03)");
+          g.beginPath();
+          g.moveTo(ox, oy);
+          g.lineTo(ax, ay);
+          g.lineTo(bx, by);
+          g.closePath();
+          g.fillStyle = grad;
+          g.fill();
+
+          g.strokeStyle = "rgba(255,110,70,.22)";
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(ox, oy);
+          g.lineTo(tx, ty);
+          g.stroke();
+
+          let best = null,
+            bd = 1e9;
+          for (const p of L.sw) {
+            const d = Math.abs(p.x - tx);
+            if (d < bd) {
+              bd = d;
+              best = p;
+            }
+          }
+          if (best && bd < best.r * 2.2) {
+            const pk = 0.5 + 0.5 * Math.sin(t * 9);
+            g.strokeStyle = `rgba(255,90,60,${(0.5 + 0.3 * pk).toFixed(2)})`;
+            g.lineWidth = 2.5;
+            g.beginPath();
+            g.arc(best.x, best.y, best.r * 1.18, 0, TAU);
+            g.stroke();
+          }
+          const og = g.createRadialGradient(ox, oy, 0, ox, oy, 26);
+          og.addColorStop(0, "rgba(255,120,70,.35)");
+          og.addColorStop(1, "rgba(255,120,70,0)");
+          g.fillStyle = og;
+          g.beginPath();
+          g.arc(ox, oy, 26, 0, TAU);
+          g.fill();
+        }
+
+        /* ============================================================
+   13) Render หลัก
+============================================================ */
+        function vignette(g) {
+          if (!vign) {
+            vign = ctx.createRadialGradient(
+              W / 2,
+              H * 0.45,
+              Math.min(W, H) * 0.34,
+              W / 2,
+              H * 0.5,
+              Math.max(W, H) * 0.78,
+            );
+            vign.addColorStop(0, "rgba(0,0,0,0)");
+            vign.addColorStop(1, "rgba(5,3,2,.5)");
+          }
+          g.fillStyle = vign;
+          g.fillRect(0, 0, W, H);
+        }
+
+        function drawGlows(g, t) {
+          for (const s of game.switches) {
+            const flickOn = s.flick > 0 && Math.sin(s.flick * 60) > 0;
+            if (s.state !== "OFF" && !flickOn) continue;
+            const p = L.sw[s.id],
+              k = flickOn ? 0.45 : 1;
+            const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+            gr.addColorStop(0, `rgba(255,176,58,${(0.4 * k).toFixed(3)})`);
+            gr.addColorStop(0.4, `rgba(255,150,50,${(0.14 * k).toFixed(3)})`);
+            gr.addColorStop(1, "rgba(255,140,40,0)");
+            g.fillStyle = gr;
+            g.beginPath();
+            g.arc(p.x, p.y, p.r * 3.2, 0, TAU);
+            g.fill();
+            g.fillStyle = `rgba(255,217,140,${(0.55 * k).toFixed(3)})`;
+            g.beginPath();
+            g.arc(p.x, p.y, p.r * 0.5, 0, TAU);
+            g.fill();
+          }
+          if (catEyes) {
+            [
+              [catEyes.lx, catEyes.ly],
+              [catEyes.rx, catEyes.ry],
+            ].forEach((e) => {
+              const gr = g.createRadialGradient(
+                e[0],
+                e[1],
+                0,
+                e[0],
+                e[1],
+                catEyes.r * 1.5,
+              );
+              gr.addColorStop(0, "rgba(255,210,87,.5)");
+              gr.addColorStop(1, "rgba(255,210,87,0)");
+              g.fillStyle = gr;
+              g.beginPath();
+              g.arc(e[0], e[1], catEyes.r * 1.5, 0, TAU);
+              g.fill();
+            });
+          }
+          const wi = warnInfo();
+          if (wi) {
+            const cx = L.boxX + L.boxW / 2,
+              cy = L.boxTop - 6;
+            if (wi.stage === "peek") {
+              const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 36);
+              gr.addColorStop(0, "rgba(255,200,120,.18)");
+              gr.addColorStop(1, "rgba(255,200,120,0)");
+              g.fillStyle = gr;
+              g.beginPath();
+              g.arc(cx, cy, 36, 0, TAU);
+              g.fill();
+            } else {
+              const pk = 0.6 + 0.4 * Math.sin(t * 11);
+              const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 62);
+              gr.addColorStop(0, `rgba(255,70,45,${(0.32 * pk).toFixed(2)})`);
+              gr.addColorStop(1, "rgba(255,70,45,0)");
+              g.fillStyle = gr;
+              g.beginPath();
+              g.arc(cx, cy, 62, 0, TAU);
+              g.fill();
+            }
+          }
+          drawDust(g, t);
+        }
+
+        function drawNotice(g) {
+          if (!game.notice || game.time >= game.notice.until) return;
+          const rem = game.notice.until - game.time;
+          const a =
+            Math.min(1, rem / 0.4) *
+            Math.min(1, (game.notice.until - rem + 0.15) / 0.15);
+          g.save();
+          g.globalAlpha = clamp(a, 0, 1);
+          g.font = "600 17px Mitr, sans-serif";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          const y = 86,
+            tw = g.measureText(game.notice.text).width;
+          g.fillStyle = "rgba(15,8,6,.82)";
+          rr(g, W / 2 - tw / 2 - 16, y - 17, tw + 32, 34, 10);
+          g.fill();
+          g.strokeStyle = "rgba(255,83,71,.6)";
+          g.lineWidth = 1.5;
+          rr(g, W / 2 - tw / 2 - 16, y - 17, tw + 32, 34, 10);
+          g.stroke();
+          g.fillStyle = "#ffd9d4";
+          g.fillText(game.notice.text, W / 2, y);
+          g.restore();
+        }
+
+        function render() {
+          const g = ctx,
+            t = game.time;
+          g.setTransform(DPR, 0, 0, DPR, 0, 0);
+          g.save();
+          if (game.shake > 0)
+            g.translate(
+              (Math.random() * 2 - 1) * game.shake * 11,
+              (Math.random() * 2 - 1) * game.shake * 9,
+            );
+
+          g.drawImage(staticCv, 0, 0, W, H);
+
+          const spec = catSpec(t);
+          for (const s of game.switches) drawSwitch(g, s, spec);
+          drawTargetRing(g);
+
+          catEyes = null;
+          const wi = warnInfo();
+          let shx = 0,
+            shr = 0;
+          if (wi) {
+            if (wi.stage === "peek") {
+              shx = Math.sin(t * 9) * 2.4;
+              shr = Math.sin(t * 9) * 0.012;
+            } else {
+              const p = Math.min(1, wi.k * 4);
+              shx = Math.sin(t * 46) * 4.6 * p;
+              shr = Math.sin(t * 38) * 0.03 * p;
+            }
+          }
+          g.save();
+          if (wi) {
+            const bx0 = L.boxX + L.boxW / 2,
+              by0 = L.boxBottom;
+            g.translate(bx0 + shx, by0);
+            g.rotate(shr);
+            g.translate(-bx0, -by0);
+          }
+          drawBoxBack(g);
+          if (wi) drawSlit(g, t, wi);
+          drawCat(g, spec, t);
+          drawBox(g);
+          drawTail(g, t, spec, wi);
+          g.restore();
+
+          const dark = 0.55 - 0.44 * game.amb;
+          g.fillStyle = `rgba(9,6,4,${dark.toFixed(3)})`;
+          g.fillRect(-30, -30, W + 60, H + 60);
+          vignette(g);
+
+          if (wi && wi.stage !== "peek") {
+            drawBang(g, L.boxX + L.boxW / 2, L.boxTop - 14, t);
+            if (game.switches.some((s) => s.state === "HOLDING")) {
+              drawReleaseText(g, t);
+              drawHeldArrow(g, t);
+            }
+            dangerEdge(g, t, 1);
+          } else if (wi) {
+            drawZzz(g, L.boxX + L.boxW * 0.66, L.boxTop - 14, t, 0.9);
+          }
+          const gU = game.guardian;
+          if (
+            game.state === "playing" &&
+            gU &&
+            gU.state === "ACTIVE" &&
+            gU.stage === "watch"
+          )
+            dangerEdge(g, t, 0.6);
+
+          g.globalCompositeOperation = "lighter";
+          drawGlows(g, t);
+          drawWatchBeam(g, t);
+          g.globalCompositeOperation = "source-over";
+          drawNoTouch(g, t);
+
+          if (game.flash > 0) {
+            g.fillStyle = `rgba(255,70,55,${(game.flash * 0.26).toFixed(3)})`;
+            g.fillRect(-30, -30, W + 60, H + 60);
+          }
+          drawParticles(g);
+          drawNotice(g);
+          g.restore();
+        }
+
+        /* ============================================================
+   14) Update loop
+============================================================ */
+        function update(dt) {
+          game.time += dt;
+          game.frame++;
+
+          if (game.state === "playing") {
+            updateGuardian();
+            if (game.state === "playing") {
+              drainInput();
+              for (const s of game.switches) {
+                if (
+                  s.state === "HOLDING" &&
+                  game.time - s.holdStart >= CFG.holdDur
+                )
+                  completeSwitch(s);
+              }
+            }
+            if (game.state === "playing") updateStatus();
+          } else if (game.state === "clear") {
+            if (!game.clearShown && game.time - game.clearAt > 0.5) {
+              game.clearShown = true;
+              ctLevel.textContent = game.level;
+              ctNext.textContent =
+                game.level >= CFG.maxLevel
+                  ? "คุณเอาชนะแมวผู้พิทักษ์ได้แล้ว"
+                  : "กำลังไปด่าน " + (game.level + 1) + "…";
+              show(clearToast);
+            }
+            if (game.time - game.clearAt > 1.9) {
+              hide(clearToast);
+              if (game.level >= CFG.maxLevel) {
+                game.state = "won";
+                hide(hud);
+                show(wonScreen);
+              } else startLevel(game.level + 1);
+            }
+          } else if (game.state === "over") {
+            if (!game.overShown && game.time - game.overAt > 0.75) {
+              game.overShown = true;
+              const r = REASON_TEXT[game.overReason] || REASON_TEXT.caught;
+              overTitle.textContent = r.t;
+              overDesc.textContent = r.d;
+              overSub.textContent =
+                "ด่าน " +
+                game.level +
+                " — เปิดไฟได้แล้ว " +
+                countOn() +
+                "/" +
+                game.n +
+                " ดวง";
+              retryBtn.textContent = "ลองด่าน " + game.level + " อีกครั้ง";
+              show(overScreen);
+            }
+          }
+
+          game.shake *= Math.pow(0.0018, dt);
+          if (game.shake < 0.003) game.shake = 0;
+          game.flash *= Math.pow(0.004, dt);
+          if (game.flash < 0.003) game.flash = 0;
+          const target =
+            game.state === "clear" || game.state === "won"
+              ? 1
+              : game.state === "menu"
+                ? 0.6
+                : countOn() / Math.max(1, game.n);
+          game.amb += (target - game.amb) * (1 - Math.pow(0.02, dt));
+          for (let i = parts.length - 1; i >= 0; i--) {
+            const p = parts[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy -= 14 * dt;
+            p.life -= dt / 0.75;
+            if (p.life <= 0) parts.splice(i, 1);
+          }
+          for (const s of game.switches) {
+            if (s.rejectT > 0) s.rejectT -= dt;
+            if (s.flick > 0) s.flick -= dt;
+          }
+        }
+
+        let lastT = performance.now();
+        function loop(now) {
+          requestAnimationFrame(loop);
+          const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000));
+          lastT = now;
+          if (!game.paused) update(dt);
+          render();
+        }
+
+        /* ============================================================
+   15) Input (pointer + keyboard + pause)
+   หมายเหตุ: ใช้ Pointer Events ตัวเดียวครอบทั้งเมาส์+ทัช
+   hit area กว้างขึ้นบนจอสัมผัสให้แตะง่ายขึ้น
+============================================================ */
+        function hitSwitch(x, y) {
+          const fac = COARSE ? 1.4 : 1.25;
+          for (const p of L.sw) {
+            if (Math.hypot(x - p.x, y - p.y) <= p.r * fac)
+              return L.sw.indexOf(p);
+          }
+          return null;
+        }
+        cv.addEventListener(
+          "pointerdown",
+          (e) => {
+            lastPointer = { x: e.clientX, y: e.clientY };
+            if (game.state !== "playing" || game.paused) return;
+            const id = hitSwitch(e.clientX, e.clientY);
+            if (id == null) return;
+            pointerMap.set(e.pointerId, id);
+            inputQueue.push({ type: "press", id });
+          },
+          { passive: true },
+        );
+        const endPointer = (e) => {
+          const id = pointerMap.get(e.pointerId);
+          if (id != null) {
+            pointerMap.delete(e.pointerId);
+            inputQueue.push({ type: "release", id });
+          }
+        };
+        window.addEventListener("pointerup", endPointer);
+        window.addEventListener("pointercancel", endPointer);
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            lastPointer = { x: e.clientX, y: e.clientY };
+            hoverId =
+              game.state === "playing" && !game.paused
+                ? hitSwitch(e.clientX, e.clientY)
+                : null;
+            cv.style.cursor =
+              hoverId != null &&
+              !lockStarted() &&
+              game.cooldownUntil <= game.time
+                ? "pointer"
+                : "default";
+          },
+          { passive: true },
+        );
+        window.addEventListener("keydown", (e) => {
+          if (e.repeat) return;
+          if (e.key === "Escape") {
+            if (!howToScreen.classList.contains("hidden")) {
+              closeHowTo();
+            } else if (!settingsScreen.classList.contains("hidden")) {
+              closeSettings();
+            } else if (!pauseScreen.classList.contains("hidden")) {
+              resumeGame();
+            } else if (game.state === "playing" && !game.paused) {
+              pauseGame();
+            }
+            return;
+          }
+          if (
+            (game.state === "menu" || game.state === "won") &&
+            (e.key === "Enter" || e.key === " ")
+          ) {
+            (game.state === "menu" ? startGame : restartAll)();
+            return;
+          }
+          let i;
+          if (e.key === "0") i = 9;
+          else i = parseInt(e.key, 10) - 1;
+          if (
+            game.state === "playing" &&
+            !game.paused &&
+            i >= 0 &&
+            i < game.n &&
+            !keyHeld.has(i)
+          ) {
+            keyHeld.add(i);
+            inputQueue.push({ type: "press", id: i });
+          }
+        });
+        window.addEventListener("keyup", (e) => {
+          let i;
+          if (e.key === "0") i = 9;
+          else i = parseInt(e.key, 10) - 1;
+          if (keyHeld.has(i)) {
+            keyHeld.delete(i);
+            if (game.state === "playing")
+              inputQueue.push({ type: "release", id: i });
+          }
+        });
+        window.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        /* ============================================================
+   16) ระบบพักเกม
+============================================================ */
+        function pauseGame() {
+          if (game.state !== "playing" || game.paused) return;
+          game.paused = true;
+          pauseInfo.textContent =
+            "ด่าน " +
+            game.level +
+            " · เปิดไฟแล้ว " +
+            countOn() +
+            "/" +
+            game.n +
+            " ดวง";
+          show(pauseScreen);
+        }
+        function resumeGame() {
+          game.paused = false;
+          hide(pauseScreen);
+        }
+        function backToMenu() {
+          game.paused = false;
+          game.state = "menu";
+          game.notice = null;
+          hide(pauseScreen);
+          hide(overScreen);
+          hide(wonScreen);
+          hide(hud);
+          hide(hintEl);
+          hide(clearToast);
+          hide(settingsScreen);
+          hide(howToScreen);
+          show(titleScreen);
+        }
+        $("#pauseBtn").addEventListener("click", () => {
+          if (game.state === "playing" && !game.paused) pauseGame();
+        });
+        $("#resumeBtn").addEventListener("click", resumeGame);
+        $("#pRestartBtn").addEventListener("click", () => {
+          resumeGame();
+          startLevel(game.level);
+        });
+        $("#pSettingsBtn").addEventListener("click", openSettings);
+        $("#pMenuBtn").addEventListener("click", backToMenu);
+        $("#overMenuBtn").addEventListener("click", backToMenu);
+        $("#overSettingsBtn").addEventListener("click", openSettings);
+        $("#wonMenuBtn").addEventListener("click", backToMenu);
+
+        /* ============================================================
+   17) หน้าตั้งค่า — ฟอร์มละเอียดสร้างจากนิยาม
+============================================================ */
+        const ctlRefresh = {};
+        let probBarEl = null;
+
+        const FORM = [
+          { title: "พรีเซ็ตความยาก", type: "chips" },
+          {
+            title: "สัดส่วนการเกิดแต่ละ Action",
+            type: "prob",
+            items: [
+              {
+                key: "peek",
+                min: 0,
+                max: 100,
+                step: 5,
+                label: "Peek — แง้มหัว (ปลอดภัย, กดได้)",
+                fmt: (v) => v + " น้ำหนัก",
+              },
+              {
+                key: "close",
+                min: 0,
+                max: 100,
+                step: 5,
+                label: "Close — บุกไปปิดไฟที่ติดอยู่",
+                fmt: (v) => v + " น้ำหนัก",
+              },
+              {
+                key: "watch",
+                min: 0,
+                max: 100,
+                step: 5,
+                label: "Watch — โผล่มาสอดส่อง (ห้ามกด)",
+                fmt: (v) => v + " น้ำหนัก",
+              },
+              {
+                key: "probShift",
+                type: "toggle",
+                label: "ลดสัดส่วน Peek ลงตามด่าน",
+                hint: "น้ำหนักที่หายไปจะกระจายให้ Close/Watch ตามสัดส่วนเดิม (ลดได้สูงสุด 70% ของค่าตั้ง)",
+              },
+              {
+                key: "probShiftAmt",
+                min: 0,
+                max: 15,
+                label: "อัตราที่ลดต่อด่าน",
+                fmt: (v) => "-" + v + " จุด/ด่าน",
+              },
+            ],
+          },
+          {
+            title: "ความถี่การปรากฏตัวของแมว",
+            items: [
+              {
+                key: "delayMin",
+                min: 400,
+                max: 4000,
+                step: 50,
+                label: "ช่วงเว้นห่างระหว่างรอบ — ต่ำสุด",
+                hint: "เวลาที่แมวซ่อนในกล่องหลังกลับเข้าไป (สุ่มระหว่างต่ำสุด–สูงสุดในแต่ละรอบ)",
+                fmt: (v) => Math.round(v) + " ms",
+                onChange: () => {
+                  if (CFG.delayMin > CFG.delayMax) {
+                    CFG.delayMax = CFG.delayMin;
+                    if (ctlRefresh.delayMax) ctlRefresh.delayMax();
+                  }
+                },
+              },
+              {
+                key: "delayMax",
+                min: 400,
+                max: 6000,
+                step: 50,
+                label: "ช่วงเว้นห่างระหว่างรอบ — สูงสุด",
+                fmt: (v) => Math.round(v) + " ms",
+                onChange: () => {
+                  if (CFG.delayMax < CFG.delayMin) {
+                    CFG.delayMin = CFG.delayMax;
+                    if (ctlRefresh.delayMin) ctlRefresh.delayMin();
+                  }
+                },
+              },
+              {
+                key: "scaleDelay",
+                type: "toggle",
+                label: "เร่งความถี่ขึ้นตามด่าน",
+                hint: "ลดช่วงเว้นห่างลงเรื่อย ๆ ในด่านที่สูงขึ้น",
+              },
+              {
+                key: "delayReduce",
+                min: 0,
+                max: 20,
+                label: "อัตราเร่งต่อด่าน",
+                fmt: (v) => v + "%",
+              },
+            ],
+          },
+          {
+            title: "เฟสเตือนก่อนแมวโผล่ (กล่องสั่น)",
+            items: [
+              {
+                key: "warnDur",
+                min: 0.2,
+                max: 1.6,
+                step: 0.05,
+                label: "ระยะเวลาสั่นเตือน",
+                hint: "ช่วงที่กล่องสั่นและช่องตาเรืองแสง ก่อนแมวโผล่จริง",
+                fmt: (v) => v.toFixed(2) + " วิ",
+              },
+              {
+                key: "warnReduce",
+                min: 0,
+                max: 25,
+                label: "เตือนสั้นลงต่อด่าน",
+                fmt: (v) => v + "%",
+              },
+              {
+                key: "showWarn",
+                type: "toggle",
+                label: "แสดงเฟสเตือน",
+                hint: "ปิด = แมวโผล่ทันทีโดยไม่มีสัญญาณล่วงหน้า (โหดมาก)",
+              },
+            ],
+          },
+          {
+            title: "ระยะเวลาแต่ละ Action",
+            items: [
+              {
+                key: "peekDur",
+                min: 0.3,
+                max: 2,
+                step: 0.05,
+                label: "Peek — แง้มหัว",
+                fmt: (v) => v.toFixed(2) + " วิ",
+              },
+              {
+                key: "watchDur",
+                min: 0.5,
+                max: 3,
+                step: 0.05,
+                label: "Watch — สอดส่อง",
+                fmt: (v) => v.toFixed(2) + " วิ",
+              },
+              {
+                key: "watchGrow",
+                min: 0,
+                max: 30,
+                label: "Watch ค้างนานขึ้นต่อด่าน",
+                fmt: (v) => "+" + v + "%",
+              },
+              {
+                key: "closeDur",
+                min: 1,
+                max: 3,
+                step: 0.05,
+                label: "Close — บุกไปกดปิดไฟ",
+                hint: "รวมจังหวะพุ่งตัว กดปุ่ม และกระโดดกลับกล่อง",
+                fmt: (v) => v.toFixed(2) + " วิ",
+              },
+            ],
+          },
+          {
+            title: "ระบบกดค้าง",
+            items: [
+              {
+                key: "holdDur",
+                min: 0.3,
+                max: 3,
+                step: 0.05,
+                label: "กดค้างนานแค่ไหนไฟจึงติด",
+                fmt: (v) => v.toFixed(2) + " วิ",
+              },
+              {
+                key: "cooldown",
+                min: 0,
+                max: 2,
+                step: 0.05,
+                label: "คูลดาวน์หลังเปิดไฟสำเร็จ",
+                fmt: (v) => v.toFixed(2) + " วิ",
+              },
+            ],
+          },
+          {
+            title: "โครงสร้างด่าน",
+            items: [
+              {
+                key: "maxLevel",
+                min: 1,
+                max: 15,
+                label: "จำนวนด่านทั้งหมด",
+                fmt: (v) => v + " ด่าน",
+                onChange: () => {
+                  CFG.startLevel = Math.min(CFG.startLevel, CFG.maxLevel);
+                  if (ctlRefresh.startLevel) ctlRefresh.startLevel();
+                },
+              },
+              {
+                key: "swStart",
+                min: 2,
+                max: 8,
+                label: "จำนวนสวิตในด่านแรก",
+                fmt: (v) => v + " อัน",
+              },
+              {
+                key: "swPerLevel",
+                min: 0,
+                max: 2,
+                label: "เพิ่มสวิตต่อด่าน",
+                fmt: (v) => "+" + v + " อัน/ด่าน",
+              },
+              {
+                key: "swMax",
+                min: 2,
+                max: 12,
+                label: "จำนวนสวิตสูงสุด",
+                fmt: (v) => v + " อัน",
+              },
+              {
+                key: "startLevel",
+                min: 1,
+                max: 15,
+                label: "เริ่มเล่นที่ด่าน",
+                hint: "ใช้กับการเริ่มเกมใหม่จากเมนู (ถ้าเกินจำนวนด่านสูงสุดจะถูกจำกัดให้)",
+                fmt: (v) => "ด่าน " + v,
+              },
+            ],
+          },
+          {
+            title: "กติกาพิเศษ",
+            items: [
+              {
+                key: "catCloses",
+                type: "toggle",
+                label: "แมวปิดไฟที่ติดอยู่ได้",
+                hint: "ปิด = แมวยังบุกไปกด แต่ไฟไม่ดับ (เป็นแค่การขู่ + กับดัก)",
+              },
+              {
+                key: "warnKill",
+                type: "toggle",
+                label: "กดสวิตช่วงกล่องสั่นเตือน = แพ้ทันที",
+                hint: "ค่าเริ่มต้น: แค่สั่นปฏิเสธ ไม่ตาย (แมวยังไม่โผล่)",
+              },
+              {
+                key: "simCatWins",
+                type: "toggle",
+                label: "จังหวะชนกัน แมวชนะเสมอ",
+                hint: "ปิด = กดพอดีเฟรมที่แมวโผล่ ถือว่ารอด (ยกเว้นกำลังกดค้างอยู่ — อันนั้นแพ้เสมอ)",
+              },
+              {
+                key: "practice",
+                type: "toggle",
+                label: "โหมดฝึกหัด — โดนจับไม่ตาย",
+                hint: "โดนจับแล้วแค่เตือน + ปล่อยมือให้อัตโนมัติ สถานะไฟคงเดิม ไปต่อได้เลย",
+              },
+            ],
+          },
+        ];
+
+        function afterChange(f) {
+          if (f && f.onChange) f.onChange();
+          updProbBar();
+          setPreset(null);
+          saveCfg();
+        }
+
+        function makeControl(f) {
+          if (f.type === "toggle") {
+            const lab = document.createElement("label");
+            lab.className = "tgl";
+            const inp = document.createElement("input");
+            inp.type = "checkbox";
+            const tr = document.createElement("span");
+            tr.className = "tr";
+            const nm = document.createElement("span");
+            nm.className = "ctl-name";
+            nm.innerHTML =
+              f.label + (f.hint ? "<small>" + f.hint + "</small>" : "");
+            lab.appendChild(inp);
+            lab.appendChild(tr);
+            lab.appendChild(nm);
+            inp.checked = !!CFG[f.key];
+            inp.addEventListener("change", () => {
+              CFG[f.key] = inp.checked;
+              afterChange(f);
+            });
+            ctlRefresh[f.key] = () => {
+              inp.checked = !!CFG[f.key];
+            };
+            return lab;
+          }
+          const wrap = document.createElement("div");
+          wrap.className = "ctl";
+          const top = document.createElement("div");
+          top.className = "ctl-top";
+          const nm = document.createElement("span");
+          nm.className = "ctl-name";
+          nm.innerHTML =
+            f.label + (f.hint ? "<small>" + f.hint + "</small>" : "");
+          const val = document.createElement("span");
+          val.className = "ctl-val";
+          top.appendChild(nm);
+          top.appendChild(val);
+          const inp = document.createElement("input");
+          inp.type = "range";
+          inp.min = f.min;
+          inp.max = f.max;
+          inp.step = f.step || 1;
+          const upd = () => {
+            val.textContent = f.fmt ? f.fmt(CFG[f.key]) : String(CFG[f.key]);
+          };
+          inp.value = CFG[f.key];
+          upd();
+          inp.addEventListener("input", () => {
+            CFG[f.key] = parseFloat(inp.value);
+            upd();
+            afterChange(f);
+          });
+          wrap.appendChild(top);
+          wrap.appendChild(inp);
+          ctlRefresh[f.key] = () => {
+            inp.value = CFG[f.key];
+            upd();
+          };
+          return wrap;
+        }
+
+        function makeChips() {
+          const d = document.createElement("div");
+          d.className = "chips";
+          for (const k in PRESET_NAMES) {
+            const b = document.createElement("button");
+            b.className = "chip";
+            b.type = "button";
+            b.textContent = PRESET_NAMES[k];
+            b.dataset.preset = k;
+            b.addEventListener("click", () => {
+              Object.assign(CFG, PRESETS[k]);
+              setPreset(k);
+              saveCfg();
+              refreshForm();
+            });
+            d.appendChild(b);
+          }
+          const cu = document.createElement("span");
+          cu.className = "chip custom";
+          cu.textContent = "กำหนดเอง";
+          cu.dataset.preset = "custom";
+          d.appendChild(cu);
+          return d;
+        }
+
+        function makeProbBar() {
+          const d = document.createElement("div");
+          d.className = "probwrap";
+          d.innerHTML =
+            '<div class="probbar">' +
+            '<i class="pb-peek" data-k="peek"></i>' +
+            '<i class="pb-close" data-k="close"></i>' +
+            '<i class="pb-watch" data-k="watch"></i>' +
+            "</div>" +
+            '<div class="prolegend">' +
+            '<span class="pl peek">Peek <b></b></span>' +
+            '<span class="pl close">Close <b></b></span>' +
+            '<span class="pl watch">Watch <b></b></span>' +
+            "</div>" +
+            '<div class="probnote">น้ำหนักไม่จำเป็นต้องรวม 100 — ระบบจะ normalize เป็นสัดส่วนจริงให้อัตโนมัติ (% ด้านบนคือสัดส่วนที่ใช้จริงในเกม)</div>';
+          probBarEl = d;
+          updProbBar();
+          return d;
+        }
+
+        function updProbBar() {
+          if (!probBarEl) return;
+          const tot = CFG.peek + CFG.close + CFG.watch || 1;
+          ["peek", "close", "watch"].forEach((k) => {
+            const pct = (CFG[k] / tot) * 100;
+            probBarEl.querySelector('[data-k="' + k + '"]').style.width =
+              pct.toFixed(1) + "%";
+            probBarEl.querySelector(".pl." + k + " b").textContent =
+              Math.round(pct) + "%";
+          });
+        }
+
+        function setPreset(k) {
+          document.querySelectorAll("#settingsBody .chip").forEach((c) => {
+            c.classList.toggle("on", c.dataset.preset === (k || "custom"));
+          });
+        }
+        function detectPreset() {
+          for (const k in PRESETS) {
+            let ok = true;
+            for (const kk in PRESETS[k])
+              if (CFG[kk] !== PRESETS[k][kk]) {
+                ok = false;
+                break;
+              }
+            if (ok) return k;
+          }
+          return null;
+        }
+
+        function buildSettings() {
+          settingsBody.innerHTML = "";
+          for (const sec of FORM) {
+            const el = document.createElement("div");
+            el.className = "set-sec";
+            const h = document.createElement("div");
+            h.className = "set-sec-title";
+            h.textContent = sec.title;
+            el.appendChild(h);
+            if (sec.type === "chips") {
+              el.appendChild(makeChips());
+            } else {
+              sec.items.forEach((f, idx) => {
+                el.appendChild(makeControl(f));
+                if (sec.type === "prob" && idx === 2)
+                  el.appendChild(makeProbBar());
+              });
+            }
+            settingsBody.appendChild(el);
+          }
+        }
+        function refreshForm() {
+          for (const k in ctlRefresh) ctlRefresh[k]();
+          updProbBar();
+        }
+
+        function openSettings() {
+          show(settingsScreen);
+          $("#settingsPlay").classList.toggle("hidden", game.state !== "menu");
+        }
+        function closeSettings() {
+          hide(settingsScreen);
+        }
+        function openHowTo() {
+          show(howToScreen);
+        }
+        function closeHowTo() {
+          hide(howToScreen);
+        }
+
+        $("#settingsBtn").addEventListener("click", openSettings);
+        $("#settingsClose").addEventListener("click", closeSettings);
+        $("#settingsDone").addEventListener("click", closeSettings);
+        $("#howToBtn").addEventListener("click", openHowTo);
+        $("#howToClose").addEventListener("click", closeHowTo);
+        $("#howToDone").addEventListener("click", closeHowTo);
+        $("#settingsPlay").addEventListener("click", () => {
+          closeSettings();
+          startGame();
+        });
+        $("#settingsReset").addEventListener("click", () => {
+          Object.assign(CFG, DEFAULTS);
+          saveCfg();
+          refreshForm();
+          setPreset(detectPreset());
+        });
+
+        /* ============================================================
+   18) ปุ่ม UI + boot
+============================================================ */
+        function startGame() {
+          if (game.state !== "menu") return;
+          startBtn.blur();
+          hide(titleScreen);
+          hide(settingsScreen);
+          hide(howToScreen);
+          show(hud);
+          startLevel(Math.min(CFG.startLevel, CFG.maxLevel));
+        }
+        function restartAll() {
+          if (game.state !== "won") return;
+          againBtn.blur();
+          hide(wonScreen);
+          show(hud);
+          startLevel(1);
+        }
+        startBtn.addEventListener("click", startGame);
+        againBtn.addEventListener("click", restartAll);
+        retryBtn.addEventListener("click", () => {
+          retryBtn.blur();
+          hide(overScreen);
+          startLevel(game.level);
+        });
+
+        window.addEventListener("resize", resize);
+        // มือถือ: หมุนจอ / แถบ address bar หด-ยืด (iOS) — คำนวณ layout ใหม่
+        window.addEventListener("orientationchange", () => {
+          setTimeout(resize, 150);
+          setTimeout(resize, 400);
+        });
+        if (window.visualViewport)
+          visualViewport.addEventListener("resize", resize);
+
+        loadCfg();
+        resize();
+        buildSettings();
+        refreshForm();
+        setPreset(detectPreset());
+        if (COARSE)
+          footNote.textContent =
+            "แตะค้างที่สวิต 1 วินาทีให้ไฟติด · ปุ่มพักอยู่มุมซ้ายบน · ปรับความถี่/สัดส่วนแมวได้ในหน้าตั้งค่า";
+        prepareLevel(1);
+        requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>
