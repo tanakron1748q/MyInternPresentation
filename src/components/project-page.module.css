@@ -233,7 +233,7 @@
 
 .technologyIcons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.875rem 0.625rem;
   margin-block: 0.75rem 0;
   padding: 0;
@@ -249,12 +249,14 @@
   font-size: 0.8125rem;
   line-height: 1.35;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .technologyMark {
   display: grid;
   place-items: center;
   inline-size: 3.25rem;
+  max-inline-size: 100%;
   block-size: 3.25rem;
   border: 1px solid var(--home-line);
   border-radius: var(--radius-control);
