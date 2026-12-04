@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DogMascot } from "@/components/dog-mascot";
 import { MasonryPreview } from "@/components/masonry-preview";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
@@ -144,6 +145,7 @@ export default function Home() {
           <Link href={caseStudy.href}>กรณีศึกษาเว็บไซต์องค์กร</Link>
         </footer>
       </div>
+      <DogMascot />
     </main>
   );
 }
