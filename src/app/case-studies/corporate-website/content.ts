@@ -6,6 +6,62 @@ export const caseStudy = {
     "ทีมฝึกงานพัฒนาต้นแบบเว็บไซต์องค์กรเพื่อให้ผู้เข้าชมดูผลงาน อ่านบทความ และสำรวจตำแหน่งงานได้ในเว็บไซต์เดียว โดยใช้ Next.js ทำหน้าเว็บและ Payload CMS จัดการเนื้อหา",
   role:
     "ผมรับผิดชอบงานบางส่วนในทีม ตั้งแต่เชื่อมข้อมูลผลงานจาก CMS เข้ากับหน้า Portfolio ปรับหน้าบทความและเมนูบนมือถือ ไปจนถึงเตรียมข้อมูลตำแหน่งงานและพัฒนาหน้าแบบฟอร์มสมัครงานในต้นแบบ",
+  developmentSteps: [
+    {
+      id: "portfolio",
+      title: "พัฒนาหน้า Portfolio",
+      frontend:
+        "ผมร่างโครงหน้าใน Figma แล้วแยกส่วนแสดงผลงานกับตัวกรองหมวดหมู่ หน้าเว็บใช้ Masonry จัดการ์ดที่สูงต่างกันและปรับจำนวนคอลัมน์ตามขนาดจอ",
+      backend:
+        "ผมทำ Collection สำหรับผลงานใน Payload CMS ให้ทีมจัดการชื่อ รูปปก หมวดหมู่ และสถานะการแสดงผล แล้วเชื่อมข้อมูลกับรายการผลงานและตัวกรองบนหน้าเว็บ",
+    },
+    {
+      id: "blog",
+      title: "พัฒนาหน้า Blog",
+      frontend:
+        "ผมปรับขนาดรูปปก ระยะขอบ และตำแหน่งคำโปรยให้เหมาะกับหลายขนาดจอ พร้อมปรับเมนูนำทางให้ยุบลงเมื่อเปิดบนมือถือ",
+      backend:
+        "ผมเพิ่มตัวเลือกตำแหน่งเนื้อหาใน Collection บทความของ Payload CMS ให้ทีมเลือกจากหน้าแอดมิน แล้วให้หน้าเว็บจัดวางบทความตามค่าที่บันทึก",
+    },
+    {
+      id: "careers",
+      title: "พัฒนาหน้า Careers",
+      frontend:
+        "ผมทำหน้ารายการตำแหน่งงานและต้นแบบฟอร์มสมัคร ให้ผู้สมัครกรอกข้อมูล รับทราบเงื่อนไข และตรวจคำตอบก่อนยืนยัน",
+      backend:
+        "ผมเพิ่ม Collection สำหรับเก็บข้อมูลตำแหน่งงาน พร้อมสถานะเปิดรับที่ทีมเปลี่ยนได้จากหน้าแอดมิน เพื่อให้หน้า Careers ใช้สถานะล่าสุดจาก CMS",
+    },
+  ],
+  technologies: [
+    {
+      title: "Frontend",
+      items: [
+        { name: "Next.js", icon: "nextdotjs" },
+        { name: "React", icon: "react" },
+        { name: "TypeScript", icon: "typescript" },
+        { name: "Tailwind CSS", icon: "tailwindcss" },
+      ],
+    },
+    {
+      title: "Backend",
+      items: [
+        { name: "Payload CMS", icon: "payloadcms" },
+        { name: "PostgreSQL", icon: "postgresql" },
+      ],
+    },
+    {
+      title: "เครื่องมือพัฒนา",
+      items: [
+        { name: "Figma", icon: "figma" },
+        { name: "Git", icon: "git" },
+        { name: "GitHub", icon: "github" },
+      ],
+    },
+    {
+      title: "AI ที่ใช้",
+      items: [{ name: "Claude Sonnet 5 · Chat", icon: "claude" }],
+    },
+  ],
   topics: [
     {
       id: "portfolio" as const,

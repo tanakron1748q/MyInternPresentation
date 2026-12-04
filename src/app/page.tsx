@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MasonryPreview } from "@/components/masonry-preview";
+import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
+import { ProjectTechStack } from "@/components/project-tech-stack";
 import styles from "@/components/project-page.module.css";
 import { caseStudy } from "./case-studies/corporate-website/content";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
@@ -84,12 +86,34 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="codesmash-development" className={styles.section} aria-labelledby="codesmash-development-title">
+          <h2 id="codesmash-development-title">ขั้นตอนการพัฒนา CODESMASH</h2>
+          <ProjectDisclosures ordered items={caseStudy.developmentSteps.map(({ id, title, frontend, backend }) => ({
+            id,
+            title,
+            content: (
+              <div className={styles.developmentWork}>
+                <div>
+                  <h3>Frontend</h3>
+                  <p>{frontend}</p>
+                </div>
+                <div>
+                  <h3>Backend</h3>
+                  <p>{backend}</p>
+                </div>
+              </div>
+            ),
+          }))} />
+        </section>
+
         <ProjectProblems topics={caseStudy.topics.map((topic) => ({
           id: topic.id,
           title: topic.title,
           heading: topic.heading,
           content: <TopicContent topic={topic} headingLevel={3} />,
         }))} />
+
+        <ProjectTechStack id="codesmash-tech-stack" groups={caseStudy.technologies} />
 
         <GobbletProject />
 

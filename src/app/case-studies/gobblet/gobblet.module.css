@@ -106,36 +106,6 @@
   color: var(--home-muted);
 }
 
-.technologyIcons {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-  gap: 0.875rem 0.625rem;
-  margin-block: 0.75rem 0;
-  padding: 0;
-  list-style: none;
-}
-
-.technologyIcons li {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 0.375rem;
-  color: var(--home-muted);
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  text-align: center;
-}
-
-.technologyMark {
-  display: grid;
-  place-items: center;
-  inline-size: 3.25rem;
-  block-size: 3.25rem;
-  border: 1px solid var(--home-line);
-  border-radius: var(--radius-control);
-  background: #f8f8f8;
-}
-
 @media (max-width: 48rem) {
   .writeup {
     grid-template-columns: minmax(0, 1fr);

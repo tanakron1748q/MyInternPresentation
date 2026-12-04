@@ -1,5 +1,6 @@
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
+import { ProjectTechStack } from "@/components/project-tech-stack";
 import page from "@/components/project-page.module.css";
 import { gobblet } from "./content";
 import styles from "./gobblet.module.css";
@@ -100,32 +101,7 @@ export function GobbletProject() {
         ),
       }))} />
 
-      <section id="gobblet-tech-stack" className={page.section} aria-labelledby="gobblet-tech-stack-title">
-        <h3 id="gobblet-tech-stack-title" className={page.sectionTitle}>Tech Stack และเครื่องมือที่ใช้</h3>
-        <div className={page.cmsDetails}>
-          {gobblet.technologies.map(({ title, items }) => (
-            <div key={title}>
-              <h4>{title}</h4>
-              <ul className={styles.technologyIcons} role="list">
-                {items.map(({ name, icon }) => (
-                  <li key={name}>
-                    <span className={styles.technologyMark}>
-                      <Image
-                        src={`/case-studies/gobblet-icons/${icon}.png`}
-                        alt=""
-                        width={30}
-                        height={30}
-                        unoptimized
-                      />
-                    </span>
-                    <span>{name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ProjectTechStack id="gobblet-tech-stack" groups={gobblet.technologies} headingLevel={3} />
     </article>
   );
 }
