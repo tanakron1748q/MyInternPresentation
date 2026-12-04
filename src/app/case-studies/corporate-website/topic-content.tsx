@@ -1,5 +1,7 @@
 import { MasonryPreview } from "@/components/masonry-preview";
 import type { caseStudy } from "./content";
+import { PayloadApiCode } from "./payload-api-code";
+import { PayloadSearchForm } from "./payload-search-form";
 import styles from "./topic-content.module.css";
 
 type Topic = (typeof caseStudy.topics)[number];
@@ -34,12 +36,19 @@ export function TopicContent({
           </section>
         ))}
       </div>
-      <TopicIllustration topic={topic.id} />
+      {topic.id === "payload-api" ? (
+        <>
+          <PayloadSearchForm headingLevel={headingLevel} />
+          <PayloadApiCode headingLevel={headingLevel} />
+        </>
+      ) : (
+        <TopicIllustration topic={topic.id} />
+      )}
     </div>
   );
 }
 
-function TopicIllustration({ topic }: { topic: Topic["id"] }) {
+function TopicIllustration({ topic }: { topic: Exclude<Topic["id"], "payload-api"> }) {
   switch (topic) {
     case "portfolio":
       return (
