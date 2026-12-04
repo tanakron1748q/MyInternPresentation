@@ -166,7 +166,7 @@
     max-block-size: calc(100dvh - var(--portfolio-navbar-height));
     overflow: auto;
     overscroll-behavior-block: contain;
-    padding: 0.25rem var(--gutter);
+    padding-inline: var(--gutter);
     border-block: 1px solid #d6d6d6;
     background: #fff;
   }
@@ -189,33 +189,18 @@
 
   .mobileHeading {
     display: block;
-    margin-block-start: 0.5rem;
+    margin-block-start: 0.25rem;
     color: #555;
   }
 
   .projectGroup .projectLinks {
     position: static;
-    display: block;
-    min-inline-size: 0;
-    padding: 0.125rem 0 0.25rem;
-    border: 0;
-  }
-}
-
-@media (max-width: 42rem) and (max-height: 28rem) {
-  .navigation {
-    padding-block: 0;
-  }
-
-  .mobileHeading {
-    margin-block-start: 0.25rem;
-  }
-
-  .projectGroup .projectLinks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 0.25rem;
-    padding-block: 0;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
   }
 
   .projectLinks a {
