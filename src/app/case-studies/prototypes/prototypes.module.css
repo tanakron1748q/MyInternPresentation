@@ -76,8 +76,13 @@
   min-block-size: 24rem;
   overflow: hidden;
   border: 1px solid var(--home-ink);
-  border-radius: 0.625rem 0.625rem 0 0;
+  border-radius: 0.625rem;
   background: var(--home-ink);
+}
+
+.screen[data-playing="true"] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .poster,
