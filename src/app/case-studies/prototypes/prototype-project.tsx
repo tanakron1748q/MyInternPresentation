@@ -7,20 +7,23 @@ const games = [
   {
     id: "cat-game",
     title: "Cat Game",
-    description: "ต้นแบบเกมจับจังหวะ กดสวิตช์ค้างจนไฟติด แล้วปล่อยทันทีเมื่อกล่องสั่นและขึ้นเครื่องหมายเตือนว่าแมวกำลังจะโผล่",
-    controls: "คลิกหรือแตะค้างที่สวิตช์ แล้วปล่อยเพื่อปิดไฟ",
+    shortTitle: "Cat Game",
+    description: "ต้นแบบเกมจับจังหวะเปิดไฟโดยคอยสังเกตแมวที่ซ่อนในกล่อง",
+    controls: "กดสวิตช์ค้างให้ไฟติด พอกล่องสั่นให้ปล่อยทันที",
   },
   {
     id: "candle",
     title: "Candle — Halloween Concept",
-    description: "นำจังหวะกดและปล่อยจาก Cat Game มาใช้กับการจุดเทียนรอบบ่อ หลบวิญญาณและจุดเทียนให้ครบทั้ง 7 ด่าน",
-    controls: "ลากเปลวไฟจากแท่นไปยังเทียน กดค้างจนจุดติด แล้วปล่อยเมื่อเห็นสัญญาณเตือน",
+    shortTitle: "Candle",
+    description: "ต่อยอดจากการเปิดสวิตช์มาเป็นการจุดเทียนรอบบ่อและหลบวิญญาณตลอด 7 ด่าน",
+    controls: "ลากเปลวไฟไปที่เทียน กดค้างจนติด แล้วปล่อยเมื่อเห็นสัญญาณเตือน",
   },
   {
     id: "the-well-remembers",
     title: "The Well Remembers",
-    description: "ต่อยอดจากการจุดเทียนอยู่กับที่เป็นเกมสยองขวัญ 3D ที่เดินสำรวจได้อิสระ จุดเทียนรอบบ่อให้ครบและหลบผีที่ไล่ตาม",
-    controls: "ใช้ WASD หรือปุ่มลูกศรเดิน บนจอสัมผัสให้ลากบนฉากเพื่อเคลื่อนที่",
+    shortTitle: "The Well Remembers",
+    description: "การจุดเทียนกลายเป็นเกมสยองขวัญ 3D ที่ต้องเดินสำรวจรอบบ่อและหลบผีที่ไล่ตาม",
+    controls: "ใช้ WASD ปุ่มลูกศร หรือลากบนจอสัมผัส เดินเข้าใกล้เทียนแล้วรอให้ไฟติด",
   },
 ];
 
@@ -38,20 +41,11 @@ export function PrototypeProject() {
       <header className={styles.intro}>
         <h2 id="game-prototypes-title" className={page.heroTitle}>Game Prototypes</h2>
         <p className={page.sectionIntro}>
-          ผมทดลองกลไกจับจังหวะเปิดไฟใน Cat Game แล้วต่อยอดไปสู่การจุดเทียนและการเดินสำรวจในเกมสยองขวัญ
+          จากเกมจับจังหวะเปิดสวิตช์ สู่เกมสยองขวัญที่ต้องเดินสำรวจและจุดเทียนรอบบ่อ
         </p>
       </header>
 
-      {games.map(({ id, title, description, controls }) => (
-        <section key={id} className={`${page.hero} ${styles.game}`} aria-labelledby={`${id}-title`}>
-          <div className={styles.copy}>
-            <h3 id={`${id}-title`}>{title}</h3>
-            <p>{description}</p>
-            <p className={styles.controls}>{controls}</p>
-          </div>
-          <PrototypePlayer id={id} title={title} />
-        </section>
-      ))}
+      <PrototypePlayer games={games} />
 
       <ProjectTechStack id="prototypes-tech-stack" groups={technologies} headingLevel={3} />
     </article>

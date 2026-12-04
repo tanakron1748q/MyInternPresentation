@@ -22,6 +22,7 @@
         --line: #57503f;
         --gold: #b9a06a;
         --bg: #06080b;
+        color-scheme: dark;
       }
       * {
         box-sizing: border-box;
@@ -52,7 +53,7 @@
         display: none;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        justify-content: safe center;
         text-align: center;
         padding: 22px;
         overflow: auto;
@@ -549,6 +550,76 @@
       .hidden {
         display: none !important;
       }
+      /* Keep the ritual menu usable in a short game viewport. */
+      @media (max-height: 640px) {
+        #ovTitle {
+          padding: 12px;
+        }
+        #ovTitle > * {
+          flex-shrink: 0;
+        }
+        #ovTitle h1 {
+          font-size: clamp(23px, 5vw, 34px);
+          letter-spacing: 0.1em;
+        }
+        #ovTitle .t-pre,
+        #ovTitle .t-desc,
+        #ovTitle .t-progress,
+        #ovTitle .t-hint,
+        #ovTitle .t-controls {
+          font-size: 12px;
+          line-height: 1.25;
+        }
+        #ovTitle .t-pre {
+          margin-bottom: 4px;
+        }
+        #ovTitle .rule {
+          margin-block: 9px;
+        }
+        #ovTitle .t-sec {
+          margin: 8px 0 4px;
+          font-size: 11px;
+        }
+        #ovTitle .chips {
+          gap: 4px;
+        }
+        #ovTitle .chip {
+          min-width: 39px;
+          min-height: 30px;
+          padding: 3px 6px;
+          font-size: 13px;
+        }
+        #ovTitle .t-desc {
+          min-height: auto;
+          margin-top: 4px;
+        }
+        #ovTitle .t-progress {
+          margin: 7px 0 0;
+        }
+        #ovTitle .t-progress span {
+          font-size: inherit;
+        }
+        #ovTitle .btn-big {
+          margin-top: 10px;
+          padding: 6px 20px;
+          min-height: 38px;
+          font-size: 16px;
+        }
+        #ovTitle .t-hint,
+        #ovTitle .t-controls,
+        #ovTitle .btn-link {
+          margin-top: 6px;
+        }
+        #ovTitle .btn-link {
+          padding: 4px;
+          font-size: 13px;
+        }
+      }
+      @media (max-height: 640px) and (min-width: 440px) {
+        #ovTitle h1 br {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -600,7 +671,7 @@
 
     <div class="overlay show" id="ovTitle">
       <div class="t-pre">a candle-lighting ritual for a cursed night</div>
-      <h1>THE WELL<br />REMEMBERS</h1>
+      <h1>THE WELL <br />REMEMBERS</h1>
       <div class="rule"><i></i><b></b><i></i></div>
       <div class="t-sec">CANDLES</div>
       <div class="chips" id="candleSel"></div>

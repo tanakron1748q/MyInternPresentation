@@ -14,6 +14,7 @@
     />
     <style>
       :root {
+        color-scheme: dark;
         --amber: #d99a4e;
         --red: #ff4a3d;
       }
@@ -486,6 +487,41 @@
         font-size: 10px;
         color: #7f8798;
         margin-bottom: 6px;
+      }
+      /* The title menu fits short game viewports without cropping actions. */
+      @media (max-height: 640px) {
+        #titleScreen {
+          padding: 8px;
+        }
+        #titleScreen .panel {
+          width: min(440px, 100%);
+          max-height: 100%;
+          padding: 12px clamp(12px, 4vw, 22px);
+        }
+        #titleScreen h1 {
+          margin-block: 4px 0;
+          font-size: clamp(22px, 5.5vw, 32px);
+          line-height: 1.2;
+          letter-spacing: 0.075em;
+        }
+        #titleScreen .rule {
+          margin-block: 7px;
+        }
+        #titleScreen .sub {
+          margin-bottom: 8px;
+          font-size: 13px;
+          line-height: 1.35;
+        }
+        #titleScreen .btn {
+          margin: 4px 0;
+          min-height: 36px;
+          padding: 5px 8px;
+          font-size: 12px;
+        }
+        #titleScreen .tiny {
+          margin-top: 6px;
+          line-height: 1.35;
+        }
       }
     </style>
   </head>
