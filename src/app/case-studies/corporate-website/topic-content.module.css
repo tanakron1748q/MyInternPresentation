@@ -60,7 +60,7 @@
 
 .articlePhoto {
   aspect-ratio: 2.45;
-  background: #ddd url("/case-studies/codesmash/masonry.jpg") left 46% / 207% auto no-repeat;
+  background: #ddd url("../../../../public/case-studies/codesmash/masonry.jpg") left 46% / 207% auto no-repeat;
 }
 
 .phone .articlePhoto {

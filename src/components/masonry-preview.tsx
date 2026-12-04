@@ -8,7 +8,7 @@ export function MasonryPreview({ priority = false }: { priority?: boolean }) {
         <span /><span /><span />
       </div>
       <Image
-        src="/case-studies/codesmash/masonry.jpg"
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/case-studies/codesmash/masonry.jpg`}
         alt="การ์ดภาพสถาปัตยกรรมขนาดต่างกัน เรียงชิดกันเป็นกลุ่ม"
         width={1080}
         height={491}

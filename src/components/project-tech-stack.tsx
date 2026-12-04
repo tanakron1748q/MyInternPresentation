@@ -30,7 +30,7 @@ export function ProjectTechStack({
               {items.map(({ name, icon }) => (
                 <li key={name}>
                   <span className={styles.technologyMark}>
-                    <Image src={`/tech-icons/${icon}.png`} alt="" width={30} height={30} unoptimized />
+                    <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/tech-icons/${icon}.png`} alt="" width={30} height={30} unoptimized />
                   </span>
                   <span>{name}</span>
                 </li>
