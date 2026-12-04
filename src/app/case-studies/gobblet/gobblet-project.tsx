@@ -37,7 +37,7 @@ function BoardPreview() {
 
 export function GobbletProject() {
   return (
-    <article id="gobblet" className={styles.project} aria-labelledby="gobblet-title">
+    <article id="gobblet" className={page.project} aria-labelledby="gobblet-title">
       <div className={page.hero}>
         <div>
           <p className={page.eyebrow}>โปรเจกต์ถัดไป</p>
@@ -75,7 +75,7 @@ export function GobbletProject() {
         <ProjectDisclosures ordered items={gobblet.developmentSteps.map(({ title, description }) => ({
           id: title,
           title,
-          content: <p className={styles.developmentDescription}>{description}</p>,
+          content: <p className={page.developmentDescription}>{description}</p>,
         }))} />
       </section>
 
@@ -84,7 +84,7 @@ export function GobbletProject() {
         title: topic.title,
         heading: topic.heading,
         content: (
-          <div className={styles.writeup}>
+          <div className={page.problemWriteup}>
             <section>
               <h4>ปัญหา</h4>
               <p>{topic.problem}</p>
