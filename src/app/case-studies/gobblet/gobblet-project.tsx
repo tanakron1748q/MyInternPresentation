@@ -68,6 +68,19 @@ export function GobbletProject() {
         </div>
       </section>
 
+      <section id="gobblet-development" className={page.section} aria-labelledby="gobblet-development-title">
+        <h3 id="gobblet-development-title" className={page.sectionTitle}>ขั้นตอนการพัฒนา Gobblet</h3>
+        <ol className={styles.developmentSteps} role="list">
+          {gobblet.developmentSteps.map(({ title, description }, index) => (
+            <li key={title}>
+              <span className={styles.stepNumber} aria-hidden="true">{index + 1}.</span>
+              <h4>{title}</h4>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <ProjectProblems id="gobblet-problems" headingLevel={3} topics={gobblet.topics.map((topic) => ({
         id: topic.id,
         title: topic.title,

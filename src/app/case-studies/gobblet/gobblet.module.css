@@ -99,8 +99,42 @@
   color: var(--home-muted);
 }
 
+.developmentSteps {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-block-end: 1px solid var(--home-line);
+  list-style: none;
+}
+
+.developmentSteps li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 16rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--home-line);
+}
+
+.stepNumber,
+.developmentSteps p {
+  color: var(--home-muted);
+}
+
+.stepNumber {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 48rem) {
   .writeup {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .developmentSteps li {
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.25rem 0.5rem;
+  }
+
+  .developmentSteps p {
+    grid-column: 2;
   }
 }
