@@ -1,3 +1,4 @@
+import { PayloadCodeBlock } from "./payload-code-block";
 import styles from "./payload-example.module.css";
 
 const formExample = `<form action="/portfolio" method="get">
@@ -46,17 +47,17 @@ export function PayloadApiCode({ headingLevel }: { headingLevel: 2 | 3 }) {
         หน้า <code>/portfolio</code> อ่าน <code>q</code> จาก URL แล้วส่งให้ฟังก์ชันค้นหา
         ตัวอย่างสมมติให้ Collection ชื่อ <code>portfolio</code> และค้นจากฟิลด์ <code>title</code>
       </p>
-      <pre><code>{formExample}</code></pre>
+      <PayloadCodeBlock source={formExample} filename="search-form.html" language="html" />
       <div className={styles.codeGrid}>
         <section>
           <ExampleHeading>REST API · เรียก endpoint ผ่าน HTTP</ExampleHeading>
           <p><code>cmsOrigin</code> คือที่อยู่เซิร์ฟเวอร์ Payload ของโปรเจกต์</p>
-          <pre><code>{restExample}</code></pre>
+          <PayloadCodeBlock source={restExample} filename="rest.ts" language="typescript" />
         </section>
         <section>
           <ExampleHeading>Local API · เรียก Payload บนเซิร์ฟเวอร์</ExampleHeading>
           <p>ใช้ในโปรเจกต์ฝั่งเซิร์ฟเวอร์ที่เข้าถึง Payload config ได้</p>
-          <pre><code>{localExample}</code></pre>
+          <PayloadCodeBlock source={localExample} filename="local.ts" language="typescript" />
         </section>
       </div>
       <p className={styles.sources}>
