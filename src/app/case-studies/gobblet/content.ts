@@ -32,12 +32,14 @@ export const gobblet = {
         { name: "Git", icon: "git" },
         { name: "GitHub", icon: "github" },
         { name: "Docker Compose", icon: "docker" },
-        { name: "Antigravity", icon: "antigravity" },
       ],
     },
     {
       title: "AI ที่ใช้",
-      items: [{ name: "Claude Sonnet 5 · Chat", icon: "claude" }],
+      items: [
+        { name: "Claude Sonnet 5 · Chat", icon: "claude" },
+        { name: "Antigravity", icon: "antigravity" },
+      ],
     },
   ],
   developmentSteps: [
