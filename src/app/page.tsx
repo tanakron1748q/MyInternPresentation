@@ -9,11 +9,12 @@ import { caseStudy } from "./case-studies/corporate-website/content";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
 import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
 import { PrototypeProject } from "./case-studies/prototypes/prototype-project";
+import { SpookflyProject } from "./case-studies/spookfly/spookfly-project";
 import { SquestProject } from "./case-studies/squest/squest-project";
 
 export const metadata: Metadata = {
-  title: "CODESMASH, Gobblet และ Squest Game",
-  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH เกมกระดาน Gobblet และเกมตอบคำถาม Squest Game",
+  title: "CODESMASH, Gobblet, Squest Game และ Spooky Fly",
+  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH เกมกระดาน Gobblet เกมตอบคำถาม Squest Game และเกมหลบกับดัก Spooky Fly",
 };
 
 const contentFlow = [
@@ -41,6 +42,7 @@ export default function Home() {
                 ดูว่าเว็บไซต์จัดการเนื้อหาอย่างไร <span aria-hidden="true">↓</span>
               </a>
               <a className={styles.heroLink} href="#squest">ข้ามไป Squest Game <span aria-hidden="true">↓</span></a>
+              <a className={styles.heroLink} href="#spookfly">ข้ามไป Spooky Fly <span aria-hidden="true">↓</span></a>
               <a className={styles.heroLink} href="#game-prototypes">ลองเล่นเกมต้นแบบ <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -125,10 +127,12 @@ export default function Home() {
 
         <SquestProject />
 
+        <SpookflyProject />
+
         <PrototypeProject />
 
         <footer className={styles.footer}>
-          <span>บันทึกการฝึกงาน · CODESMASH, Gobblet และ Squest Game</span>
+          <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game และ Spooky Fly</span>
           <Link href={caseStudy.href}>กรณีศึกษาเว็บไซต์องค์กร</Link>
         </footer>
       </div>
