@@ -15,6 +15,7 @@ import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
 import { PrototypeProject } from "./case-studies/prototypes/prototype-project";
 import { SpookflyProject } from "./case-studies/spookfly/spookfly-project";
 import { SquestProject } from "./case-studies/squest/squest-project";
+import { CompanyProfile } from "./company/company-profile";
 
 export const metadata: Metadata = {
   title: "CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI",
@@ -31,10 +32,11 @@ export default function Home() {
   const content = (
     <main className={styles.page}>
       <div className={styles.container}>
-        <section id="codesmash" className={styles.hero} aria-labelledby="project-title" data-page-intro>
+        <CompanyProfile />
+        <section id="codesmash" className={`${styles.project} ${styles.hero}`} aria-labelledby="project-title" data-project-intro>
           <div>
             <p className={styles.eyebrow}>บันทึกการฝึกงาน</p>
-            <h1 id="project-title" className={styles.heroTitle}>CODESMASH</h1>
+            <h2 id="project-title" className={styles.heroTitle}>CODESMASH</h2>
             <p className={styles.subtitle}>ต้นแบบเว็บไซต์องค์กร</p>
             <p className={styles.intro}>
               ทีมฝึกงานรวมผลงาน บทความ และตำแหน่งงานไว้ในเว็บไซต์เดียว

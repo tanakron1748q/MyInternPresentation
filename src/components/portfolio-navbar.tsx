@@ -1,12 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import styles from "./portfolio-navbar.module.css";
 
-const contextPages = [
-  { href: "/company/", label: "About CodeSmash" },
-] as const;
+const companySection = "about-codesmash";
 
 const projects = [
   { id: "gobblet", label: "Gobblet" },
@@ -16,14 +13,10 @@ const projects = [
   { id: "carcare-ai", label: "CarCare AI" },
 ];
 
-const sections = ["codesmash", ...projects.map(({ id }) => id), "game-prototypes"];
+const sections = [companySection, "codesmash", ...projects.map(({ id }) => id), "game-prototypes"];
 
-type PortfolioNavbarProps = {
-  currentContext?: (typeof contextPages)[number]["href"];
-};
-
-export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
-  const [activeSection, setActiveSection] = useState("codesmash");
+export function PortfolioNavbar() {
+  const [activeSection, setActiveSection] = useState(companySection);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -32,15 +25,13 @@ export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
   const projectButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (currentContext) return;
-
     const targets = sections.map((id) => document.getElementById(id));
     let frame: number | undefined;
 
     function updateSection() {
       frame = undefined;
       const readingLine = (header.current?.offsetHeight ?? 0) + 56;
-      let currentSection = "codesmash";
+      let currentSection = companySection;
 
       for (const target of targets) {
         if (target && target.getBoundingClientRect().top <= readingLine) {
@@ -63,7 +54,7 @@ export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
       window.removeEventListener("resize", scheduleUpdate);
       if (frame !== undefined) window.cancelAnimationFrame(frame);
     };
-  }, [currentContext]);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen && !projectsOpen) return;
@@ -83,12 +74,8 @@ export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
     setProjectsOpen(false);
   }
 
-  function sectionHref(id: string) {
-    return currentContext ? `/#${id}` : `#${id}`;
-  }
-
   function sectionCurrent(id: string) {
-    return !currentContext && activeSection === id ? "location" : undefined;
+    return activeSection === id ? "location" : undefined;
   }
 
   return (
@@ -111,9 +98,9 @@ export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
       }}
     >
       <div className={styles.inner}>
-        <Link className={styles.brand} href={currentContext ? "/" : "#codesmash"} onClick={closeMenus}>
+        <a className={styles.brand} href={`#${companySection}`} onClick={closeMenus}>
           Internship Portfolio
-        </Link>
+        </a>
         <button
           ref={mobileButton}
           type="button"
@@ -129,14 +116,12 @@ export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
           <span aria-hidden="true" className={styles.mobileIcon} />
         </button>
         <nav id="portfolio-navigation" className={styles.navigation} aria-label="Portfolio navigation">
-          {contextPages.map(({ href, label }) => (
-            <Link href={href} key={href} aria-current={currentContext === href ? "page" : undefined} onClick={closeMenus}>
-              {label}
-            </Link>
-          ))}
-          <Link href={sectionHref("codesmash")} aria-current={sectionCurrent("codesmash")} onClick={closeMenus}>
+          <a href={`#${companySection}`} aria-current={sectionCurrent(companySection)} onClick={closeMenus}>
+            About CodeSmash
+          </a>
+          <a href="#codesmash" aria-current={sectionCurrent("codesmash")} onClick={closeMenus}>
             CODESMASH
-          </Link>
+          </a>
           <div className={styles.projectGroup} ref={projectGroup}>
             <button
               ref={projectButton}
@@ -144,7 +129,7 @@ export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
               className={styles.projectButton}
               aria-expanded={projectsOpen}
               aria-controls="portfolio-projects"
-              data-current={projects.some(({ id }) => sectionCurrent(id))}
+              data-current={projects.some(({ id }) => id === activeSection)}
               onClick={() => setProjectsOpen(!projectsOpen)}
             >
               Projects <span aria-hidden="true" className={styles.chevron} />
@@ -152,16 +137,16 @@ export function PortfolioNavbar({ currentContext }: PortfolioNavbarProps) {
             <ul id="portfolio-projects" className={styles.projectLinks}>
               {projects.map(({ id, label }) => (
                 <li key={id}>
-                  <Link href={sectionHref(id)} aria-current={sectionCurrent(id)} onClick={closeMenus}>
+                  <a href={`#${id}`} aria-current={sectionCurrent(id)} onClick={closeMenus}>
                     {label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
-          <Link href={sectionHref("game-prototypes")} aria-current={sectionCurrent("game-prototypes")} onClick={closeMenus}>
+          <a href="#game-prototypes" aria-current={sectionCurrent("game-prototypes")} onClick={closeMenus}>
             Game Prototypes
-          </Link>
+          </a>
         </nav>
       </div>
     </header>
