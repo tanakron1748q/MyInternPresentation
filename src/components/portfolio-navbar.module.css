@@ -1,0 +1,202 @@
+.header {
+  position: sticky;
+  z-index: 10;
+  inset-block-start: 0;
+  background: #fff;
+  color: #151515;
+  box-shadow: inset 0 -1px #d6d6d6;
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.inner {
+  width: min(100% - 2 * var(--gutter), 71.25rem);
+  min-block-size: var(--portfolio-navbar-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header :is(a, button) {
+  color: inherit;
+}
+
+.header :focus-visible {
+  outline-color: currentColor;
+  outline-offset: -2px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-size: 1.125rem;
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navigation {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.navigation > a,
+.projectButton {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--portfolio-navbar-height);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navigation > a[aria-current],
+.projectButton[data-current="true"] {
+  box-shadow: inset 0 -2px currentColor;
+  font-weight: var(--weight-strong);
+}
+
+.navigation :is(a, button):hover {
+  text-decoration: underline;
+}
+
+.projectGroup {
+  position: relative;
+}
+
+.projectButton {
+  gap: 0.5rem;
+}
+
+.chevron {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid;
+  border-block-end: 2px solid;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.projectLinks {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: -0.75rem;
+  display: none;
+  min-inline-size: 11rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid #d6d6d6;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.projectButton[aria-expanded="true"] ~ .projectLinks {
+  display: block;
+}
+
+.projectLinks a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.projectLinks a:is(:hover, [aria-current]) {
+  background: #f3f3f3;
+}
+
+.projectLinks a[aria-current] {
+  font-weight: var(--weight-strong);
+}
+
+.mobileButton,
+.mobileHeading {
+  display: none;
+}
+
+@media (max-width: 42rem) {
+  .mobileButton {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .mobileIcon {
+    position: relative;
+    inline-size: 1.125rem;
+    block-size: 0.75rem;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  }
+
+  .mobileIcon::before,
+  .mobileIcon::after {
+    position: absolute;
+    inset-inline: 0;
+    block-size: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .mobileIcon::before { inset-block-start: 0; }
+  .mobileIcon::after { inset-block-end: 0; }
+
+  .mobileButton[aria-expanded="true"] .mobileIcon { background: none; }
+  .mobileButton[aria-expanded="true"] .mobileIcon::before { transform: translateY(5px) rotate(45deg); }
+  .mobileButton[aria-expanded="true"] .mobileIcon::after { transform: translateY(-5px) rotate(-45deg); }
+
+  .navigation {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    max-block-size: calc(100dvh - var(--portfolio-navbar-height));
+    overflow: auto;
+    padding: 0.25rem var(--gutter);
+    border-block: 1px solid #d6d6d6;
+    background: #fff;
+  }
+
+  .mobileButton[aria-expanded="true"] + .navigation {
+    display: block;
+  }
+
+  .navigation > a {
+    min-block-size: 2.75rem;
+  }
+
+  .navigation > a:last-child {
+    border-block-start: 1px solid #d6d6d6;
+  }
+
+  .projectButton {
+    display: none;
+  }
+
+  .mobileHeading {
+    display: block;
+    margin-block-start: 0.5rem;
+    color: #555;
+  }
+
+  .projectGroup .projectLinks {
+    position: static;
+    display: block;
+    min-inline-size: 0;
+    padding: 0.125rem 0 0.25rem;
+    border: 0;
+  }
+}

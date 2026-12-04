@@ -10,6 +10,11 @@
   line-height: 1.7;
 }
 
+html:has(.page) {
+  --portfolio-navbar-height: 4rem;
+  scroll-padding-block-start: var(--portfolio-navbar-height);
+}
+
 .page a {
   color: var(--home-ink);
 }

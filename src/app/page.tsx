@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DogMascot } from "@/components/dog-mascot";
 import { MasonryPreview } from "@/components/masonry-preview";
+import { PortfolioNavbar } from "@/components/portfolio-navbar";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
@@ -27,10 +28,10 @@ const contentFlow = [
 ];
 
 export default function Home() {
-  return (
+  const content = (
     <main className={styles.page}>
       <div className={styles.container}>
-        <section className={styles.hero} aria-labelledby="project-title" data-page-intro>
+        <section id="codesmash" className={styles.hero} aria-labelledby="project-title" data-page-intro>
           <div>
             <p className={styles.eyebrow}>บันทึกการฝึกงาน</p>
             <h1 id="project-title" className={styles.heroTitle}>CODESMASH</h1>
@@ -147,5 +148,12 @@ export default function Home() {
       </div>
       <DogMascot />
     </main>
+  );
+
+  return (
+    <>
+      <PortfolioNavbar />
+      {content}
+    </>
   );
 }
