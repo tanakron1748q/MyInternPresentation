@@ -28,6 +28,7 @@ export const gobblet = {
     {
       title: "เครื่องมือพัฒนา",
       items: [
+        { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
         { name: "GitHub", icon: "github" },
         { name: "Docker Compose", icon: "docker" },
