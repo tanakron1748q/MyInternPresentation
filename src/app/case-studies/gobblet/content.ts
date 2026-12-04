@@ -9,22 +9,33 @@ export const gobblet = {
   technologies: [
     {
       title: "Frontend",
-      description:
-        "Next.js, React และ TypeScript สำหรับหน้าจอและสถานะเกม ใช้ Tailwind CSS จัดเลย์เอาต์ และ dnd-kit สำหรับการลากหมาก",
+      items: [
+        { name: "Next.js", icon: "nextdotjs" },
+        { name: "React", icon: "react" },
+        { name: "TypeScript", icon: "typescript" },
+        { name: "Tailwind CSS", icon: "tailwindcss" },
+        { name: "dnd-kit", icon: "dnd-kit" },
+      ],
     },
     {
       title: "Backend",
-      description:
-        "Node.js และ Express สำหรับเซิร์ฟเวอร์ ใช้ Socket.IO จัดการห้องและส่งสถานะเกมระหว่างผู้เล่นแบบเรียลไทม์",
+      items: [
+        { name: "Node.js", icon: "nodedotjs" },
+        { name: "Express", icon: "express" },
+        { name: "Socket.IO", icon: "socketdotio" },
+      ],
     },
     {
       title: "เครื่องมือพัฒนา",
-      description:
-        "Git และ GitHub สำหรับจัดการเวอร์ชันและทำงานร่วมกัน ใช้ Docker Compose สำหรับรัน Frontend และ Backend พร้อมกัน",
+      items: [
+        { name: "Git", icon: "git" },
+        { name: "GitHub", icon: "github" },
+        { name: "Docker Compose", icon: "docker" },
+      ],
     },
     {
       title: "AI ที่ใช้",
-      description: "Claude Sonnet 5 ใช้งานผ่านหน้าแชตของ Claude",
+      items: [{ name: "Claude Sonnet 5 · Chat", icon: "claude" }],
     },
   ],
   developmentSteps: [
