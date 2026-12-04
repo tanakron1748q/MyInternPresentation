@@ -19,12 +19,11 @@
   gap: 1rem;
 }
 
-.header :is(a, button) {
+.header :where(a, button) {
   color: inherit;
 }
 
 .header :focus-visible {
-  outline-color: currentColor;
   outline-offset: -2px;
 }
 
@@ -63,8 +62,12 @@
 
 .navigation > a[aria-current],
 .projectButton[data-current="true"] {
-  box-shadow: inset 0 -2px currentColor;
+  box-shadow: inset 0 -2px var(--primary);
   font-weight: var(--weight-strong);
+}
+
+.header :where(a, button):is(:hover, [aria-current], [aria-expanded="true"], [data-current="true"]) {
+  color: var(--accent);
 }
 
 .projectGroup {
@@ -116,7 +119,7 @@
 }
 
 .projectLinks a:is(:hover, [aria-current]) {
-  background: #f3f3f3;
+  background: var(--accent-wash);
 }
 
 .projectLinks a[aria-current] {
@@ -220,7 +223,9 @@
   }
 
   .projectLinks a {
-    transition: background-color var(--motion-fast) var(--motion-ease);
+    transition:
+      color var(--motion-fast) var(--motion-ease),
+      background-color var(--motion-fast) var(--motion-ease);
   }
 
   @supports (transition-behavior: allow-discrete) and (interactivity: inert) {

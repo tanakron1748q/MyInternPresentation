@@ -24,9 +24,10 @@
   --ink: #241d19;
   --muted: #625650;
   --line: #ded5cd;
-  --accent: #8b2d26;
-  --accent-deep: #6e211c;
-  --accent-wash: #f6eae3;
+  --primary: #ef402a;
+  --accent: #ba2918;
+  --accent-deep: #952317;
+  --accent-wash: #fff0ed;
 
   --font-reading: "Noto Sans Thai", "Leelawadee UI", Thonburi, system-ui, sans-serif;
   --text-small: 0.9375rem;
@@ -121,7 +122,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--primary);
   outline-offset: 4px;
 }
 
