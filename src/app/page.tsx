@@ -8,6 +8,7 @@ import styles from "@/components/project-page.module.css";
 import { caseStudy } from "./case-studies/corporate-website/content";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
 import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
+import { PrototypeProject } from "./case-studies/prototypes/prototype-project";
 
 export const metadata: Metadata = {
   title: "CODESMASH และ Gobblet",
@@ -37,6 +38,9 @@ export default function Home() {
             <a className={styles.heroLink} href="#payload">
               ดูว่าเว็บไซต์จัดการเนื้อหาอย่างไร <span aria-hidden="true">↓</span>
             </a>
+            <div>
+              <a className={styles.heroLink} href="#game-prototypes">ลองเล่นเกมต้นแบบ <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
 
           <figure className={styles.heroFigure}>
@@ -116,6 +120,8 @@ export default function Home() {
         <ProjectTechStack id="codesmash-tech-stack" groups={caseStudy.technologies} />
 
         <GobbletProject />
+
+        <PrototypeProject />
 
         <footer className={styles.footer}>
           <span>บันทึกการฝึกงาน · CODESMASH และ Gobblet</span>
