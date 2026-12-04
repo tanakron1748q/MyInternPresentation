@@ -67,10 +67,6 @@
   font-weight: var(--weight-strong);
 }
 
-.navigation :is(a, button):hover {
-  text-decoration: underline;
-}
-
 .projectGroup {
   position: relative;
 }
@@ -183,10 +179,6 @@
 
   .navigation > a[aria-current] {
     box-shadow: none;
-  }
-
-  .navigation a:hover {
-    text-decoration: none;
   }
 
   .projectButton {
