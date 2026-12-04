@@ -41,7 +41,10 @@ export function GobbletProject() {
           <p className={page.eyebrow}>โปรเจกต์ถัดไป</p>
           <h2 id="gobblet-title" className={page.heroTitle}>{gobblet.title}</h2>
           <p className={page.subtitle}>{gobblet.subtitle}</p>
-          <p className={page.intro}>{gobblet.context}</p>
+          <div className={`${page.intro} ${styles.story}`}>
+            <p>{gobblet.context}</p>
+            <p>{gobblet.development}</p>
+          </div>
           <a className={page.heroLink} href="#gobblet-gameplay">
             ดูวิธีเล่นและงานที่ผมรับผิดชอบ <span aria-hidden="true">↓</span>
           </a>
