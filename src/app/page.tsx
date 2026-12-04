@@ -41,16 +41,6 @@ export default function Home() {
               ผมรับผิดชอบการเชื่อมข้อมูลผลงาน ปรับหน้า Blog บนมือถือ
               และพัฒนาต้นแบบฟอร์มสมัครงาน
             </p>
-            <div className={styles.heroLinks}>
-              <a className={styles.heroLink} href="#payload">
-                ดูว่าเว็บไซต์จัดการเนื้อหาอย่างไร <span aria-hidden="true">↓</span>
-              </a>
-              <a className={styles.heroLink} href="#squest">ข้ามไป Squest Game <span aria-hidden="true">↓</span></a>
-              <a className={styles.heroLink} href="#spookfly">ข้ามไป Spooky Fly <span aria-hidden="true">↓</span></a>
-              <a className={styles.heroLink} href="#better-storage">ข้ามไป Better Storage <span aria-hidden="true">↓</span></a>
-              <a className={styles.heroLink} href="#carcare-ai">ข้ามไป CarCare AI <span aria-hidden="true">↓</span></a>
-              <a className={styles.heroLink} href="#game-prototypes">ลองเล่นเกมต้นแบบ <span aria-hidden="true">↓</span></a>
-            </div>
           </div>
 
           <figure className={styles.heroFigure}>
