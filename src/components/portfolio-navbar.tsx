@@ -76,6 +76,7 @@ export function PortfolioNavbar() {
     <header
       ref={header}
       className={styles.header}
+      lang="en"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
       }}
@@ -91,14 +92,14 @@ export function PortfolioNavbar() {
       }}
     >
       <div className={styles.inner}>
-        <a className={styles.brand} href="#codesmash" lang="en" onClick={closeMenus}>
+        <a className={styles.brand} href="#codesmash" onClick={closeMenus}>
           Internship Portfolio
         </a>
         <button
           ref={mobileButton}
           type="button"
           className={styles.mobileButton}
-          aria-label={mobileOpen ? "ปิดเมนู" : "เปิดเมนู"}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="portfolio-navigation"
           onClick={() => {
@@ -108,8 +109,8 @@ export function PortfolioNavbar() {
         >
           <span aria-hidden="true" className={styles.mobileIcon} />
         </button>
-        <nav id="portfolio-navigation" className={styles.navigation} aria-label="เมนูพอร์ตฝึกงาน">
-          <a href="#codesmash" lang="en" aria-current={activeSection === "codesmash" ? "location" : undefined} onClick={closeMenus}>
+        <nav id="portfolio-navigation" className={styles.navigation} aria-label="Portfolio navigation">
+          <a href="#codesmash" aria-current={activeSection === "codesmash" ? "location" : undefined} onClick={closeMenus}>
             CODESMASH
           </a>
           <div className={styles.projectGroup} ref={projectGroup}>
@@ -122,12 +123,12 @@ export function PortfolioNavbar() {
               data-current={projects.some(({ id }) => id === activeSection)}
               onClick={() => setProjectsOpen(!projectsOpen)}
             >
-              โปรเจกต์ <span aria-hidden="true" className={styles.chevron} />
+              Projects <span aria-hidden="true" className={styles.chevron} />
             </button>
             <ul id="portfolio-projects" className={styles.projectLinks}>
               {projects.map(({ id, label }) => (
                 <li key={id}>
-                  <a href={`#${id}`} lang="en" aria-current={activeSection === id ? "location" : undefined} onClick={closeMenus}>
+                  <a href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} onClick={closeMenus}>
                     {label}
                   </a>
                 </li>
@@ -135,7 +136,7 @@ export function PortfolioNavbar() {
             </ul>
           </div>
           <a href="#game-prototypes" aria-current={activeSection === "game-prototypes" ? "location" : undefined} onClick={closeMenus}>
-            เกมต้นแบบ
+            Game Prototypes
           </a>
         </nav>
       </div>
