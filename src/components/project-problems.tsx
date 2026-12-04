@@ -8,10 +8,21 @@ type ProjectProblem = {
   content: ReactNode;
 };
 
-export function ProjectProblems({ topics }: { topics: ProjectProblem[] }) {
+export function ProjectProblems({
+  topics,
+  id = "problems",
+  headingLevel = 2,
+}: {
+  topics: ProjectProblem[];
+  id?: string;
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const titleId = `${id}-title`;
+
   return (
-    <section id="problems" className={styles.section} aria-labelledby="problems-title">
-      <h2 id="problems-title">ปัญหาที่เจอระหว่างพัฒนา</h2>
+    <section id={id} className={styles.section} aria-labelledby={titleId}>
+      <Heading id={titleId} className={styles.sectionTitle}>ปัญหาที่เจอระหว่างพัฒนา</Heading>
       <p className={styles.sectionIntro}>กดที่หัวข้อเพื่อเปิดหรือพับรายละเอียดของแต่ละปัญหา</p>
       <ul className={styles.problemList} role="list">
         {topics.map(({ id, title, heading, content }) => (

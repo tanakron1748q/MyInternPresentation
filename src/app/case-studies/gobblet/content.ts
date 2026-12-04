@@ -1,5 +1,4 @@
 export const gobblet = {
-  href: "/case-studies/gobblet/",
   title: "Gobblet",
   subtitle: "เกมกระดานที่หมากใหญ่ครอบหมากเล็กได้",
   context:

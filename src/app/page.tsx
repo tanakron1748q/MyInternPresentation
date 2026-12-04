@@ -5,11 +5,11 @@ import { ProjectProblems } from "@/components/project-problems";
 import styles from "@/components/project-page.module.css";
 import { caseStudy } from "./case-studies/corporate-website/content";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
-import { gobblet } from "./case-studies/gobblet/content";
+import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
 
 export const metadata: Metadata = {
-  title: "CODESMASH",
-  description: caseStudy.context,
+  title: "CODESMASH และ Gobblet",
+  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH และเกมกระดานบนเว็บ Gobblet",
 };
 
 const contentFlow = [
@@ -25,7 +25,7 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="project-title">
           <div>
             <p className={styles.eyebrow}>บันทึกการฝึกงาน</p>
-            <h1 id="project-title">CODESMASH</h1>
+            <h1 id="project-title" className={styles.heroTitle}>CODESMASH</h1>
             <p className={styles.subtitle}>ต้นแบบเว็บไซต์องค์กร</p>
             <p className={styles.intro}>
               ทีมฝึกงานรวมผลงาน บทความ และตำแหน่งงานไว้ในเว็บไซต์เดียว
@@ -91,17 +91,10 @@ export default function Home() {
           content: <TopicContent topic={topic} headingLevel={3} />,
         }))} />
 
-        <section id="next-project" className={styles.section} aria-labelledby="next-project-title">
-          <h2 id="next-project-title">โปรเจกต์ถัดไป</h2>
-          <Link className={styles.projectLink} href={gobblet.href}>
-            <strong>{gobblet.title}</strong>
-            <span className={styles.problemHeading}>{gobblet.subtitle}</span>
-            <span className={styles.projectArrow} aria-hidden="true">→</span>
-          </Link>
-        </section>
+        <GobbletProject />
 
         <footer className={styles.footer}>
-          <span>บันทึกการฝึกงาน · CODESMASH</span>
+          <span>บันทึกการฝึกงาน · CODESMASH และ Gobblet</span>
           <Link href={caseStudy.href}>กรณีศึกษาเว็บไซต์องค์กร</Link>
         </footer>
       </div>
