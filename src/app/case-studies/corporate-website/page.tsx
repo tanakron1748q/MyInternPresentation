@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeading } from "@/components/page-heading";
 import { SiteFrame } from "@/components/site-frame";
-import { caseStudy } from "./content";
+import { caseStudy, caseStudyTopicHref } from "./content";
 
 export const metadata: Metadata = {
   title: caseStudy.title,
@@ -45,6 +45,9 @@ function WorkSection({ topic }: { topic: (typeof caseStudy.topics)[number] }) {
           </div>
         </figure>
       )}
+      <p>
+        <Link href={caseStudyTopicHref(topic.id)}>อ่านรายละเอียด {topic.title}</Link>
+      </p>
     </section>
   );
 }
@@ -78,8 +81,8 @@ export default function CorporateWebsiteCaseStudy() {
       </section>
 
       <div className="case-layout">
-        <nav className="contents" aria-labelledby="contents-title">
-          <h2 id="contents-title">ในกรณีศึกษานี้</h2>
+        <nav className="contents" aria-labelledby="case-topics">
+          <h2 id="case-topics" tabIndex={-1}>ในกรณีศึกษานี้</h2>
           <ul>
             {contents.map(({ id, title }) => (
               <li key={id}>

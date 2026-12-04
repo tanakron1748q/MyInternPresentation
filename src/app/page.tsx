@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHeading } from "@/components/page-heading";
 import { SiteFrame } from "@/components/site-frame";
-import { caseStudy } from "./case-studies/corporate-website/content";
+import { caseStudy, caseStudyTopicHref } from "./case-studies/corporate-website/content";
 
 export default function Home() {
   return (
@@ -32,7 +32,7 @@ export default function Home() {
           <ul className="preview-topics">
             {caseStudy.topics.map((topic) => (
               <li key={topic.id}>
-                <Link className="topic-link" href={`${caseStudy.href}#${topic.id}`}>
+                <Link className="topic-link" href={caseStudyTopicHref(topic.id)}>
                   <div>
                     <h4>{topic.title}</h4>
                     <p>{topic.summary}</p>
