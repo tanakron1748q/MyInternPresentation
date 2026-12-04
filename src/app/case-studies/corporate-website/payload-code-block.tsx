@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import styles from "./payload-example.module.css";
 
 // These token patterns cover the syntax used by the three Payload examples.
-const typescriptTokens = /("(?:\\.|[^"\\])*")|(\b(?:async|await|const|false|from|function|if|import|new|return|throw|undefined)\b)|(\b(?:Error|URL|string)\b)|(\b[$A-Z_a-z][$\w]*(?=\())/g;
+const typescriptTokens = /("(?:\\.|[^"\\])*")|(\b(?:async|await|const|from|function|if|import|new|return|throw)\b)|(\b(?:false|undefined)\b)|(\b(?:Error|URL|string)\b)|(\b[$A-Z_a-z][$\w]*(?=\())/g;
 const htmlAttributes = /("[^"]*")|([\w-]+(?=\s*=))/g;
 const htmlTag = /^(<\/?)([\w-]+)(.*?)(\/?>)$/;
 
@@ -30,10 +30,10 @@ function highlightHtml(source: string) {
     const [, opening, name, attributes, closing] = tag;
     return (
       <Fragment key={index}>
-        <span className={styles.tokenPunctuation}>{opening}</span>
+        {opening}
         <span className={styles.tokenTag}>{name}</span>
         {highlight(attributes, htmlAttributes, [styles.tokenString, styles.tokenAttribute])}
-        <span className={styles.tokenPunctuation}>{closing}</span>
+        {closing}
       </Fragment>
     );
   });
@@ -53,6 +53,7 @@ export function PayloadCodeBlock({
     : highlight(source, typescriptTokens, [
       styles.tokenString,
       styles.tokenKeyword,
+      styles.tokenLiteral,
       styles.tokenType,
       styles.tokenFunction,
     ]);

@@ -83,16 +83,22 @@
 }
 
 .editor {
+  /* Dracula Official editor background, foreground, and selection colors. */
+  --dracula-selection: #44475a;
   display: flex;
   min-inline-size: 0;
   flex: 1;
   flex-direction: column;
   margin-block-start: 0.625rem;
   overflow: hidden;
-  border: 1px solid #343a47;
+  border: 1px solid var(--dracula-selection);
   border-radius: var(--radius-control);
-  background: #171b24;
-  color: #e2e8f3;
+  background: #282a36;
+  color: #f8f8f2;
+}
+
+.editor ::selection {
+  background: var(--dracula-selection);
 }
 
 .editorCaption {
@@ -100,14 +106,13 @@
   justify-content: space-between;
   gap: 0.625rem;
   padding: 0.5rem clamp(0.75rem, 2vw, 1rem);
-  border-block-end: 1px solid #343a47;
-  background: #222834;
-  color: #e2e8f3;
+  border-block-end: 1px solid var(--dracula-selection);
+  background: #191a21;
   font: 0.8125rem/1.6 ui-monospace, "SF Mono", Consolas, monospace;
 }
 
 .editorLanguage {
-  color: #b8c2d5;
+  color: #bd93f9;
 }
 
 .editor pre {
@@ -123,13 +128,31 @@
   font: inherit;
 }
 
-.tokenPunctuation { color: #a6b3c9; }
-.tokenTag { color: #83baff; }
-.tokenAttribute { color: #a8dbff; }
-.tokenString { color: #f5b299; }
-.tokenKeyword { color: #d6afff; }
-.tokenType { color: #90d6c5; }
-.tokenFunction { color: #f5d893; }
+.tokenTag,
+.tokenKeyword {
+  color: #ff79c6;
+}
+
+.tokenAttribute,
+.tokenFunction {
+  color: #50fa7b;
+}
+
+.tokenAttribute {
+  font-style: italic;
+}
+
+.tokenString {
+  color: #f1fa8c;
+}
+
+.tokenType {
+  color: #8be9fd;
+}
+
+.tokenLiteral {
+  color: #bd93f9;
+}
 
 .sources {
   display: flex;
