@@ -271,14 +271,28 @@
     transition: transform var(--motion-fast) var(--motion-ease);
   }
 
-  .problemList details[open] > .problemContent {
-    animation: disclosure-enter var(--motion-fast) var(--motion-ease);
-  }
-}
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .problemList details::details-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 0fr;
+      transition:
+        grid-template-rows 280ms var(--motion-ease),
+        content-visibility 280ms allow-discrete;
+    }
 
-@keyframes disclosure-enter {
-  from {
-    opacity: 0.7;
+    .problemList details[open]::details-content {
+      grid-template-rows: 1fr;
+    }
+
+    .problemBody {
+      min-block-size: 0;
+      overflow: clip;
+    }
+
+    .problemList details:not([open]) > .problemBody {
+      interactivity: inert;
+    }
   }
 }
 

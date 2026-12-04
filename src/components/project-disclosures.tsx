@@ -29,7 +29,9 @@ export function ProjectDisclosures({
               {heading && <span className={styles.problemHeading}>{heading}</span>}
               <span className={styles.problemChevron} aria-hidden="true" />
             </summary>
-            <div className={styles.problemContent}>{content}</div>
+            <div className={styles.problemBody}>
+              <div className={styles.problemContent}>{content}</div>
+            </div>
           </details>
         </li>
       ))}
