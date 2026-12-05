@@ -13,14 +13,16 @@ const contextLinks = [
 ];
 
 const projects = [
+  { id: "codesmash", label: "CODESMASH" },
   { id: "gobblet", label: "Gobblet" },
   { id: "squest", label: "Squest Game" },
   { id: "spookfly", label: "Spooky Fly" },
   { id: "better-storage", label: "Better Storage" },
   { id: "carcare-ai", label: "CarCare AI" },
+  { id: "game-prototypes", label: "Game Prototypes" },
 ];
 
-const sections = [...contextLinks.map(({ id }) => id), "codesmash", ...projects.map(({ id }) => id), "game-prototypes"];
+const sections = [...contextLinks, ...projects].map(({ id }) => id);
 
 export function PortfolioNavbar() {
   const [activeSection, setActiveSection] = useState(companySection);
@@ -95,12 +97,12 @@ export function PortfolioNavbar() {
       }}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
-        if (mobileOpen) {
-          closeMenus();
-          mobileButton.current?.focus();
-        } else if (projectsOpen) {
+        if (projectsOpen) {
           setProjectsOpen(false);
           projectButton.current?.focus();
+        } else if (mobileOpen) {
+          closeMenus();
+          mobileButton.current?.focus();
         }
       }}
     >
@@ -128,9 +130,6 @@ export function PortfolioNavbar() {
               {label}
             </a>
           ))}
-          <a href="#codesmash" aria-current={sectionCurrent("codesmash")} onClick={closeMenus}>
-            CODESMASH
-          </a>
           <div className={styles.projectGroup} ref={projectGroup}>
             <button
               ref={projectButton}
@@ -153,9 +152,6 @@ export function PortfolioNavbar() {
               ))}
             </ul>
           </div>
-          <a href="#game-prototypes" aria-current={sectionCurrent("game-prototypes")} onClick={closeMenus}>
-            Game Prototypes
-          </a>
         </nav>
       </div>
     </header>
