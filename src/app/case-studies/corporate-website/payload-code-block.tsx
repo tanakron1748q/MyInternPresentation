@@ -49,9 +49,9 @@ export function PayloadCodeBlock({
   filename: string;
   language: "html" | "typescript";
 }) {
-  const code = language === "html"
-    ? highlightHtml(source)
-    : highlight(source, typescriptTokens, [
+  const highlightLine = language === "html"
+    ? highlightHtml
+    : (line: string) => highlight(line, typescriptTokens, [
       styles.tokenString,
       styles.tokenKeyword,
       styles.tokenLiteral,
@@ -60,8 +60,11 @@ export function PayloadCodeBlock({
     ]);
 
   return (
-    <CodeBlock caption={filename} language={language === "html" ? "HTML" : "TypeScript"}>
-      {code}
-    </CodeBlock>
+    <CodeBlock
+      caption={filename}
+      language={language === "html" ? "HTML" : "TypeScript"}
+      source={source}
+      highlightLine={highlightLine}
+    />
   );
 }
