@@ -46,9 +46,6 @@ export function SquestProject() {
             <p>{squest.context}</p>
             <p>{squest.role}</p>
           </div>
-          <a className={projectClasses.heroLink} href="#squest-gameplay">
-            ดูวิธีเล่น <span aria-hidden="true">↓</span>
-          </a>
         </div>
         <QuizPreview />
       </div>

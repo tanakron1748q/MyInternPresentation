@@ -52,9 +52,6 @@ export function GobbletProject() {
             <p>{gobblet.context}</p>
             <p>{gobblet.development}</p>
           </div>
-          <a className={projectClasses.heroLink} href="#gobblet-gameplay">
-            ดูวิธีเล่นและงานที่ผมรับผิดชอบ <span aria-hidden="true">↓</span>
-          </a>
         </div>
         <BoardPreview />
       </div>

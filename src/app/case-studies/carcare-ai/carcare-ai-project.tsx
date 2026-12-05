@@ -16,11 +16,6 @@ export function CarCareAiProject() {
           <p className={projectClasses.subtitle}>{carCare.subtitle}</p>
           <p className={projectClasses.intro}>{carCare.context}</p>
           <p className={`${projectClasses.intro} ${projectClasses.sectionIntro}`}>{carCare.role}</p>
-          <div className={projectClasses.heroLinks}>
-            <a className={projectClasses.heroLink} href="#carcare-ai-workflow">ดูวิธีสแกนเอกสาร <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href="#carcare-ai-problems">ดูปัญหาและวิธีแก้ <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href={carCare.repository}>ดูซอร์สบน GitHub <span aria-hidden="true">↗</span></a>
-          </div>
         </div>
 
         <figure className={projectClasses.projectScreenshot}>

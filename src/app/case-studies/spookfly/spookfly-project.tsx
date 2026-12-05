@@ -21,10 +21,6 @@ export function SpookflyProject() {
             <p>{spookfly.context}</p>
             <p className="mbs-3">{spookfly.role}</p>
           </div>
-          <div className={projectClasses.heroLinks}>
-            <a className={projectClasses.heroLink} href="#spookfly-gameplay">ดูวิธีเล่น <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href="#spookfly-problems">ดูปัญหาและวิธีแก้ <span aria-hidden="true">↓</span></a>
-          </div>
         </div>
 
         <figure className="w-[min(100%,24rem)] justify-self-center">

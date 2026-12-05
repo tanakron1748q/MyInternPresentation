@@ -16,11 +16,6 @@ export function BetterStorageProject() {
           <p className={projectClasses.subtitle}>{betterStorage.subtitle}</p>
           <p className={projectClasses.intro}>{betterStorage.context}</p>
           <p className={`${projectClasses.intro} ${projectClasses.sectionIntro}`}>{betterStorage.role}</p>
-          <div className={projectClasses.heroLinks}>
-            <a className={projectClasses.heroLink} href="#better-storage-workflow">ดูวิธีใช้งาน <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href="#better-storage-problems">ดูปัญหาและวิธีแก้ <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href={betterStorage.repository}>ดูซอร์สบน GitHub <span aria-hidden="true">↗</span></a>
-          </div>
         </div>
 
         <figure className={projectClasses.projectScreenshot}>
