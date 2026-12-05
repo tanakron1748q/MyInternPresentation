@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState, type ReactNode } from "react";
+import { ProjectDisclosureItem } from "@/components/project-disclosures";
 
 const propertyLabel = "grid gap-1 text-home-muted";
 const propertyPair = "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2";
@@ -11,8 +12,10 @@ const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
 const disabledControl = "disabled:cursor-not-allowed disabled:border-[#d7d5d5] disabled:bg-[#e7e5e5] disabled:text-[#575353]";
 const simulatedFocus = "outline-3 outline-offset-2 outline-(color:--primary)";
 const feedback = "text-[0.8125rem] empty:absolute";
+const buttonMotion = "motion-safe:transition-[scale,background-color,box-shadow] motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
 
 const demoButton = [
+  buttonMotion,
   "inline-flex min-h-10.5 max-w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 font-bold leading-[1.4]",
   "[--button-color:var(--primary)] [--button-ink:white] [--button-tint:0%]",
   "bg-[color-mix(in_srgb,var(--button-color),#281912_var(--button-tint))] text-(color:--button-ink)",
@@ -46,25 +49,19 @@ function Playground({ name, preview, children, onReset }: {
   children: ReactNode;
   onReset: () => void;
 }) {
-  const titleId = useId();
-
   return (
-    <details className="group/playground mbs-5 rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-portfolio-control px-4 py-2.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash) group-open/playground:rounded-ee-none group-open/playground:rounded-es-none [&::-webkit-details-marker]:hidden">
-        <strong id={titleId}>ลองปรับ {name}</strong>
-        <span aria-hidden="true" className="size-2 shrink-0 -translate-y-0.5 rotate-45 border-e-2 border-be-2 group-open/playground:translate-y-0.5 group-open/playground:rotate-225" />
-      </summary>
-      <div role="group" aria-labelledby={titleId} className="grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] border-bs border-home-line [@media(max-width:44rem)]:grid-cols-[minmax(0,1fr)]">
-        <div aria-label={`พรีวิว ${name}`} role="group" className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-es-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-es-none">{preview}</div>
+    <ProjectDisclosureItem title={`ลองปรับ ${name}`} className="mbs-5 border-y border-home-line">
+      <div role="group" aria-label={`ตัวทดลอง ${name}`} className="grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere [@media(max-width:44rem)]:grid-cols-[minmax(0,1fr)]">
+        <div aria-label={`พรีวิว ${name}`} role="group" className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control)">{preview}</div>
         <div className="grid content-start gap-2.5 border-s border-home-line p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs" role="group" aria-label={`Properties ของ ${name}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <strong>Properties</strong>
-            <button type="button" className="cursor-pointer rounded-md border border-home-line bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)" onClick={onReset}>คืนค่าเริ่มต้น</button>
+            <button type="button" className={`${buttonMotion} cursor-pointer rounded-md border border-home-line bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)`} onClick={onReset}>คืนค่าเริ่มต้น</button>
           </div>
           {children}
         </div>
       </div>
-    </details>
+    </ProjectDisclosureItem>
   );
 }
 
