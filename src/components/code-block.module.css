@@ -28,7 +28,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.25rem calc(var(--code-gutter) - 0.5rem) 0.25rem var(--code-gutter);
+  padding-block: calc(0.25rem - 1px);
+  padding-inline: var(--code-gutter) calc(var(--code-gutter) - 0.5rem);
   border-block-end: 1px solid var(--code-border);
   color: var(--code-muted);
   font: 300 0.8125rem/1.45 system-ui, var(--font-reading);
