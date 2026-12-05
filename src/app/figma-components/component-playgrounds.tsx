@@ -30,9 +30,6 @@ const switchTrack = [
   "motion-safe:after:transition-transform motion-safe:after:duration-200 motion-safe:after:ease-(--motion-ease)",
   "forced-colors:border-[ButtonText] forced-colors:after:bg-[ButtonText]",
 ].join(" ");
-const disabledControl =
-  "disabled:cursor-not-allowed disabled:border-[#d7d5d5] disabled:bg-[#e7e5e5] disabled:text-[#575353]";
-const simulatedFocus = "outline-3 outline-offset-2 outline-(color:--primary)";
 const feedback = "text-[0.8125rem] empty:absolute";
 const buttonPress =
   "motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
@@ -397,16 +394,19 @@ function TextProperty({
   label,
   value,
   onChange,
+  type = "text",
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  type?: "text" | "password";
 }) {
   return (
     <label className={`${propertyLabel} ${propertyPair}`}>
       {label}
       <input
         className={`${propertyFieldControl} border-transparent bg-[#f3f3f3] hover:bg-[#ededed] focus:bg-white`}
+        type={type}
         value={value}
         maxLength={100}
         onChange={(event) => onChange(event.target.value)}
@@ -675,11 +675,47 @@ export function ButtonPlayground() {
   );
 }
 
+const fieldIconPaths = {
+  User: "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+  Lock: "M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3",
+  Email: "M3 5h18v14H3z M3 6l9 7 9-7",
+  Search: "M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z M14.5 14.5 21 21",
+  Phone: "M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2Z",
+  Calendar: "M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M8 14h2 M14 14h2",
+  Clear: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M9 9l6 6 M15 9l-6 6",
+  Eye: "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  EyeOff: "M3 3l18 18 M10 6.2A12 12 0 0 1 12 6c6.5 0 10 6 10 6a14 14 0 0 1-3 3.4 M6.2 7.8A15 15 0 0 0 2 12s3.5 6 10 6c1.4 0 2.7-.3 3.8-.7 M9 12a3 3 0 0 0 3 3",
+  Error: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M12 7v5 M12 16h.01",
+  Success: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M8 12l3 3 5-6",
+  Warning: "M12 3 2 21h20L12 3Z M12 9v5 M12 17h.01",
+};
+type FieldIconName = keyof typeof fieldIconPaths;
+const fieldIconOptions = ["User", "Lock", "Email", "Search", "Phone", "Calendar"];
+const prefixIconOptions = ["By Input Type", ...fieldIconOptions];
+
+function FieldIcon({ name }: { name: FieldIconName }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-[1.125em] shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={fieldIconPaths[name]} />
+    </svg>
+  );
+}
+
 const fieldPresets: Readonly<
   Record<
     string,
     {
       type: string;
+      icon: FieldIconName;
       label: string;
       placeholder: string;
       helper: string;
@@ -690,6 +726,7 @@ const fieldPresets: Readonly<
 > = {
   Text: {
     type: "text",
+    icon: "User",
     label: "Label",
     placeholder: "Enter your text",
     helper: "Helper text goes here",
@@ -698,6 +735,7 @@ const fieldPresets: Readonly<
   },
   Password: {
     type: "password",
+    icon: "Lock",
     label: "Password",
     placeholder: "Password",
     helper: "Use at least 8 characters.",
@@ -706,6 +744,7 @@ const fieldPresets: Readonly<
   },
   Email: {
     type: "email",
+    icon: "Email",
     label: "Email",
     placeholder: "Enter email",
     helper: "We’ll never share your email.",
@@ -714,6 +753,7 @@ const fieldPresets: Readonly<
   },
   Search: {
     type: "search",
+    icon: "Search",
     label: "Search",
     placeholder: "Search anything...",
     helper: "Search by product name.",
@@ -722,6 +762,7 @@ const fieldPresets: Readonly<
   },
   Phone: {
     type: "tel",
+    icon: "Phone",
     label: "Phone",
     placeholder: "02 123 4567",
     helper: "Example: 02 123 4567",
@@ -730,66 +771,196 @@ const fieldPresets: Readonly<
   },
 };
 
+const inputStyles = ["Filled", "Outline", "Underline"];
+const inputSizes = ["Small", "Medium", "Large"];
+const inputStates = [
+  "Default",
+  "Focus",
+  "Filled",
+  "Error",
+  "Success",
+  "Disabled",
+  "Skeleton Loading",
+  "Empty",
+  "Warning",
+];
+
+const inputPreview = [
+  "grid w-(--input-width) grid-cols-[minmax(0,1fr)] gap-1.5",
+  "[@media(width>44rem)]:sticky [@media(width>44rem)]:top-[calc(var(--portfolio-navbar-height)+1rem)] [@media(width>44rem)]:self-start",
+  "[--input-width:20rem] [--input-height:2.5rem] [--input-padding:0.625rem]",
+  "data-[size=Small]:[--input-width:16rem] data-[size=Small]:[--input-height:2rem] data-[size=Small]:[--input-padding:0.5rem] data-[size=Small]:text-[0.8125rem]",
+  "data-[size=Large]:[--input-width:24rem] data-[size=Large]:[--input-height:3rem] data-[size=Large]:[--input-padding:0.75rem] data-[size=Large]:text-[1rem]",
+  "data-[full-width=true]:w-full",
+  "[--input-ink:#202350] [--input-muted:#646884] [--input-blue:#104cfe] [--input-error:#f92a39]",
+  "[--input-success:#1ea97e] [--input-warning:#ed9b36] [--input-disabled:#ebebef]",
+  "text-(color:--input-ink) [--playground-focus:var(--input-blue)]",
+].join(" ");
+
+const inputShell = [
+  "flex min-h-(--input-height) min-w-0 items-center gap-1.5 rounded-md border px-(--input-padding)",
+  "[--input-background:white] [--input-line:#caccd5]",
+  "data-[style=Filled]:[--input-background:#f7f7fa] data-[style=Filled]:[--input-line:#e2e3eb]",
+  "data-[style=Underline]:rounded-none data-[style=Underline]:border-x-0 data-[style=Underline]:border-t-0 data-[style=Underline]:[--input-background:transparent] data-[style=Underline]:[--input-line:#afb1c0]",
+  "data-[state=Focus]:[--input-state-line:var(--input-blue)]",
+  "data-[state=Filled]:[--input-state-background:#f1f0fa] data-[state=Filled]:[--input-state-line:#b7b9ca]",
+  "data-[state=Error]:[--input-state-line:var(--input-error)]",
+  "data-[state=Success]:[--input-state-line:var(--input-success)]",
+  "data-[state=Warning]:[--input-state-line:var(--input-warning)] data-[state=Warning]:[--input-state-background:#fff4ec] data-[state=Warning]:text-[#99520d]",
+  "data-[state=Disabled]:cursor-not-allowed data-[state=Disabled]:[--input-state-line:#d8d9e1] data-[state=Disabled]:[--input-state-background:var(--input-disabled)]",
+  "[&[data-style=Underline][data-state=Disabled]]:[--input-state-background:transparent]",
+  "border-[var(--input-state-line,var(--input-line))] bg-[var(--input-state-background,var(--input-background))]",
+  "focus-within:border-[var(--input-state-line,var(--input-blue))] focus-within:ring-2 focus-within:ring-[#104cfe45]",
+  "motion-safe:transition-[min-height,border-color,background-color,box-shadow]",
+  previewTransition,
+].join(" ");
+
+const fieldAction = "grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm border-0 bg-transparent p-0 text-inherit [font-size:inherit] enabled:hover:bg-[#104cfe12] disabled:cursor-not-allowed disabled:text-(color:--input-muted)";
+const skeletonBar = "rounded-sm bg-[#e5e5ea] motion-safe:animate-pulse";
+
 const inputDefaults = {
   variant: "Email",
+  style: "Outline",
+  size: "Medium",
   state: "Default",
   showLabel: true,
   showHelper: true,
   showError: true,
+  showPrefix: true,
+  showSuffix: false,
+  prefixIcon: "By Input Type",
+  suffixIcon: "Calendar",
+  showClear: false,
+  showPasswordToggle: true,
+  required: false,
+  fullWidth: false,
+  placeholder: null as string | null,
   value: null as string | null,
 };
 
 export function InputPlayground() {
   const { properties, change, reset } = useProperties(inputDefaults);
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const fieldId = useId();
-  const { variant, state, showLabel, showHelper, showError, value } =
-    properties;
+  const {
+    variant, style, size, state, showLabel, showHelper, showError, showPrefix,
+    showSuffix, prefixIcon, suffixIcon, showClear, showPasswordToggle, required,
+    fullWidth, placeholder, value,
+  } = properties;
   const field = fieldPresets[variant];
+  const password = field.type === "password";
+  const revealPassword = password && showPasswordToggle && passwordVisible;
+  const disabled = state === "Disabled";
   const invalid = state === "Error";
+  const warning = state === "Warning";
+  const empty = state === "Empty";
   const filled = state === "Filled" || state === "Success";
+  const sampleValue = warning ? "Out of stock" : filled ? field.example : "";
+  const previewValue = value ?? sampleValue;
+  const previewPlaceholder =
+    placeholder ?? (empty ? "Enter text..." : field.placeholder);
+  const label = warning ? "Product code" : field.label;
   const message = invalid
     ? showError && field.error
-    : showHelper && field.helper;
+    : showHelper && !warning && !empty && field.helper;
   const messageId = `${fieldId}-message`;
+  const statusIcon =
+    invalid ? "Error" : warning ? "Warning" : state === "Success" ? "Success" : undefined;
+  const leadingIcon =
+    prefixIcon === "By Input Type" ? field.icon : (prefixIcon as FieldIconName);
 
   return (
     <Playground
       name="Input Field"
       previewChange={JSON.stringify([
-        variant,
-        state,
-        showLabel,
-        showHelper,
-        showError,
+        variant, style, size, state, showLabel, showHelper, showError, showPrefix,
+        showSuffix, prefixIcon, suffixIcon, showClear, showPasswordToggle, required, fullWidth,
       ])}
-      onReset={reset}
+      onReset={() => {
+        reset();
+        setPasswordVisible(false);
+      }}
       preview={
-        <div className="grid w-80 gap-1.5">
-          {showLabel && (
-            <label className="font-bold" htmlFor={fieldId}>
-              {field.label}
-            </label>
-          )}
-          <input
-            className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} ${previewTransition} border-[#a5a1a0] bg-white text-[1rem] aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052] motion-safe:transition-[background-color,border-color,color,outline-color]`}
-            data-state={state}
-            id={fieldId}
-            type={field.type}
-            value={value ?? (filled ? field.example : "")}
-            placeholder={field.placeholder}
-            disabled={state === "Disabled"}
-            aria-label={showLabel ? undefined : field.label}
-            aria-invalid={invalid}
-            aria-describedby={message ? messageId : undefined}
-            onChange={(event) => change("value", event.target.value)}
-          />
-          {message && (
-            <span
-              id={messageId}
-              className={invalid ? "text-(color:--accent-deep)" : undefined}
-            >
-              {message}
-            </span>
+        <div className={inputPreview} data-size={size} data-full-width={fullWidth}>
+          {state === "Skeleton Loading" ? (
+            <div role="status" className="grid gap-1.5">
+              <span className="sr-only">Loading input</span>
+              <div aria-hidden="true" className={`h-3 w-1/4 ${skeletonBar}`} />
+              <div aria-hidden="true" className={`h-(--input-height) w-full ${skeletonBar}`} />
+              <div aria-hidden="true" className={`h-3 w-2/3 ${skeletonBar}`} />
+            </div>
+          ) : (
+            <>
+              {showLabel && (
+                <label className="font-semibold" htmlFor={fieldId}>
+                  {label}
+                  {required && (
+                    <span aria-hidden="true" className="text-[#bd2234]"> *</span>
+                  )}
+                </label>
+              )}
+              <div className={inputShell} data-style={style} data-state={state}>
+                {showPrefix && <FieldIcon name={leadingIcon} />}
+                <input
+                  ref={inputRef}
+                  className="min-w-0 flex-1 border-0 bg-transparent px-0 py-1.5 leading-snug text-inherit [font-size:inherit] placeholder:text-(color:--input-muted) disabled:cursor-not-allowed disabled:text-(color:--input-muted) [&::-webkit-search-cancel-button]:hidden [&::-ms-reveal]:hidden [--playground-focus:transparent] forced-colors:[--playground-focus:Highlight]"
+                  id={fieldId}
+                  type={revealPassword ? "text" : field.type}
+                  value={previewValue}
+                  placeholder={previewPlaceholder}
+                  disabled={disabled}
+                  required={required}
+                  aria-label={showLabel ? undefined : label}
+                  aria-invalid={invalid}
+                  aria-describedby={message ? messageId : undefined}
+                  onChange={(event) => change("value", event.target.value)}
+                />
+                {showSuffix && <FieldIcon name={suffixIcon as FieldIconName} />}
+                {showClear && previewValue !== "" && (
+                  <button
+                    type="button"
+                    className={fieldAction}
+                    aria-label="Clear input"
+                    disabled={disabled}
+                    onClick={() => {
+                      inputRef.current?.focus();
+                      change("value", "");
+                    }}
+                  >
+                    <FieldIcon name="Clear" />
+                  </button>
+                )}
+                {password && showPasswordToggle && (
+                  <button
+                    type="button"
+                    className={fieldAction}
+                    aria-label={revealPassword ? "Hide password" : "Show password"}
+                    disabled={disabled}
+                    onClick={() => setPasswordVisible((visible) => !visible)}
+                  >
+                    <FieldIcon name={revealPassword ? "EyeOff" : "Eye"} />
+                  </button>
+                )}
+                {statusIcon && (
+                  <span
+                    role="img"
+                    aria-label={statusIcon}
+                    className={`shrink-0 ${invalid ? "text-[#bd2234]" : warning ? "text-[#99520d]" : "text-[#067654]"}`}
+                  >
+                    <FieldIcon name={statusIcon} />
+                  </span>
+                )}
+              </div>
+              {message && (
+                <span
+                  id={messageId}
+                  className={invalid ? "text-[#bd2234]" : "text-(color:--input-blue)"}
+                >
+                  {message}
+                </span>
+              )}
+            </>
           )}
         </div>
       }
@@ -801,29 +972,77 @@ export function InputPlayground() {
         onChange={(next) => {
           change("variant", next);
           change("value", null);
+          change("placeholder", null);
+          setPasswordVisible(false);
         }}
+      />
+      <Choice
+        label="Type Style"
+        value={style}
+        options={inputStyles}
+        onChange={(next) => change("style", next)}
+      />
+      <Choice
+        label="Size"
+        value={size}
+        options={inputSizes}
+        onChange={(next) => change("size", next)}
       />
       <Choice
         label="State"
         value={state}
-        options={["Default", "Focus", "Filled", "Error", "Success", "Disabled"]}
-        onChange={(next) => change("state", next)}
+        options={inputStates}
+        onChange={(next) => {
+          change("state", next);
+          if (next === "Empty" || next === "Warning") change("value", null);
+          if (next === "Disabled" || next === "Skeleton Loading") setPasswordVisible(false);
+        }}
       />
-      <Toggle
-        label="Show Label"
-        checked={showLabel}
-        onChange={(next) => change("showLabel", next)}
+      <TextProperty
+        label="Placeholder"
+        value={previewPlaceholder}
+        onChange={(next) => change("placeholder", next)}
       />
-      <Toggle
-        label="Show Helper Text"
-        checked={showHelper}
-        onChange={(next) => change("showHelper", next)}
+      <TextProperty
+        label="Value"
+        value={previewValue}
+        type={password && !revealPassword ? "password" : "text"}
+        onChange={(next) => change("value", next)}
       />
-      <Toggle
-        label="Show Error Text"
-        checked={showError}
-        onChange={(next) => change("showError", next)}
+      <Toggle label="Show Label" checked={showLabel} onChange={(next) => change("showLabel", next)} />
+      <Toggle label="Show Helper Text" checked={showHelper} onChange={(next) => change("showHelper", next)} />
+      <Toggle label="Show Error Text" checked={showError} onChange={(next) => change("showError", next)} />
+      <Toggle label="Required" checked={required} onChange={(next) => change("required", next)} />
+      <Toggle label="Fill container" checked={fullWidth} onChange={(next) => change("fullWidth", next)} />
+      <ToggleChoice
+        toggleLabel="Show Prefix Icon"
+        choiceLabel="Prefix Icon"
+        checked={showPrefix}
+        value={prefixIcon}
+        options={prefixIconOptions}
+        onToggle={(next) => change("showPrefix", next)}
+        onChange={(next) => change("prefixIcon", next)}
       />
+      <ToggleChoice
+        toggleLabel="Show Suffix Icon"
+        choiceLabel="Suffix Icon"
+        checked={showSuffix}
+        value={suffixIcon}
+        options={fieldIconOptions}
+        onToggle={(next) => change("showSuffix", next)}
+        onChange={(next) => change("suffixIcon", next)}
+      />
+      <Toggle label="Clear Button" checked={showClear} onChange={(next) => change("showClear", next)} />
+      {password && (
+        <Toggle
+          label="Password Toggle"
+          checked={showPasswordToggle}
+          onChange={(next) => {
+            change("showPasswordToggle", next);
+            setPasswordVisible(false);
+          }}
+        />
+      )}
     </Playground>
   );
 }
