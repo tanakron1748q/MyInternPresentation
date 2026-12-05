@@ -13,39 +13,37 @@ const services = [
 
 export function CompanyProfile() {
   return (
-    <section id="about-codesmash" className="pbs-[clamp(2rem,5.5vw,5rem)] pbe-[clamp(2.75rem,5vw,4.25rem)]" aria-labelledby="company-title" tabIndex={-1}>
-      <header className="grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center gap-[clamp(2rem,6vw,5rem)] portfolio-mobile:grid-cols-1 portfolio-mobile:gap-6" data-page-intro>
-        <div>
-          <h2 id="company-title" className="text-[clamp(2.125rem,1.65rem+2.5vw,4rem)] leading-[1.17] tracking-[-0.035em]">
-            รู้จักบริษัท <span className="block">CodeSmash</span>
-          </h2>
-          <p className="mbs-4.5 text-(length:--text-lead) font-bold">บริษัท โค้ดสแมช จำกัด</p>
-          <p className="mbs-1.5 max-inline-112 text-home-muted">
-            ให้คำปรึกษาด้านไอทีและพัฒนาโซลูชันดิจิทัล เพื่อช่วยธุรกิจนำเทคโนโลยีมาใช้ในการทำงานและเติบโต
-          </p>
-          <div className="mbs-5.5 flex flex-wrap items-center gap-x-4.5 gap-y-2 text-portfolio-small font-semibold [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
-            <a className="gap-[0.65rem] rounded-sm bg-(--primary) px-[0.9rem] text-white! no-underline hover:bg-(--accent)" href="#codesmash">
-              ดูโปรเจกต์ฝึกงาน <span aria-hidden="true">↓</span>
-            </a>
-            <a href="https://www.codesmash.co.th/th">เว็บไซต์ CodeSmash</a>
+    <section id="about-codesmash" className="border-bs border-home-line py-[clamp(1.5rem,3vw,2.5rem)]" aria-labelledby="company-title" tabIndex={-1}>
+      <header className="flex flex-wrap items-start gap-x-6 gap-y-1">
+        <div className="flex min-w-0 flex-auto items-center gap-4">
+          <Image className="block size-14 shrink-0 rounded-portfolio-control bg-(--home-wash) p-1 object-contain" src={logo} alt="" width={56} height={56} unoptimized />
+          <div>
+            <h2 id="company-title" className="text-(length:--text-lead)">บริษัท โค้ดสแมช จำกัด</h2>
+            <p className="mbs-1 text-portfolio-small text-home-muted">
+              ให้คำปรึกษาด้านไอทีและพัฒนาโซลูชันดิจิทัล เพื่อช่วยธุรกิจนำเทคโนโลยีมาใช้ในการทำงานและเติบโต
+            </p>
           </div>
         </div>
-        <div className="grid min-h-full place-items-center rounded-lg border border-home-line bg-(--home-wash) p-1">
-          <Image className="block h-auto w-[min(100%,20.5rem)] portfolio-mobile:w-[min(100%,14rem)]" src={logo} alt="โลโก้หมวกสามมิติของ CodeSmash" width={1200} height={1200} unoptimized />
-        </div>
+        <a className="inline-flex min-h-11 items-center text-portfolio-small font-semibold" href="https://www.codesmash.co.th/th">เว็บไซต์ CodeSmash</a>
       </header>
 
-      <section className="mbs-[clamp(2rem,4vw,3.5rem)]" aria-labelledby="services-title">
-        <h3 id="services-title" className="text-(length:--text-section)">บริการหลักของบริษัท</h3>
-        <ul className="mt-3.5 mb-0 grid list-none grid-cols-3 gap-px overflow-hidden rounded-lg border border-home-line bg-home-line p-0 portfolio-mobile:grid-cols-2 [@media(max-width:34rem)]:grid-cols-1" role="list">
+      <details className="group mbs-2 border-bs border-home-line">
+        <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-portfolio-small font-semibold hover:text-(--accent)">
+          <span aria-hidden="true" className="w-3 text-(--accent)">
+            <span className="group-open:hidden">+</span>
+            <span className="hidden group-open:inline">−</span>
+          </span>
+          บริการหลักของบริษัท
+        </summary>
+        <ul className="mb-0 mt-2 grid list-none grid-cols-2 gap-x-8 gap-y-4 p-0 portfolio-mobile:grid-cols-1" role="list">
           {services.map((service) => (
-            <li key={service.title} className="bg-white px-[clamp(0.875rem,2vw,1.5rem)] py-4.5">
-              <h4 className="text-(length:--text-body)">{service.title}</h4>
-              <p className="mbs-1.5 text-portfolio-small text-home-muted">{service.description}</p>
+            <li key={service.title}>
+              <h3 className="text-(length:--text-body)">{service.title}</h3>
+              <p className="mbs-1 text-portfolio-small text-home-muted">{service.description}</p>
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </section>
   );
 }
