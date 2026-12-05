@@ -7,7 +7,7 @@ export function PortfolioIntro() {
     <section
       id="portfolio-intro"
       aria-labelledby="portfolio-title"
-      className="grid items-center gap-x-12 gap-y-5 py-[clamp(2rem,5vw,4.5rem)] min-[48.01rem]:grid-cols-[minmax(0,1fr)_auto]"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-12 gap-y-5 py-[clamp(2rem,5vw,4.5rem)] portfolio-mobile:grid-cols-1"
       data-page-intro
     >
       <div>
@@ -18,7 +18,7 @@ export function PortfolioIntro() {
         <p className="mbs-3 text-(length:--text-lead) font-bold">Software Development Intern · CodeSmash</p>
         <p className="mbs-1.5 text-home-muted">รวมงานเว็บ เกม และแอปที่ผมพัฒนาระหว่างฝึกงาน</p>
         <div className="mbs-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-portfolio-small font-semibold">
-          <a className="inline-flex min-h-11 items-center gap-2 rounded-portfolio-control bg-(--primary) px-4 text-white! no-underline hover:bg-(--accent)" href="#codesmash">
+          <a className="inline-flex min-h-11 items-center gap-2 rounded-portfolio-control bg-(--primary) px-4 text-white! no-underline hover:bg-(--accent)" href="#project-index">
             ดูโปรเจกต์ <span aria-hidden="true">↓</span>
           </a>
           <a className="inline-flex min-h-11 items-center" href="#about-codesmash">รู้จัก CodeSmash</a>

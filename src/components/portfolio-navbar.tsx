@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { portfolioProjects } from "./portfolio-projects";
 
 const navItem = "flex min-h-(--portfolio-navbar-height) items-center border-be-2 border-transparent font-semibold whitespace-nowrap no-underline navbar-mobile:min-h-11 navbar-mobile:rounded-lg navbar-mobile:border-be-0 navbar-mobile:px-3";
 const navButton = "cursor-pointer border-0 bg-transparent p-0 leading-[inherit] [font-family:inherit] [font-size:inherit]";
@@ -12,16 +13,6 @@ const contextLinks = [
   { id: "internship-role", label: "Experience" },
 ];
 
-const projects = [
-  { id: "codesmash", label: "CODESMASH" },
-  { id: "gobblet", label: "Gobblet" },
-  { id: "squest", label: "Squest Game" },
-  { id: "game-prototypes", label: "Game Prototypes" },
-  { id: "spookfly", label: "Spooky Fly" },
-  { id: "better-storage", label: "Better Storage" },
-  { id: "carcare-ai", label: "CarCare AI" },
-];
-
 const dropdowns = [
   {
     id: "skills",
@@ -31,12 +22,15 @@ const dropdowns = [
       { id: "figma-components", label: "Figma Components" },
     ],
   },
-  { id: "projects", label: "Projects", links: projects },
+  { id: "projects", label: "Projects", links: portfolioProjects },
 ] as const;
 
 type DropdownId = (typeof dropdowns)[number]["id"];
 
-const sections = [...contextLinks, ...dropdowns.flatMap(({ links }) => links)].map(({ id }) => id);
+const sections = [
+  ...contextLinks.map(({ id }) => id),
+  ...dropdowns.flatMap(({ links }) => links.map(({ id }) => id)),
+];
 
 export function PortfolioNavbar() {
   const [activeSection, setActiveSection] = useState(introSection);

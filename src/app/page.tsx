@@ -5,6 +5,7 @@ import { MasonryPreview } from "@/components/masonry-preview";
 import { PortfolioIntro } from "@/components/portfolio-intro";
 import { PortfolioNavbar } from "@/components/portfolio-navbar";
 import { ProjectDisclosures } from "@/components/project-disclosures";
+import { ProjectIndex } from "@/components/project-index";
 import { ProjectProblems } from "@/components/project-problems";
 import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
@@ -49,6 +50,7 @@ export default function Home() {
     >
       <div className="mx-auto w-[min(100%_-_2_*_var(--gutter),71.25rem)]">
         <PortfolioIntro />
+        <ProjectIndex />
         <CompanyProfile />
         <InternshipRole />
         <GitWorkflowLesson />
