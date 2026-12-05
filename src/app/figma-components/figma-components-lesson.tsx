@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import { projectClasses } from "@/components/project-classes";
+import {
+  AutoLayoutPlayground,
+  ButtonPlayground,
+  InputPlayground,
+  ProductPlayground,
+} from "./component-playgrounds";
 
 const title = "บทเรียน Nested Component บน Figma";
 const intro = "โจทย์ฝึกสี่แบบพาจากการทำปุ่มและช่องกรอกที่ใช้ซ้ำได้ ไปสู่การประกอบ Product Card และจัดหน้าจอด้วย Auto Layout";
@@ -65,6 +71,7 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ใช้ Variants เลือกประเภท ขนาด และสถานะของปุ่ม เช่น Primary ขนาด Medium ในสถานะ Loading ใช้ Text Property แก้ข้อความ ใช้ Boolean Property เปิดหรือปิดไอคอนซ้ายและขวา แล้วใช้ Instance Swap เลือกไอคอนที่เหมาะกับแต่ละปุ่ม
         </p>
+        <ButtonPlayground />
         <ExerciseFigure exercise={button} />
       </section>
 
@@ -73,6 +80,7 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ซ้อน Label, Helper Text และ Error Message ไว้ใน Input Field แล้วเปิดให้แสดงหรือซ่อนแต่ละส่วนด้วย Boolean Property ช่องปกติอาจแสดงคำแนะนำ ส่วนช่องที่กรอกผิดใช้ Variant สถานะ Error และเปิดข้อความแจ้งข้อผิดพลาด
         </p>
+        <InputPlayground />
         <ExerciseFigure exercise={input} />
       </section>
 
@@ -81,6 +89,7 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ให้ Product Card เป็น Component หลัก แล้วนำ Badge, Rating และปุ่ม Add to Cart มาใส่เป็น instance ย่อย แต่ละชิ้นแก้ที่ Component ต้นทางได้ และนำไปประกอบการ์ดสินค้าแบบอื่นต่อได้
         </p>
+        <ProductPlayground />
         <ExerciseFigure exercise={product} />
         <div className={projectClasses.cmsDetails}>
           <div>
@@ -103,6 +112,7 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ใช้ Hug contents ให้กรอบปรับตามเนื้อหา ใช้ Fill container ให้ลูกใช้พื้นที่ที่เหลือ แล้วใช้ Padding และ Gap คุมระยะ เมื่อย่อเฟรมหรือเพิ่มข้อความ Auto Layout จะคำนวณตำแหน่งของชิ้นส่วนใหม่ตามค่าที่ตั้งไว้
         </p>
+        <AutoLayoutPlayground />
         <ExerciseFigure exercise={layout} />
         <div className={projectClasses.cmsDetails}>
           <div>
