@@ -101,6 +101,16 @@ export const carCare = {
       items: [{ name: "OpenThai", icon: "iapp", details: "2.0 OCR Text · ONNX / Local OCR" }],
     },
     {
+      category: "map",
+      items: [
+        { name: "MapLibre GL", icon: "maplibre", details: "แสดงแผนที่และหมุดอู่" },
+        { name: "OpenFreeMap", icon: "openfreemap", details: "แผนที่พื้นหลัง Liberty" },
+        { name: "OpenStreetMap", icon: "openstreetmap", details: "ข้อมูลพิกัดอู่" },
+        { name: "OSRM", icon: "osrm", details: "คำนวณเส้นทางขับรถเมื่อเปิดใช้" },
+        { name: "Google Maps", icon: "googlemaps", details: "เปิดพิกัดและนำทางต่อ" },
+      ],
+    },
+    {
       category: "development",
       items: [
         { name: "Figma", icon: "figma" },
