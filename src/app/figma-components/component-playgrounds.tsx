@@ -9,6 +9,15 @@ const propertyPair = "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center ga
 const fieldControl = "w-full min-w-0 min-h-9.5 rounded-md border border-[#a5a1a0] bg-white px-2.5 py-1.5 text-[1rem] text-(color:--home-ink)";
 const propertyRow = "flex items-center justify-between gap-2.5";
 const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
+const switchTrack = [
+  "relative block h-6 w-10 rounded-full border border-[#767676] bg-[#767676]",
+  "after:absolute after:inset-bs-0.75 after:inset-s-0.75 after:size-4 after:rounded-full after:bg-white after:content-['']",
+  "peer-checked:border-(color:--primary) peer-checked:bg-(color:--primary) peer-checked:after:translate-x-4",
+  "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-home-muted",
+  "motion-safe:transition-[background-color,border-color,scale] motion-safe:duration-200 motion-safe:ease-(--motion-ease) motion-safe:peer-active:scale-95",
+  "motion-safe:after:transition-transform motion-safe:after:duration-200 motion-safe:after:ease-(--motion-ease)",
+  "forced-colors:border-[ButtonText] forced-colors:after:bg-[ButtonText]",
+].join(" ");
 const disabledControl = "disabled:cursor-not-allowed disabled:border-[#d7d5d5] disabled:bg-[#e7e5e5] disabled:text-[#575353]";
 const simulatedFocus = "outline-3 outline-offset-2 outline-(color:--primary)";
 const feedback = "text-[0.8125rem] empty:absolute";
@@ -269,9 +278,18 @@ function Toggle({ label, checked, onChange }: {
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <label className={`${propertyRow} min-h-8 cursor-pointer text-home-muted`}>
+    <label className={`${propertyRow} min-h-9 cursor-pointer text-home-muted`}>
       {label}
-      <input className={`${propertyInput} size-4.5`} type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <span className="relative shrink-0">
+        <input
+          className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer opacity-0"
+          type="checkbox"
+          role="switch"
+          checked={checked}
+          onChange={(event) => onChange(event.target.checked)}
+        />
+        <span className={switchTrack} aria-hidden="true" />
+      </span>
     </label>
   );
 }
