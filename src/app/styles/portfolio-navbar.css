@@ -1,3 +1,7 @@
+.portfolio-navbar {
+  --portfolio-navbar-max-width: 71.25rem;
+}
+
 .portfolio-navbar :where(a, button) {
   color: inherit;
   -webkit-tap-highlight-color: transparent;
@@ -58,10 +62,10 @@
   display: block;
 }
 
-@media (46rem < width < 86rem) {
-  /* Projects sits next to the viewport edge on narrower desktops. */
-  .portfolio-nav-menu > div:last-child .portfolio-nav-links {
-    inset-inline: auto 0;
+@media (width > 46rem) {
+  .portfolio-nav-menu {
+    /* Reserve room for the centered Projects panel near the viewport edge. */
+    margin-inline-end: max(0px, 3.5rem - max(var(--gutter), (100vw - var(--portfolio-navbar-max-width)) / 2));
   }
 }
 
