@@ -1,7 +1,6 @@
 import { ProjectTechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { PrototypePlayer } from "./prototype-player";
-import styles from "./prototypes.module.css";
 
 const games = [
   {
@@ -44,7 +43,7 @@ const technologies = [
 export function PrototypeProject() {
   return (
     <article id="game-prototypes" className={projectClasses.project} aria-labelledby="game-prototypes-title">
-      <header className={styles.intro} data-project-intro>
+      <header className="pbs-[clamp(2.75rem,5vw,5rem)] pbe-6.5" data-project-intro>
         <h2 id="game-prototypes-title" className={projectClasses.heroTitle}>Game Prototypes</h2>
         <p className={projectClasses.sectionIntro}>
           จากเกมจับจังหวะเปิดสวิตช์ สู่เกมสยองขวัญที่ต้องเดินสำรวจและจุดเทียนรอบบ่อ
