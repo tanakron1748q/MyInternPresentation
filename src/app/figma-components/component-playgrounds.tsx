@@ -1,12 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { ProjectDisclosureItem } from "@/components/project-disclosures";
 
 const propertyLabel = "grid gap-1 text-home-muted";
-const propertyPair = "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2";
-const fieldControl = "w-full min-w-0 min-h-9.5 rounded-md border border-[#a5a1a0] bg-white px-2.5 py-1.5 text-[1rem] text-(color:--home-ink)";
+const propertyPair =
+  "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2";
+const fieldControl =
+  "w-full min-w-0 min-h-9.5 rounded-md border border-[#a5a1a0] bg-white px-2.5 py-1.5 text-[1rem] text-(color:--home-ink)";
 const propertyRow = "flex items-center justify-between gap-2.5";
 const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
 const switchTrack = [
@@ -18,10 +27,12 @@ const switchTrack = [
   "motion-safe:after:transition-transform motion-safe:after:duration-200 motion-safe:after:ease-(--motion-ease)",
   "forced-colors:border-[ButtonText] forced-colors:after:bg-[ButtonText]",
 ].join(" ");
-const disabledControl = "disabled:cursor-not-allowed disabled:border-[#d7d5d5] disabled:bg-[#e7e5e5] disabled:text-[#575353]";
+const disabledControl =
+  "disabled:cursor-not-allowed disabled:border-[#d7d5d5] disabled:bg-[#e7e5e5] disabled:text-[#575353]";
 const simulatedFocus = "outline-3 outline-offset-2 outline-(color:--primary)";
 const feedback = "text-[0.8125rem] empty:absolute";
-const buttonMotion = "motion-safe:transition-[scale,background-color,box-shadow] motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
+const buttonMotion =
+  "motion-safe:transition-[scale,background-color,box-shadow] motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
 const playgroundPanel = [
   "grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere",
   "[&_:is(button,input)]:[font-family:inherit]",
@@ -59,20 +70,49 @@ function useProperties<T extends object>(defaults: T) {
   return { properties, change, reset: () => setProperties(defaults) };
 }
 
-function Playground({ name, preview, children, onReset }: {
+function Playground({
+  name,
+  preview,
+  children,
+  onReset,
+}: {
   name: string;
   preview: ReactNode;
   children: ReactNode;
   onReset: () => void;
 }) {
   return (
-    <ProjectDisclosureItem title={`ลองปรับ ${name}`} className="mbs-5 border-y border-home-line">
-      <div role="group" lang="en" aria-label={`${name} playground`} className={playgroundPanel}>
-        <div aria-label={`${name} preview`} role="group" className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control)">{preview}</div>
-        <div className="grid content-start gap-2.5 border-s border-home-line p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs" role="group" aria-label={`${name} Properties`}>
+    <ProjectDisclosureItem
+      title={`ลองปรับ ${name}`}
+      className="mbs-5 border-y border-home-line"
+    >
+      <div
+        role="group"
+        lang="en"
+        aria-label={`${name} playground`}
+        className={playgroundPanel}
+      >
+        <div
+          aria-label={`${name} preview`}
+          role="group"
+          className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control)"
+        >
+          {preview}
+        </div>
+        <div
+          className="grid content-start gap-2.5 border-s border-home-line p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs"
+          role="group"
+          aria-label={`${name} Properties`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <strong>Properties</strong>
-            <button type="button" className={`${buttonMotion} cursor-pointer rounded-md border border-home-line bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)`} onClick={onReset}>Reset</button>
+            <button
+              type="button"
+              className={`${buttonMotion} cursor-pointer rounded-md border border-home-line bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)`}
+              onClick={onReset}
+            >
+              Reset
+            </button>
           </div>
           {children}
         </div>
@@ -81,7 +121,13 @@ function Playground({ name, preview, children, onReset }: {
   );
 }
 
-function Choice({ label, value, options, onChange, stacked = false }: {
+function Choice({
+  label,
+  value,
+  options,
+  onChange,
+  stacked = false,
+}: {
   label: string;
   value: string;
   options: readonly string[];
@@ -101,7 +147,8 @@ function Choice({ label, value, options, onChange, stacked = false }: {
     if (!open) return;
 
     function reposition() {
-      if (trigger.current && list.current) positionChoice(trigger.current, list.current);
+      if (trigger.current && list.current)
+        positionChoice(trigger.current, list.current);
     }
 
     window.addEventListener("resize", reposition);
@@ -113,7 +160,11 @@ function Choice({ label, value, options, onChange, stacked = false }: {
   }, [open]);
 
   useEffect(() => {
-    if (open) list.current?.children[active]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (open)
+      list.current?.children[active]?.scrollIntoView({
+        block: "nearest",
+        inline: "nearest",
+      });
   }, [active, open]);
 
   function close() {
@@ -139,7 +190,8 @@ function Choice({ label, value, options, onChange, stacked = false }: {
       case "ArrowUp": {
         event.preventDefault();
         const step = event.key === "ArrowDown" ? 1 : -1;
-        if (open) setActive(Math.min(options.length - 1, Math.max(0, active + step)));
+        if (open)
+          setActive(Math.min(options.length - 1, Math.max(0, active + step)));
         else show(selected);
         break;
       }
@@ -168,15 +220,27 @@ function Choice({ label, value, options, onChange, stacked = false }: {
         if (open) choose(active);
         break;
       default: {
-        if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+        if (
+          event.key.length !== 1 ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey
+        )
+          return;
         const time = Date.now();
         const character = event.key.toLocaleLowerCase();
-        const prefix = time - search.current.time < 650 ? search.current.text : "";
+        const prefix =
+          time - search.current.time < 650 ? search.current.text : "";
         const text = prefix === character ? character : prefix + character;
         search.current = { text, time };
         const start = open ? active : selected;
-        const ordered = [...options.slice(start + 1), ...options.slice(0, start + 1)];
-        const match = ordered.find((option) => option.toLocaleLowerCase().startsWith(text));
+        const ordered = [
+          ...options.slice(start + 1),
+          ...options.slice(0, start + 1),
+        ];
+        const match = ordered.find((option) =>
+          option.toLocaleLowerCase().startsWith(text),
+        );
         if (!match) return;
         event.preventDefault();
         if (open) setActive(options.indexOf(match));
@@ -186,8 +250,12 @@ function Choice({ label, value, options, onChange, stacked = false }: {
   }
 
   return (
-    <div className={stacked ? propertyLabel : `${propertyLabel} ${propertyPair}`}>
-      <label id={`${id}-label`} htmlFor={id}>{label}</label>
+    <div
+      className={stacked ? propertyLabel : `${propertyLabel} ${propertyPair}`}
+    >
+      <label id={`${id}-label`} htmlFor={id}>
+        {label}
+      </label>
       <button
         ref={trigger}
         id={id}
@@ -210,7 +278,10 @@ function Choice({ label, value, options, onChange, stacked = false }: {
         onKeyDown={onKeyDown}
       >
         <span className="min-w-0">{value}</span>
-        <span aria-hidden="true" className={`size-1.5 shrink-0 border-e border-be motion-safe:transition-transform ${open ? "rotate-225" : "-translate-y-px rotate-45"}`} />
+        <span
+          aria-hidden="true"
+          className={`size-1.5 shrink-0 border-e border-be motion-safe:transition-transform ${open ? "rotate-225" : "-translate-y-px rotate-45"}`}
+        />
       </button>
       <ul
         id={`${id}-list`}
@@ -249,7 +320,10 @@ function positionChoice(trigger: HTMLButtonElement, list: HTMLUListElement) {
   const below = viewport.clientHeight - bottom - 2 * gap;
   const above = top - 2 * gap;
   const openAbove = below < 240 && above > below;
-  const menuWidth = Math.min(Math.max(width, 176), viewport.clientWidth - 2 * gap);
+  const menuWidth = Math.min(
+    Math.max(width, 176),
+    viewport.clientWidth - 2 * gap,
+  );
   Object.assign(list.style, {
     width: `${menuWidth}px`,
     maxHeight: `${Math.min(240, Math.max(0, openAbove ? above : below))}px`,
@@ -259,7 +333,11 @@ function positionChoice(trigger: HTMLButtonElement, list: HTMLUListElement) {
   });
 }
 
-function TextProperty({ label, value, onChange }: {
+function TextProperty({
+  label,
+  value,
+  onChange,
+}: {
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -267,12 +345,21 @@ function TextProperty({ label, value, onChange }: {
   return (
     <label className={`${propertyLabel} ${propertyPair}`}>
       {label}
-      <input className={fieldControl} value={value} maxLength={100} onChange={(event) => onChange(event.target.value)} />
+      <input
+        className={fieldControl}
+        value={value}
+        maxLength={100}
+        onChange={(event) => onChange(event.target.value)}
+      />
     </label>
   );
 }
 
-function Toggle({ label, checked, onChange }: {
+function Toggle({
+  label,
+  checked,
+  onChange,
+}: {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
@@ -294,7 +381,13 @@ function Toggle({ label, checked, onChange }: {
   );
 }
 
-function Slider({ label, value, min, max, onChange }: {
+function Slider({
+  label,
+  value,
+  min,
+  max,
+  onChange,
+}: {
   label: string;
   value: number;
   min: number;
@@ -303,29 +396,64 @@ function Slider({ label, value, min, max, onChange }: {
 }) {
   return (
     <label className={propertyLabel}>
-      <span className={propertyRow}>{label}<span className="shrink-0 tabular-nums">{value} px</span></span>
-      <input className={`${propertyInput} w-full`} type="range" min={min} max={max} value={value} onChange={(event) => onChange(event.target.valueAsNumber)} />
+      <span className={propertyRow}>
+        {label}
+        <span className="shrink-0 tabular-nums">{value} px</span>
+      </span>
+      <input
+        className={`${propertyInput} w-full`}
+        type="range"
+        min={min}
+        max={max}
+        value={value}
+        onChange={(event) => onChange(event.target.valueAsNumber)}
+      />
     </label>
   );
 }
 
-const icons: Readonly<Record<string, string>> = { Plus: "+", Check: "✓", Arrow: "→", Star: "★" };
+const icons: Readonly<Record<string, string>> = {
+  Plus: "+",
+  Check: "✓",
+  Arrow: "→",
+  Star: "★",
+};
 
 const buttonDefaults = {
-  variant: "Primary", size: "Medium", state: "Default", label: "Button",
-  leading: false, trailing: true, leadingIcon: "Plus", trailingIcon: "Arrow", fullWidth: false,
+  variant: "Primary",
+  size: "Medium",
+  state: "Default",
+  label: "Button",
+  leading: false,
+  trailing: true,
+  leadingIcon: "Plus",
+  trailingIcon: "Arrow",
+  fullWidth: false,
 };
 
 export function ButtonPlayground() {
   const { properties, change, reset } = useProperties(buttonDefaults);
   const [presses, setPresses] = useState(0);
-  const { variant, size, state, label, leading, trailing, leadingIcon, trailingIcon, fullWidth } = properties;
+  const {
+    variant,
+    size,
+    state,
+    label,
+    leading,
+    trailing,
+    leadingIcon,
+    trailingIcon,
+    fullWidth,
+  } = properties;
   const loading = state === "Loading";
 
   return (
     <Playground
       name="Button"
-      onReset={() => { reset(); setPresses(0); }}
+      onReset={() => {
+        reset();
+        setPresses(0);
+      }}
       preview={
         <div className="grid w-80 justify-items-center gap-2">
           <button
@@ -340,45 +468,163 @@ export function ButtonPlayground() {
             aria-label={label.trim() ? undefined : "Demo button"}
             onClick={() => setPresses((count) => count + 1)}
           >
-            {loading ? <span className="size-[1em] shrink-0 rounded-full border-2 border-current border-e-transparent motion-safe:animate-spin motion-safe:[animation-duration:750ms]" aria-hidden="true" /> : leading && <span aria-hidden="true">{icons[leadingIcon]}</span>}
+            {loading ? (
+              <span
+                className="size-[1em] shrink-0 rounded-full border-2 border-current border-e-transparent motion-safe:animate-spin motion-safe:[animation-duration:750ms]"
+                aria-hidden="true"
+              />
+            ) : (
+              leading && <span aria-hidden="true">{icons[leadingIcon]}</span>
+            )}
             <span>{label}</span>
             {trailing && <span aria-hidden="true">{icons[trailingIcon]}</span>}
           </button>
-          <span className={feedback} role="status">{presses > 0 && `Press count ${presses}`}</span>
+          <span className={feedback} role="status">
+            {presses > 0 && `Press count ${presses}`}
+          </span>
         </div>
       }
     >
-      <Choice label="Type" value={variant} options={["Primary", "Secondary", "Outline", "Ghost", "Danger"]} onChange={(value) => change("variant", value)} />
-      <Choice label="Size" value={size} options={["Small", "Medium", "Large"]} onChange={(value) => change("size", value)} />
-      <Choice label="State" value={state} options={["Default", "Hover", "Pressed", "Focus", "Disabled", "Loading"]} onChange={(value) => change("state", value)} />
-      <TextProperty label="Text" value={label} onChange={(value) => change("label", value)} />
-      <Toggle label="Show Left Icon" checked={leading} onChange={(value) => change("leading", value)} />
-      {leading && <Choice label="Left Icon" value={leadingIcon} options={Object.keys(icons)} onChange={(value) => change("leadingIcon", value)} />}
-      <Toggle label="Show Right Icon" checked={trailing} onChange={(value) => change("trailing", value)} />
-      {trailing && <Choice label="Right Icon" value={trailingIcon} options={Object.keys(icons)} onChange={(value) => change("trailingIcon", value)} />}
-      <Toggle label="Full Width (Stretch)" checked={fullWidth} onChange={(value) => change("fullWidth", value)} />
+      <Choice
+        label="Type"
+        value={variant}
+        options={["Primary", "Secondary", "Outline", "Ghost", "Danger"]}
+        onChange={(value) => change("variant", value)}
+      />
+      <Choice
+        label="Size"
+        value={size}
+        options={["Small", "Medium", "Large"]}
+        onChange={(value) => change("size", value)}
+      />
+      <Choice
+        label="State"
+        value={state}
+        options={[
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focus",
+          "Disabled",
+          "Loading",
+        ]}
+        onChange={(value) => change("state", value)}
+      />
+      <TextProperty
+        label="Text"
+        value={label}
+        onChange={(value) => change("label", value)}
+      />
+      <Toggle
+        label="Prefix icon"
+        checked={leading}
+        onChange={(value) => change("leading", value)}
+      />
+      {leading && (
+        <Choice
+          label="Prefix Icon"
+          value={leadingIcon}
+          options={Object.keys(icons)}
+          onChange={(value) => change("leadingIcon", value)}
+        />
+      )}
+      <Toggle
+        label="Suffix"
+        checked={trailing}
+        onChange={(value) => change("trailing", value)}
+      />
+      {trailing && (
+        <Choice
+          label="Suffix Icon"
+          value={trailingIcon}
+          options={Object.keys(icons)}
+          onChange={(value) => change("trailingIcon", value)}
+        />
+      )}
+      <Toggle
+        label="Fill container"
+        checked={fullWidth}
+        onChange={(value) => change("fullWidth", value)}
+      />
     </Playground>
   );
 }
 
-const fieldPresets: Readonly<Record<string, { type: string; label: string; placeholder: string; helper: string; error: string; example: string }>> = {
-  Text: { type: "text", label: "Label", placeholder: "Enter your text", helper: "Helper text goes here", error: "Error message here", example: "Input text" },
-  Password: { type: "password", label: "Password", placeholder: "Password", helper: "Use at least 8 characters.", error: "Password must be at least 8 characters.", example: "password" },
-  Email: { type: "email", label: "Email", placeholder: "Enter email", helper: "We’ll never share your email.", error: "Enter a valid email address.", example: "example@email.com" },
-  Search: { type: "search", label: "Search", placeholder: "Search anything...", helper: "Search by product name.", error: "Enter at least 2 characters.", example: "Product Card" },
-  Phone: { type: "tel", label: "Phone", placeholder: "02 123 4567", helper: "Example: 02 123 4567", error: "Enter a valid phone number.", example: "02 123 4567" },
+const fieldPresets: Readonly<
+  Record<
+    string,
+    {
+      type: string;
+      label: string;
+      placeholder: string;
+      helper: string;
+      error: string;
+      example: string;
+    }
+  >
+> = {
+  Text: {
+    type: "text",
+    label: "Label",
+    placeholder: "Enter your text",
+    helper: "Helper text goes here",
+    error: "Error message here",
+    example: "Input text",
+  },
+  Password: {
+    type: "password",
+    label: "Password",
+    placeholder: "Password",
+    helper: "Use at least 8 characters.",
+    error: "Password must be at least 8 characters.",
+    example: "password",
+  },
+  Email: {
+    type: "email",
+    label: "Email",
+    placeholder: "Enter email",
+    helper: "We’ll never share your email.",
+    error: "Enter a valid email address.",
+    example: "example@email.com",
+  },
+  Search: {
+    type: "search",
+    label: "Search",
+    placeholder: "Search anything...",
+    helper: "Search by product name.",
+    error: "Enter at least 2 characters.",
+    example: "Product Card",
+  },
+  Phone: {
+    type: "tel",
+    label: "Phone",
+    placeholder: "02 123 4567",
+    helper: "Example: 02 123 4567",
+    error: "Enter a valid phone number.",
+    example: "02 123 4567",
+  },
 };
 
-const inputDefaults = { variant: "Email", state: "Default", showLabel: true, showHelper: true, showError: true, value: null as string | null };
+const inputDefaults = {
+  variant: "Email",
+  state: "Default",
+  showLabel: true,
+  showHelper: true,
+  showError: true,
+  value: null as string | null,
+};
 
 export function InputPlayground() {
   const { properties, change, reset } = useProperties(inputDefaults);
   const fieldId = useId();
-  const { variant, state, showLabel, showHelper, showError, value } = properties;
+  const { variant, state, showLabel, showHelper, showError, value } =
+    properties;
   const field = fieldPresets[variant];
   const invalid = state === "Error";
   const filled = state === "Filled" || state === "Success";
-  const message = invalid ? showError && field.error : showHelper && field.helper;
+  const message = invalid
+    ? showError && field.error
+    : showHelper && field.helper;
   const messageId = `${fieldId}-message`;
 
   return (
@@ -387,7 +633,11 @@ export function InputPlayground() {
       onReset={reset}
       preview={
         <div className="grid w-80 gap-1.5">
-          {showLabel && <label className="font-bold" htmlFor={fieldId}>{field.label}</label>}
+          {showLabel && (
+            <label className="font-bold" htmlFor={fieldId}>
+              {field.label}
+            </label>
+          )}
           <input
             className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052]`}
             data-state={state}
@@ -401,15 +651,47 @@ export function InputPlayground() {
             aria-describedby={message ? messageId : undefined}
             onChange={(event) => change("value", event.target.value)}
           />
-          {message && <span id={messageId} className={invalid ? "text-(color:--accent-deep)" : undefined}>{message}</span>}
+          {message && (
+            <span
+              id={messageId}
+              className={invalid ? "text-(color:--accent-deep)" : undefined}
+            >
+              {message}
+            </span>
+          )}
         </div>
       }
     >
-      <Choice label="Input Type" value={variant} options={Object.keys(fieldPresets)} onChange={(next) => { change("variant", next); change("value", null); }} />
-      <Choice label="State" value={state} options={["Default", "Focus", "Filled", "Error", "Success", "Disabled"]} onChange={(next) => change("state", next)} />
-      <Toggle label="Show Label" checked={showLabel} onChange={(next) => change("showLabel", next)} />
-      <Toggle label="Show Helper Text" checked={showHelper} onChange={(next) => change("showHelper", next)} />
-      <Toggle label="Show Error Text" checked={showError} onChange={(next) => change("showError", next)} />
+      <Choice
+        label="Input Type"
+        value={variant}
+        options={Object.keys(fieldPresets)}
+        onChange={(next) => {
+          change("variant", next);
+          change("value", null);
+        }}
+      />
+      <Choice
+        label="State"
+        value={state}
+        options={["Default", "Focus", "Filled", "Error", "Success", "Disabled"]}
+        onChange={(next) => change("state", next)}
+      />
+      <Toggle
+        label="Show Label"
+        checked={showLabel}
+        onChange={(next) => change("showLabel", next)}
+      />
+      <Toggle
+        label="Show Helper Text"
+        checked={showHelper}
+        onChange={(next) => change("showHelper", next)}
+      />
+      <Toggle
+        label="Show Error Text"
+        checked={showError}
+        onChange={(next) => change("showError", next)}
+      />
     </Playground>
   );
 }
@@ -423,31 +705,79 @@ const badgeColors: Readonly<Record<string, string>> = {
 };
 
 const productDefaults = {
-  layout: "Normal", theme: "Light", stock: "In Stock", title: "CODESMASH Helmet",
-  showBadge: true, badge: "NEW", showRating: true, showCart: true,
+  layout: "Normal",
+  theme: "Light",
+  stock: "In Stock",
+  title: "CODESMASH Helmet",
+  showBadge: true,
+  badge: "NEW",
+  showRating: true,
+  showCart: true,
 };
 
 export function ProductPlayground() {
   const { properties, change, reset } = useProperties(productDefaults);
   const [quantity, setQuantity] = useState(0);
-  const { layout, theme, stock, title, showBadge, badge, showRating, showCart } = properties;
+  const {
+    layout,
+    theme,
+    stock,
+    title,
+    showBadge,
+    badge,
+    showRating,
+    showCart,
+  } = properties;
   const inStock = stock === "In Stock";
   const imageSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/case-studies/codesmash/company-helmet-3d.webp`;
 
   return (
     <Playground
       name="Product Card"
-      onReset={() => { reset(); setQuantity(0); }}
+      onReset={() => {
+        reset();
+        setQuantity(0);
+      }}
       preview={
-        <div className="group/product grid w-60 overflow-hidden rounded-xl border border-home-line bg-white data-[theme=Dark]:border-[#49474e] data-[theme=Dark]:bg-[#25242a] data-[theme=Dark]:text-white data-[theme=Dark]:scheme-dark data-[layout=Compact]:w-42 data-[layout=Featured]:w-84 data-[layout=Horizontal]:w-92 data-[layout=Horizontal]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" data-layout={layout} data-theme={theme}>
+        <div
+          className="group/product grid w-60 overflow-hidden rounded-xl border border-home-line bg-white data-[theme=Dark]:border-[#49474e] data-[theme=Dark]:bg-[#25242a] data-[theme=Dark]:text-white data-[theme=Dark]:scheme-dark data-[layout=Compact]:w-42 data-[layout=Featured]:w-84 data-[layout=Horizontal]:w-92 data-[layout=Horizontal]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+          data-layout={layout}
+          data-theme={theme}
+        >
           <div className="relative grid place-items-center bg-[#e9e4e0]">
-            <Image className="block aspect-[16/10] h-auto w-full object-contain group-data-[layout=Compact]/product:aspect-2/1" src={imageSrc} alt="CODESMASH Helmet" width={240} height={240} unoptimized />
-            {showBadge && <span className={`absolute inset-bs-2 inset-s-2 rounded-md px-2 py-0.5 text-[0.75rem] font-bold ${badgeColors[badge]}`} data-badge={badge}>{badge}</span>}
+            <Image
+              className="block aspect-[16/10] h-auto w-full object-contain group-data-[layout=Compact]/product:aspect-2/1"
+              src={imageSrc}
+              alt="CODESMASH Helmet"
+              width={240}
+              height={240}
+              unoptimized
+            />
+            {showBadge && (
+              <span
+                className={`absolute inset-bs-2 inset-s-2 rounded-md px-2 py-0.5 text-[0.75rem] font-bold ${badgeColors[badge]}`}
+                data-badge={badge}
+              >
+                {badge}
+              </span>
+            )}
           </div>
           <div className="grid min-w-0 content-start gap-1.5 p-3">
-            <strong className="group-data-[layout=Featured]/product:text-[1.125rem]">{title}</strong>
+            <strong className="group-data-[layout=Featured]/product:text-[1.125rem]">
+              {title}
+            </strong>
             <span>฿790</span>
-            {showRating && <span aria-label="Rating 4.8 out of 5 stars"><span className="text-[#a36100] group-data-[theme=Dark]/product:text-[#ffca72]" aria-hidden="true">★</span> 4.8</span>}
+            {showRating && (
+              <span aria-label="Rating 4.8 out of 5 stars">
+                <span
+                  className="text-[#a36100] group-data-[theme=Dark]/product:text-[#ffca72]"
+                  aria-hidden="true"
+                >
+                  ★
+                </span>{" "}
+                4.8
+              </span>
+            )}
             {showCart && (
               <button
                 type="button"
@@ -461,28 +791,86 @@ export function ProductPlayground() {
                 {inStock ? "Add to Cart" : "Out of Stock"}
               </button>
             )}
-            <span className={feedback} role="status">{quantity > 0 && `Cart quantity ${quantity}`}</span>
+            <span className={feedback} role="status">
+              {quantity > 0 && `Cart quantity ${quantity}`}
+            </span>
           </div>
         </div>
       }
     >
-      <Choice label="Card Style" value={layout} options={["Normal", "Compact", "Horizontal", "Featured"]} onChange={(value) => change("layout", value)} />
-      <Choice label="Theme" value={theme} options={["Light", "Dark"]} onChange={(value) => change("theme", value)} />
-      <Choice label="Stock Status" value={stock} options={["In Stock", "Out of Stock"]} onChange={(value) => change("stock", value)} />
-      <TextProperty label="Product Name" value={title} onChange={(value) => change("title", value)} />
-      <Toggle label="Show Badge" checked={showBadge} onChange={(value) => change("showBadge", value)} />
-      {showBadge && <Choice label="Badge" value={badge} options={Object.keys(badgeColors)} onChange={(value) => change("badge", value)} />}
-      <Toggle label="Show Rating" checked={showRating} onChange={(value) => change("showRating", value)} />
-      <Toggle label="Show Add to Cart Button" checked={showCart} onChange={(value) => change("showCart", value)} />
+      <Choice
+        label="Card Style"
+        value={layout}
+        options={["Normal", "Compact", "Horizontal", "Featured"]}
+        onChange={(value) => change("layout", value)}
+      />
+      <Choice
+        label="Theme"
+        value={theme}
+        options={["Light", "Dark"]}
+        onChange={(value) => change("theme", value)}
+      />
+      <Choice
+        label="Stock Status"
+        value={stock}
+        options={["In Stock", "Out of Stock"]}
+        onChange={(value) => change("stock", value)}
+      />
+      <TextProperty
+        label="Product Name"
+        value={title}
+        onChange={(value) => change("title", value)}
+      />
+      <Toggle
+        label="Show Badge"
+        checked={showBadge}
+        onChange={(value) => change("showBadge", value)}
+      />
+      {showBadge && (
+        <Choice
+          label="Badge"
+          value={badge}
+          options={Object.keys(badgeColors)}
+          onChange={(value) => change("badge", value)}
+        />
+      )}
+      <Toggle
+        label="Show Rating"
+        checked={showRating}
+        onChange={(value) => change("showRating", value)}
+      />
+      <Toggle
+        label="Show Add to Cart Button"
+        checked={showCart}
+        onChange={(value) => change("showCart", value)}
+      />
     </Playground>
   );
 }
 
-const layoutPresets: Readonly<Record<string, { text: string; details: string; detailsLabel: string }>> = {
-  "Navigation Bar": { text: "Brand", details: "Home · Products · Pricing · About · Contact", detailsLabel: "Show Menu" },
-  "User Profile Card": { text: "Bas Makawat", details: "Senior Product Designer · Bangkok, Thailand", detailsLabel: "Show Role and Location" },
-  "Pricing Card": { text: "Pro Plan", details: "Unlimited Projects · Analytics · Export · AI Feature", detailsLabel: "Show Features" },
-  "Notification List": { text: "Alex commented on your post", details: "2 min ago", detailsLabel: "Show Timestamp" },
+const layoutPresets: Readonly<
+  Record<string, { text: string; details: string; detailsLabel: string }>
+> = {
+  "Navigation Bar": {
+    text: "Brand",
+    details: "Home · Products · Pricing · About · Contact",
+    detailsLabel: "Show Menu",
+  },
+  "User Profile Card": {
+    text: "Bas Makawat",
+    details: "Senior Product Designer · Bangkok, Thailand",
+    detailsLabel: "Show Role and Location",
+  },
+  "Pricing Card": {
+    text: "Pro Plan",
+    details: "Unlimited Projects · Analytics · Export · AI Feature",
+    detailsLabel: "Show Features",
+  },
+  "Notification List": {
+    text: "Alex commented on your post",
+    details: "2 min ago",
+    detailsLabel: "Show Timestamp",
+  },
 };
 
 const layoutClasses: Readonly<Record<string, string>> = {
@@ -493,11 +881,24 @@ const layoutClasses: Readonly<Record<string, string>> = {
 };
 
 const layoutDefaults = {
-  template: "Navigation Bar", text: layoutPresets["Navigation Bar"].text, width: 420,
-  padding: 16, gap: 12, sizing: "Fill Container", showDetails: true,
+  template: "Navigation Bar",
+  text: layoutPresets["Navigation Bar"].text,
+  width: 420,
+  padding: 16,
+  gap: 12,
+  sizing: "Fill Container",
+  showDetails: true,
 };
 
-function LayoutExample({ template, text, showDetails }: { template: string; text: string; showDetails: boolean }) {
+function LayoutExample({
+  template,
+  text,
+  showDetails,
+}: {
+  template: string;
+  text: string;
+  showDetails: boolean;
+}) {
   const details = layoutPresets[template].details;
 
   if (template === "Navigation Bar") {
@@ -506,9 +907,13 @@ function LayoutExample({ template, text, showDetails }: { template: string; text
         <strong>{text}</strong>
         {showDetails && (
           <>
-            <span className="text-home-muted [@container(max-width:22rem)]:hidden">{details}</span>
+            <span className="text-home-muted [@container(max-width:22rem)]:hidden">
+              {details}
+            </span>
             <details className="hidden [@container(max-width:22rem)]:block">
-              <summary className="cursor-pointer text-(color:--accent-deep)">Menu</summary>
+              <summary className="cursor-pointer text-(color:--accent-deep)">
+                Menu
+              </summary>
               <span>{details}</span>
             </details>
           </>
@@ -523,51 +928,121 @@ function LayoutExample({ template, text, showDetails }: { template: string; text
         <strong>{text}</strong>
         <span>$29 / month</span>
         {showDetails && <span>{details}</span>}
-        <span className="rounded-md bg-(color:--accent-wash) px-2 py-1 text-center text-(color:--accent-deep)">Get Started</span>
+        <span className="rounded-md bg-(color:--accent-wash) px-2 py-1 text-center text-(color:--accent-deep)">
+          Get Started
+        </span>
       </>
     );
   }
 
   return (
     <>
-      <span className="grid h-7 flex-[0_0_1.75rem] place-items-center rounded-full bg-[#e8e2ee] font-bold text-[#432b54]" aria-hidden="true">A</span>
-      <div className={`flex min-w-0 flex-1 flex-col gap-1 ${template === "Notification List" ? "[@container(max-width:12rem)]:basis-full" : ""}`}>
+      <span
+        className="grid h-7 flex-[0_0_1.75rem] place-items-center rounded-full bg-[#e8e2ee] font-bold text-[#432b54]"
+        aria-hidden="true"
+      >
+        A
+      </span>
+      <div
+        className={`flex min-w-0 flex-1 flex-col gap-1 ${template === "Notification List" ? "[@container(max-width:12rem)]:basis-full" : ""}`}
+      >
         <strong>{text}</strong>
         {showDetails && <small className="text-home-muted">{details}</small>}
       </div>
-      {template === "Notification List" && <span className="rounded-md bg-(color:--accent-wash) px-1 py-0.5 text-[0.75rem] font-bold text-(color:--accent-deep)">Unread</span>}
+      {template === "Notification List" && (
+        <span className="rounded-md bg-(color:--accent-wash) px-1 py-0.5 text-[0.75rem] font-bold text-(color:--accent-deep)">
+          Unread
+        </span>
+      )}
     </>
   );
 }
 
 export function AutoLayoutPlayground() {
   const { properties, change, reset } = useProperties(layoutDefaults);
-  const { template, text, width, padding, gap, sizing, showDetails } = properties;
+  const { template, text, width, padding, gap, sizing, showDetails } =
+    properties;
   const [previewVersion, setPreviewVersion] = useState(0);
 
   return (
     <Playground
       name="Auto Layout"
-      onReset={() => { reset(); setPreviewVersion((version) => version + 1); }}
+      onReset={() => {
+        reset();
+        setPreviewVersion((version) => version + 1);
+      }}
       preview={
-        <div className="@container rounded-md border border-dashed border-(color:--primary) p-1.5" style={{ width }}>
+        <div
+          className="@container rounded-md border border-dashed border-(color:--primary) p-1.5"
+          style={{ width }}
+        >
           <div
             className={`flex max-w-full rounded-md border border-home-line bg-white leading-[1.4] ${layoutClasses[template]}`}
             data-template={template}
-            style={{ width: sizing === "Hug Contents" ? "fit-content" : "100%", padding, gap }}
+            style={{
+              width: sizing === "Hug Contents" ? "fit-content" : "100%",
+              padding,
+              gap,
+            }}
           >
-            <LayoutExample key={`${template}-${previewVersion}`} template={template} text={text} showDetails={showDetails} />
+            <LayoutExample
+              key={`${template}-${previewVersion}`}
+              template={template}
+              text={text}
+              showDetails={showDetails}
+            />
           </div>
         </div>
       }
     >
-      <Choice stacked label="Example" value={template} options={Object.keys(layoutPresets)} onChange={(value) => { change("template", value); change("text", layoutPresets[value].text); }} />
-      <TextProperty label="Text" value={text} onChange={(value) => change("text", value)} />
-      <Choice stacked label="Width Mode" value={sizing} options={["Fill Container", "Hug Contents"]} onChange={(value) => change("sizing", value)} />
-      <Slider label="Max Frame Width" value={width} min={160} max={640} onChange={(value) => change("width", value)} />
-      <Slider label="Padding" value={padding} min={0} max={32} onChange={(value) => change("padding", value)} />
-      <Slider label="Gap" value={gap} min={0} max={32} onChange={(value) => change("gap", value)} />
-      <Toggle label={layoutPresets[template].detailsLabel} checked={showDetails} onChange={(value) => change("showDetails", value)} />
+      <Choice
+        stacked
+        label="Example"
+        value={template}
+        options={Object.keys(layoutPresets)}
+        onChange={(value) => {
+          change("template", value);
+          change("text", layoutPresets[value].text);
+        }}
+      />
+      <TextProperty
+        label="Text"
+        value={text}
+        onChange={(value) => change("text", value)}
+      />
+      <Choice
+        stacked
+        label="Width Mode"
+        value={sizing}
+        options={["Fill Container", "Hug Contents"]}
+        onChange={(value) => change("sizing", value)}
+      />
+      <Slider
+        label="Max Frame Width"
+        value={width}
+        min={160}
+        max={640}
+        onChange={(value) => change("width", value)}
+      />
+      <Slider
+        label="Padding"
+        value={padding}
+        min={0}
+        max={32}
+        onChange={(value) => change("padding", value)}
+      />
+      <Slider
+        label="Gap"
+        value={gap}
+        min={0}
+        max={32}
+        onChange={(value) => change("gap", value)}
+      />
+      <Toggle
+        label={layoutPresets[template].detailsLabel}
+        checked={showDetails}
+        onChange={(value) => change("showDetails", value)}
+      />
     </Playground>
   );
 }
