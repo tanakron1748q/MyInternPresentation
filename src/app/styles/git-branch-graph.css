@@ -1,4 +1,8 @@
 @media (prefers-reduced-motion: no-preference) {
+  .git-branch-graph [data-in-view]:not([data-paused]) {
+    --git-branch-play-state: running;
+  }
+
   .git-branch-graph [data-playing] .git-branch-graph__line {
     stroke-dasharray: 1;
     animation-name: git-branch-draw;
@@ -12,14 +16,108 @@
     animation-timing-function: ease-out;
     animation-fill-mode: both;
   }
+
+  .git-branch-graph [data-playing] .git-branch-graph__flow {
+    --git-branch-flow-length: 35px;
+    --git-branch-flow-gap: 100px;
+
+    stroke-dasharray: var(--git-branch-flow-length) var(--git-branch-flow-gap);
+    animation:
+      git-branch-flow 2000ms linear infinite,
+      git-branch-flow-in 400ms ease-in-out forwards;
+  }
+
+  .git-branch-graph [data-playing] .git-branch-graph__line-glow {
+    stroke: color-mix(in srgb, var(--branch-color) 78%, white);
+    filter: blur(1.6px);
+    animation: git-branch-line-glow 3.2s ease-in-out infinite;
+  }
+
+  .git-branch-graph [data-playing] .git-branch-graph__halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: git-branch-halo 3.2s ease-in-out infinite;
+  }
+
+  .git-branch-graph
+    [data-playing]
+    :is(
+      .git-branch-graph__line,
+      .git-branch-graph__commit,
+      .git-branch-graph__flow,
+      .git-branch-graph__line-glow,
+      .git-branch-graph__halo
+    ) {
+    animation-play-state: var(--git-branch-play-state, paused);
+  }
+
+  @media (max-width: 48rem) {
+    .git-branch-graph [data-playing] .git-branch-graph__flow {
+      --git-branch-flow-gap: 48px;
+    }
+  }
 }
 
 @keyframes git-branch-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes git-branch-appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes git-branch-flow {
+  from {
+    stroke-dashoffset: 0px;
+  }
+  to {
+    stroke-dashoffset: calc(
+      -1 * (var(--git-branch-flow-length) + var(--git-branch-flow-gap))
+    );
+  }
+}
+
+@keyframes git-branch-flow-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes git-branch-line-glow {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes git-branch-halo {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  20% {
+    opacity: 0.42;
+    transform: scale(1.55);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: scale(2.45);
+  }
 }

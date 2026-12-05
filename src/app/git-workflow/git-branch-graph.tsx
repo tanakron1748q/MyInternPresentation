@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const branches = {
   main: {
     name: "main",
-    colors: "[--branch-color:#25647f] [--branch-tint:#d7edf9]",
+    colors:
+      "[--branch-color:#306F8E] [--branch-highlight:#9ED6E9] [--branch-tint:#C5E6F1]",
   },
   develop: {
     name: "develop",
-    colors: "[--branch-color:#6747a5] [--branch-tint:#ebe2fb]",
+    colors:
+      "[--branch-color:#8058C2] [--branch-highlight:#D2B9FF] [--branch-tint:#E3D7F7]",
   },
   feature: {
     name: "Branch Feature",
-    colors: "[--branch-color:#187355] [--branch-tint:#d5f0e2]",
+    colors:
+      "[--branch-color:#1E795D] [--branch-highlight:#91E8C9] [--branch-tint:#C1EBD8]",
   },
 };
 
@@ -97,29 +100,51 @@ const segments = [
 const commits = [
   { branch: "main", time: 0, delay: 0 },
   { branch: "develop", time: 0, delay: 0 },
-  { branch: "develop", time: 1, delay: 320, label: "แยก Branch" },
+  { branch: "develop", time: 1, delay: 320, label: "Create Branch" },
   { branch: "feature", time: 2, delay: 900 },
   { branch: "feature", time: 3, delay: 1220, label: "Branch Feature" },
   { branch: "feature", time: 4, delay: 1540 },
-  { branch: "develop", time: 5, delay: 2240, label: "รวม Pull Request" },
+  { branch: "develop", time: 5, delay: 2240, label: "Merge Pull Request" },
   { branch: "develop", time: 6, delay: 2510 },
   { branch: "main", time: 7, delay: 3250, label: "Production Branch" },
 ] as const;
 
 function BranchDiagram({ layout }: { layout: GraphLayout }) {
+  const haloFilter = useId();
   const { direction, lanes, times, viewBox } = layout;
   const vertical = direction === "vertical";
   const finalTime = times.length - 1;
   const guideEnd = times[finalTime] + 22;
   const coordinate = (time: number, lane: number) =>
     vertical ? [lane, time] : [time, lane];
+  const paths = segments.map((segment) => {
+    const { from, to, start, end } = segment;
+    const midpoint = (times[start] + times[end]) / 2;
+    const origin = coordinate(times[start], lanes[from]).join(" ");
+    const destination = coordinate(times[end], lanes[to]).join(" ");
+    const firstControl = coordinate(midpoint, lanes[from]).join(" ");
+    const secondControl = coordinate(midpoint, lanes[to]).join(" ");
+
+    return {
+      ...segment,
+      origin,
+      curve: `C ${firstControl} ${secondControl} ${destination}`,
+      flowBranch: to === "feature" ? to : from,
+    };
+  });
 
   return (
     <svg
-      className={`h-auto w-full ${vertical ? "mx-auto hidden max-w-84 portfolio-mobile:block" : "block portfolio-mobile:hidden"}`}
+      className={`h-auto w-full overflow-visible ${vertical ? "mx-auto hidden max-w-84 portfolio-mobile:block" : "block portfolio-mobile:hidden"}`}
       viewBox={viewBox}
       aria-hidden="true"
     >
+      <defs>
+        <filter id={haloFilter} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation={1.4} />
+        </filter>
+      </defs>
+
       {Object.entries(lanes).map(([branch, lane]) => (
         <path
           key={branch}
@@ -131,30 +156,52 @@ function BranchDiagram({ layout }: { layout: GraphLayout }) {
         />
       ))}
 
-      {segments.map(({ from, to, start, end, delay, duration }) => {
-        const midpoint = (times[start] + times[end]) / 2;
-        const origin = coordinate(times[start], lanes[from]).join(" ");
-        const destination = coordinate(times[end], lanes[to]).join(" ");
-        const firstControl = coordinate(midpoint, lanes[from]).join(" ");
-        const secondControl = coordinate(midpoint, lanes[to]).join(" ");
+      {paths.map(({ from, start, end, origin, curve, delay, duration }) => (
+        <path
+          key={`${from}-${start}-${end}`}
+          className={`git-branch-graph__line fill-none stroke-(--branch-color) ${branches[from].colors}`}
+          strokeWidth={4}
+          strokeLinecap="round"
+          d={`M ${origin} ${curve}`}
+          pathLength={1}
+          style={{
+            animationDelay: `${delay}ms`,
+            animationDuration: `${duration}ms`,
+          }}
+        />
+      ))}
+
+      {Object.entries(branches).map(([branch, { colors }]) => {
+        const route = paths.filter(({ flowBranch }) => flowBranch === branch);
+        const [first] = route;
+        const startTime = Math.max(
+          ...route.map(({ delay, duration }) => delay + duration),
+        );
+        const d = `M ${first.origin} ${route.map(({ curve }) => curve).join(" ")}`;
 
         return (
-          <path
-            key={`${from}-${start}-${end}`}
-            className={`git-branch-graph__line fill-none stroke-(--branch-color) ${branches[from].colors}`}
-            strokeWidth={3}
+          <g
+            key={branch}
+            className={`pointer-events-none fill-none ${colors}`}
             strokeLinecap="round"
-            d={`M ${origin} C ${firstControl} ${secondControl} ${destination}`}
-            pathLength={1}
-            style={{
-              animationDelay: `${delay}ms`,
-              animationDuration: `${duration}ms`,
-            }}
-          />
+          >
+            <path
+              className="git-branch-graph__line-glow opacity-0"
+              strokeWidth={6}
+              d={d}
+              style={{ animationDelay: `${startTime}ms` }}
+            />
+            <path
+              className="git-branch-graph__flow stroke-(--branch-highlight) opacity-0"
+              strokeWidth={4.5}
+              d={d}
+              style={{ animationDelay: `${startTime}ms, ${startTime}ms` }}
+            />
+          </g>
         );
       })}
 
-      {commits.map((commit) => {
+      {commits.map((commit, index) => {
         const { branch, time, delay } = commit;
         const [x, y] = coordinate(times[time], lanes[branch]);
         const labelAtRightEdge = !vertical && time === finalTime;
@@ -162,11 +209,20 @@ function BranchDiagram({ layout }: { layout: GraphLayout }) {
         return (
           <g
             key={`${branch}-${time}`}
-            className="git-branch-graph__commit"
+            className={`git-branch-graph__commit ${branches[branch].colors}`}
             style={{ animationDelay: `${delay}ms` }}
           >
             <circle
-              className={`fill-(--branch-tint) stroke-(--branch-color) ${branches[branch].colors}`}
+              className="git-branch-graph__halo fill-none stroke-(--branch-color) opacity-0"
+              cx={x}
+              cy={y}
+              r={7}
+              strokeWidth={2.5}
+              filter={`url(#${haloFilter})`}
+              style={{ animationDelay: `${delay + 180 + index * 90}ms` }}
+            />
+            <circle
+              className="fill-(--branch-tint) stroke-(--branch-color)"
               strokeWidth={2.5}
               cx={x}
               cy={y}
@@ -193,19 +249,26 @@ function BranchDiagram({ layout }: { layout: GraphLayout }) {
 
 export function GitBranchGraph() {
   const diagram = useRef<HTMLDivElement>(null);
-  const userPlayed = useRef(false);
+  const hasStarted = useRef(false);
   const [playback, setPlayback] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const target = diagram.current;
-    if (!target || !("IntersectionObserver" in window)) return;
+    if (!target) return;
+    if (!("IntersectionObserver" in window)) {
+      target.setAttribute("data-in-view", "");
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-
-        observer.disconnect();
-        if (!userPlayed.current) setPlayback(1);
+        const inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+        target.toggleAttribute("data-in-view", inView);
+        if (inView && !hasStarted.current) {
+          hasStarted.current = true;
+          setPlayback(1);
+        }
       },
       { threshold: 0.25 },
     );
@@ -219,15 +282,18 @@ export function GitBranchGraph() {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h4>เส้นทางของฟีเจอร์ใน Gitflow</h4>
         <button
-          className="min-h-11 cursor-pointer rounded-portfolio-control border border-home-line bg-white px-3 text-portfolio-small text-(--accent) [font-family:inherit] [line-height:inherit] hover:bg-(--accent-wash) hover:text-(--accent-deep) motion-reduce:hidden"
+          className="min-h-10  cursor-pointer rounded-portfolio-control border border-home-line bg-white px-3 text-portfolio-small text-(--accent) [font-family:inherit] [line-height:inherit] hover:bg-(--accent-wash) hover:text-(--accent-deep) motion-reduce:hidden"
           type="button"
           aria-label="เล่นแอนิเมชัน Gitflow อีกครั้ง"
           onClick={() => {
-            userPlayed.current = true;
+            hasStarted.current = true;
+            setPaused(false);
             setPlayback((current) => current + 1);
           }}
         >
-          <span aria-hidden="true">↻</span> เล่นอีกครั้ง
+          <span aria-hidden="true" className="font-bold">
+            ↻
+          </span>
         </button>
       </div>
 
@@ -238,19 +304,39 @@ export function GitBranchGraph() {
         {Object.values(branches).map(({ name, colors }) => (
           <li
             key={name}
-            className={`rounded-sm border border-(--branch-color) bg-(--branch-tint) px-2.5 text-(--branch-color) ${colors}`}
+            className={`rounded-sm border border-(--branch-color) bg-(--branch-tint) px-2.5 text-[color-mix(in_srgb,var(--branch-color)_82%,black)] ${colors}`}
           >
             <code>{name}</code>
           </li>
         ))}
       </ul>
 
-      <div ref={diagram}>
+      <div
+        ref={diagram}
+        className="relative"
+        data-paused={paused ? "" : undefined}
+      >
         <div key={playback} data-playing={playback > 0 ? "" : undefined}>
           {layouts.map((layout) => (
             <BranchDiagram key={layout.direction} layout={layout} />
           ))}
         </div>
+        <button
+          type="button"
+          className="absolute inset-e-0 inset-be-0 grid size-11 cursor-pointer place-items-center rounded-portfolio-control border-0 bg-transparent text-home-muted hover:bg-neutral-100 motion-reduce:hidden"
+          aria-label="หยุดแอนิเมชัน Gitflow ชั่วคราว"
+          aria-pressed={paused}
+          title={paused ? "เล่นแอนิเมชันต่อ" : "หยุดแอนิเมชันชั่วคราว"}
+          onClick={() => setPaused((current) => !current)}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            className="size-4 fill-current"
+            aria-hidden="true"
+          >
+            <path d={paused ? "M5 3v10l8-5z" : "M4 3h3v10H4zm5 0h3v10H9z"} />
+          </svg>
+        </button>
       </div>
     </figure>
   );
