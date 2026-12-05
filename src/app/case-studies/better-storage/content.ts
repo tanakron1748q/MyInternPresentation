@@ -24,7 +24,7 @@ export const betterStorage = {
     {
       id: "prototype",
       title: "ทำต้นแบบใน Figma และปรับตาม Feedback",
-      description: "ผมใช้ Codex ผ่าน Figma MCP ช่วยร่าง UI Prototype ให้เห็นเส้นทางใช้งาน จากนั้นปรับทีละหน้าตาม Feedback และสร้าง Component เพิ่มเมื่อหน้าจอต้องใช้ซ้ำ",
+      description: "ช่วงแรกผมใช้ Codex เชื่อมกับ Figma ผ่าน MCP เพื่อช่วยร่างต้นแบบ UI และวางเส้นทางการใช้งาน หลังจากได้ร่างแรก ผมทำงานออกแบบที่เหลือใน Figma ด้วยตัวเองทั้งหมด ทั้งปรับหน้าจอทีละหน้าตามฟีดแบ็กของผู้ใช้และสร้าง Component สำหรับส่วนที่ใช้ซ้ำ",
     },
     {
       id: "design-handoff",
