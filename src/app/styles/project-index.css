@@ -1,0 +1,38 @@
+.project-index-list {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.project-index-list::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-index-list {
+    scroll-behavior: smooth;
+  }
+
+  .project-index-list a {
+    transition:
+      border-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+}
+
+@media (any-pointer: fine) {
+  .project-index-list,
+  .project-index-list a {
+    cursor: grab;
+    user-select: none;
+  }
+}
+
+.project-index-list[data-dragging] {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+.project-index-list[data-dragging],
+.project-index-list[data-dragging] a {
+  cursor: grabbing;
+}
