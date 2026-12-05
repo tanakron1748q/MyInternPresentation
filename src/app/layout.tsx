@@ -8,6 +8,13 @@ export const metadata: Metadata = {
     template: "%s | บันทึกการฝึกงาน",
   },
   description: "พอร์ตสรุปงานฝึกงานและกรณีศึกษาเว็บไซต์องค์กร",
+  icons: {
+    icon: {
+      url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicons/codesmash-helmet.png`,
+      type: "image/png",
+      sizes: "64x64",
+    },
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
