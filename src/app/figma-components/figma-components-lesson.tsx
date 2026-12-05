@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import { projectClasses } from "@/components/project-classes";
+import {
+  AutoLayoutPlayground,
+  ButtonPlayground,
+  InputPlayground,
+  ProductPlayground,
+} from "./component-playgrounds";
 
 const title = "บทเรียน Nested Component บน Figma";
 const intro = "โจทย์ฝึกสี่แบบพาจากการทำปุ่มและช่องกรอกที่ใช้ซ้ำได้ ไปสู่การประกอบ Product Card และจัดหน้าจอด้วย Auto Layout";
@@ -66,6 +72,7 @@ export function FigmaComponentsLesson() {
           ใช้ Variants เลือกประเภท ขนาด และสถานะของปุ่ม เช่น Primary ขนาด Medium ในสถานะ Loading ใช้ Text Property แก้ข้อความ ใช้ Boolean Property เปิดหรือปิดไอคอนซ้ายและขวา แล้วใช้ Instance Swap เลือกไอคอนที่เหมาะกับแต่ละปุ่ม
         </p>
         <ExerciseFigure exercise={button} />
+        <ButtonPlayground />
       </section>
 
       <section id={input.id} className={projectClasses.section} aria-labelledby="input-title" tabIndex={-1}>
@@ -74,6 +81,7 @@ export function FigmaComponentsLesson() {
           ซ้อน Label, Helper Text และ Error Message ไว้ใน Input Field แล้วเปิดให้แสดงหรือซ่อนแต่ละส่วนด้วย Boolean Property ช่องปกติอาจแสดงคำแนะนำ ส่วนช่องที่กรอกผิดใช้ Variant สถานะ Error และเปิดข้อความแจ้งข้อผิดพลาด
         </p>
         <ExerciseFigure exercise={input} />
+        <InputPlayground />
       </section>
 
       <section id={product.id} className={projectClasses.section} aria-labelledby="product-title" tabIndex={-1}>
@@ -82,14 +90,15 @@ export function FigmaComponentsLesson() {
           ให้ Product Card เป็น Component หลัก แล้วนำ Badge, Rating และปุ่ม Add to Cart มาใส่เป็น instance ย่อย แต่ละชิ้นแก้ที่ Component ต้นทางได้ และนำไปประกอบการ์ดสินค้าแบบอื่นต่อได้
         </p>
         <ExerciseFigure exercise={product} />
+        <ProductPlayground />
         <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Variants</h4>
-            <p>เลือกเลย์เอาต์ Normal, Compact, Horizontal หรือ Featured รวมถึงสถานะของการ์ดและธีม Light หรือ Dark</p>
+            <p>เลือกเลย์เอาต์ Normal, Compact, Horizontal หรือ Featured สลับสถานะ Default, Hover, Selected และ Disabled แล้วลองทั้งธีม Light และ Dark รวมถึงตัวอย่าง Skeleton Loading, Empty Product และ Out of Stock</p>
           </div>
           <div>
             <h4>Component Properties</h4>
-            <p>เปิดให้แก้ชื่อสินค้าและเปิดหรือปิด Badge, Rating และปุ่ม Add to Cart จาก instance ของการ์ด</p>
+            <p>แก้ชื่อ ราคา ราคาก่อนลด เปอร์เซ็นต์ส่วนลด คะแนน และจำนวนรีวิว จากนั้นลองซ่อนองค์ประกอบทีละส่วน หรือสลับรูปสินค้าระหว่างแนวตั้ง 4:5 กับแนวนอน 16:9</p>
           </div>
           <div>
             <h4>Instance Swap</h4>
@@ -101,25 +110,26 @@ export function FigmaComponentsLesson() {
       <section id={layout.id} className={projectClasses.section} aria-labelledby="layout-title" tabIndex={-1}>
         <h3 id="layout-title" className={projectClasses.sectionTitle}>{layout.title}</h3>
         <p className={projectClasses.sectionIntro}>
-          ใช้ Hug contents ให้กรอบปรับตามเนื้อหา ใช้ Fill container ให้ลูกใช้พื้นที่ที่เหลือ แล้วใช้ Padding และ Gap คุมระยะ เมื่อย่อเฟรมหรือเพิ่มข้อความ Auto Layout จะคำนวณตำแหน่งของชิ้นส่วนใหม่ตามค่าที่ตั้งไว้
+          ลองสลับ Hug Contents, Fill Container และ Fixed Width แล้วปรับความกว้างเฟรม ข้อความ Padding และ Gap เพื่อดูว่าองค์ประกอบจัดวางใหม่อย่างไร
         </p>
         <ExerciseFigure exercise={layout} />
+        <AutoLayoutPlayground />
         <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Navigation Bar</h4>
-            <p>ใช้ Auto Layout แนวนอนและ Space between กระจายโลโก้กับกลุ่มเมนู จัดให้ตัวอย่างบนมือถือแสดงปุ่มเมนูแทนรายการลิงก์เต็ม</p>
+            <p>ใช้ Space Between จัดระยะระหว่างโลโก้ เมนู และช่องค้นหา เฟรมเดสก์ท็อปแสดงเมนูครบตั้งแต่ 1,200 พิกเซล แท็บเล็ตลดจำนวนรายการตั้งแต่ 768 พิกเซล และมือถือเปิดเมนูผ่านปุ่ม Hamburger</p>
           </div>
           <div>
             <h4>User Profile Card</h4>
-            <p>ให้การ์ดสูงตามชื่อและตำแหน่งที่ยาวขึ้น ใช้ Auto Layout ซ้อนเพื่อรักษาระยะเมื่อซ่อน Location หรือปุ่ม Message</p>
+            <p>ลองเปลี่ยนรูปโปรไฟล์ เพิ่มความยาวชื่อหรือตำแหน่ง ซ่อน Location หรือปุ่ม Message และเปิด Tags เพื่อดูการขึ้นบรรทัดเมื่อพื้นที่แคบลง</p>
           </div>
           <div>
             <h4>Pricing Card</h4>
-            <p>เรียงราคา รายการฟีเจอร์ และปุ่มในแนวตั้ง ให้พื้นที่รายการขยายตามจำนวนฟีเจอร์และเก็บปุ่มไว้ท้ายการ์ด</p>
+            <p>ปรับราคาและจำนวนฟีเจอร์ได้ 2–10 ข้อ เปิด Compare Plans เพื่อดูการ์ดสูงเท่ากันและปุ่มอยู่ท้ายการ์ดแม้เนื้อหายาวต่างกัน</p>
           </div>
           <div>
             <h4>Notification List</h4>
-            <p>ให้ข้อความใช้พื้นที่ที่เหลือและขึ้นบรรทัดใหม่ได้ วาง Avatar และ Badge ในแถวย่อยเพื่อให้ตำแหน่งสม่ำเสมอทั้งสถานะอ่านแล้วและยังไม่ได้อ่าน</p>
+            <p>แก้ข้อความและเวลาในแถวแรก ลองซ่อน Avatar หรือ Badge และสลับ Online กับ Read / Unread เพื่อดูว่ารายการจัดวางใหม่อย่างไร</p>
           </div>
         </div>
       </section>

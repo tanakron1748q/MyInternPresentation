@@ -19,7 +19,7 @@ html:has(.portfolio-home) {
 }
 
 .project-disclosure-summary:hover,
-.project-disclosures details[open] > .project-disclosure-summary {
+.project-disclosure[open] > .project-disclosure-summary {
   background: var(--home-wash);
 }
 
@@ -31,7 +31,7 @@ html:has(.portfolio-home) {
   transform: translateY(-25%) rotate(45deg);
 }
 
-.project-disclosures details[open] > .project-disclosure-summary .project-disclosure-chevron {
+.project-disclosure[open] > .project-disclosure-summary .project-disclosure-chevron {
   transform: translateY(25%) rotate(225deg);
 }
 
@@ -54,7 +54,7 @@ html:has(.portfolio-home) {
   }
 
   @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
-    .project-disclosures details::details-content {
+    .project-disclosure::details-content {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: 0fr;
@@ -63,7 +63,7 @@ html:has(.portfolio-home) {
         content-visibility 280ms allow-discrete;
     }
 
-    .project-disclosures details[open]::details-content {
+    .project-disclosure[open]::details-content {
       grid-template-rows: 1fr;
     }
 
@@ -72,7 +72,7 @@ html:has(.portfolio-home) {
       overflow: clip;
     }
 
-    .project-disclosures details:not([open]) > .project-disclosure-body {
+    .project-disclosure:not([open]) > .project-disclosure-body {
       interactivity: inert;
     }
   }
