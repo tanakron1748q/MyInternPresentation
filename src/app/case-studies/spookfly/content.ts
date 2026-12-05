@@ -106,6 +106,7 @@ export const spookfly = {
       items: [
         { name: "GPT 5.6 Luna", icon: "chatgpt", details: "Codex" },
         { name: "GPT 5.6 Sol", icon: "chatgpt", details: "Codex" },
+        { name: "Ask Matt", icon: "chatgpt", details: "Skill" },
       ],
     },
   ] satisfies TechnologyGroup[],
