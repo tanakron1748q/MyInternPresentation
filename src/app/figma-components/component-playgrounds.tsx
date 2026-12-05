@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -32,8 +33,10 @@ const disabledControl =
   "disabled:cursor-not-allowed disabled:border-[#d7d5d5] disabled:bg-[#e7e5e5] disabled:text-[#575353]";
 const simulatedFocus = "outline-3 outline-offset-2 outline-(color:--primary)";
 const feedback = "text-[0.8125rem] empty:absolute";
-const buttonMotion =
-  "motion-safe:transition-[scale,background-color,box-shadow] motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
+const buttonPress =
+  "motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
+const buttonMotion = `${buttonPress} motion-safe:transition-[scale,background-color,box-shadow]`;
+const previewTransition = "motion-safe:duration-[220ms] motion-safe:ease-(--motion-ease)";
 const playgroundPanel = [
   "grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border bg-white text-[0.875rem] wrap-anywhere",
   propertyBorder,
@@ -44,8 +47,9 @@ const playgroundPanel = [
 ].join(" ");
 
 const demoButton = [
-  buttonMotion,
-  "inline-flex min-h-10.5 max-w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 font-bold leading-[1.4]",
+  buttonPress,
+  "motion-safe:transition-[scale,width,min-height,padding,background-color,border-color,color,box-shadow,font-size]",
+  "inline-flex w-max min-h-10.5 max-w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 font-bold leading-[1.4]",
   "[--button-color:var(--primary)] [--button-ink:white] [--button-tint:0%]",
   "bg-[color-mix(in_srgb,var(--button-color),#281912_var(--button-tint))] text-(color:--button-ink)",
   "data-[full-width=true]:w-full",
@@ -75,14 +79,39 @@ function useProperties<T extends object>(defaults: T) {
 function Playground({
   name,
   preview,
+  previewChange,
   children,
   onReset,
 }: {
   name: string;
   preview: ReactNode;
+  previewChange: string;
   children: ReactNode;
   onReset: () => void;
 }) {
+  const canvas = useRef<HTMLDivElement>(null);
+  const lastPreviewChange = useRef(previewChange);
+  const changeAnimation = useRef<Animation | null>(null);
+
+  useLayoutEffect(() => {
+    if (lastPreviewChange.current === previewChange) return;
+    lastPreviewChange.current = previewChange;
+
+    const surface = canvas.current?.firstElementChild;
+    if (
+      !surface?.getClientRects().length ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      changeAnimation.current?.playState === "running"
+    ) return;
+
+    changeAnimation.current = surface.animate(
+      [{ opacity: 0.72, translate: "0 3px" }, { opacity: 1, translate: "0 0" }],
+      { duration: 220, easing: getComputedStyle(surface).getPropertyValue("--motion-ease").trim() },
+    );
+  }, [previewChange]);
+
+  useEffect(() => () => changeAnimation.current?.cancel(), []);
+
   return (
     <ProjectDisclosureItem
       title={`ลองปรับ ${name}`}
@@ -95,9 +124,10 @@ function Playground({
         className={playgroundPanel}
       >
         <div
+          ref={canvas}
           aria-label={`${name} preview`}
           role="group"
-          className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control)"
+          className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 motion-safe:[interpolate-size:allow-keywords] [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control)"
         >
           {preview}
         </div>
@@ -493,12 +523,13 @@ export function ButtonPlayground() {
   return (
     <Playground
       name="Button"
+      previewChange={JSON.stringify([properties, presses])}
       onReset={() => {
         reset();
         setPresses(0);
       }}
       preview={
-        <div className="grid w-80 justify-items-center gap-2">
+        <div className="grid w-80 grid-cols-[minmax(0,1fr)] justify-items-center gap-2">
           <button
             type="button"
             className={demoButton}
@@ -519,7 +550,7 @@ export function ButtonPlayground() {
             ) : (
               leading && <span aria-hidden="true">{icons[leadingIcon]}</span>
             )}
-            <span>{label}</span>
+            <span className="min-w-0">{label}</span>
             {trailing && <span aria-hidden="true">{icons[trailingIcon]}</span>}
           </button>
           <span className={feedback} role="status">
@@ -665,6 +696,7 @@ export function InputPlayground() {
   return (
     <Playground
       name="Input Field"
+      previewChange={JSON.stringify([variant, state, showLabel, showHelper, showError])}
       onReset={reset}
       preview={
         <div className="grid w-80 gap-1.5">
@@ -674,7 +706,7 @@ export function InputPlayground() {
             </label>
           )}
           <input
-            className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} border-[#a5a1a0] bg-white aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052]`}
+            className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} ${previewTransition} border-[#a5a1a0] bg-white aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052] motion-safe:transition-[background-color,border-color,color,outline-color]`}
             data-state={state}
             id={fieldId}
             type={field.type}
@@ -769,13 +801,14 @@ export function ProductPlayground() {
   return (
     <Playground
       name="Product Card"
+      previewChange={JSON.stringify([properties, quantity])}
       onReset={() => {
         reset();
         setQuantity(0);
       }}
       preview={
         <div
-          className="group/product grid w-60 overflow-hidden rounded-xl border border-home-line bg-white data-[theme=Dark]:border-[#49474e] data-[theme=Dark]:bg-[#25242a] data-[theme=Dark]:text-white data-[theme=Dark]:scheme-dark data-[layout=Compact]:w-42 data-[layout=Featured]:w-84 data-[layout=Horizontal]:w-92 data-[layout=Horizontal]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+          className={`${previewTransition} group/product grid w-60 overflow-hidden rounded-xl border border-home-line bg-white data-[theme=Dark]:border-[#49474e] data-[theme=Dark]:bg-[#25242a] data-[theme=Dark]:text-white data-[theme=Dark]:scheme-dark data-[layout=Compact]:w-42 data-[layout=Featured]:w-84 data-[layout=Horizontal]:w-92 data-[layout=Horizontal]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] motion-safe:transition-[width,background-color,border-color,color]`}
           data-layout={layout}
           data-theme={theme}
         >
@@ -998,17 +1031,18 @@ export function AutoLayoutPlayground() {
   return (
     <Playground
       name="Auto Layout"
+      previewChange={JSON.stringify([template, text, sizing, showDetails, previewVersion])}
       onReset={() => {
         reset();
         setPreviewVersion((version) => version + 1);
       }}
       preview={
         <div
-          className="@container rounded-md border border-dashed border-(color:--primary) p-1.5"
+          className={`${previewTransition} @container rounded-md border border-dashed border-(color:--primary) p-1.5 motion-safe:transition-[width]`}
           style={{ width }}
         >
           <div
-            className={`flex max-w-full rounded-md border border-home-line bg-white leading-[1.4] ${layoutClasses[template]}`}
+            className={`${previewTransition} flex max-w-full rounded-md border border-home-line bg-white leading-[1.4] motion-safe:transition-[width,padding,gap] ${layoutClasses[template]}`}
             data-template={template}
             style={{
               width: sizing === "Hug Contents" ? "fit-content" : "100%",
