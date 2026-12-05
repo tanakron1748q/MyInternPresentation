@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./project-page.module.css";
+import { projectClasses } from "./project-classes";
 
 type PortfolioContextSectionProps = {
   id: string;
@@ -12,10 +12,10 @@ export function PortfolioContextSection({ id, title, intro, children }: Portfoli
   const headingId = `${id}-title`;
 
   return (
-    <section id={id} className={`${styles.project} ${styles.contextSection}`} aria-labelledby={headingId} tabIndex={-1}>
-      <header className={styles.contextHeading}>
-        <h2 id={headingId} className={styles.heroTitle}>{title}</h2>
-        <p className={styles.sectionIntro}>{intro}</p>
+    <section id={id} className="scroll-mbs-4 border-bs border-home-line" aria-labelledby={headingId} tabIndex={-1}>
+      <header className="pbs-[clamp(2.5rem,5vw,4rem)] pbe-[clamp(1.25rem,3vw,2rem)]">
+        <h2 id={headingId} className={projectClasses.heroTitle}>{title}</h2>
+        <p className={projectClasses.sectionIntro}>{intro}</p>
       </header>
       {children}
     </section>

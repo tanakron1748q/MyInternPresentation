@@ -1,7 +1,7 @@
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
-import page from "@/components/project-page.module.css";
+import { projectClasses } from "@/components/project-classes";
 import { squest } from "./content";
 import styles from "./squest.module.css";
 
@@ -14,7 +14,7 @@ const exampleChoices = [
 
 function QuizPreview() {
   return (
-    <figure className={page.heroFigure}>
+    <figure className={projectClasses.heroFigure}>
       <div className={styles.preview}>
         <div className={styles.round}>
           <span className={styles.question}>ดาวเคราะห์ดวงใดอยู่ใกล้ดวงอาทิตย์ที่สุด?</span>
@@ -38,27 +38,27 @@ function QuizPreview() {
 
 export function SquestProject() {
   return (
-    <article id="squest" className={page.project} aria-labelledby="squest-title">
-      <div className={page.hero} data-project-intro>
+    <article id="squest" className={projectClasses.project} aria-labelledby="squest-title">
+      <div className={projectClasses.hero} data-project-intro>
         <div>
-          <h2 id="squest-title" className={page.heroTitle}>{squest.title}</h2>
-          <p className={page.subtitle}>{squest.subtitle}</p>
-          <div className={`${page.intro} ${styles.story}`}>
+          <h2 id="squest-title" className={projectClasses.heroTitle}>{squest.title}</h2>
+          <p className={projectClasses.subtitle}>{squest.subtitle}</p>
+          <div className={`${projectClasses.intro} ${styles.story}`}>
             <p>{squest.context}</p>
             <p>{squest.role}</p>
           </div>
-          <a className={page.heroLink} href="#squest-gameplay">
+          <a className={projectClasses.heroLink} href="#squest-gameplay">
             ดูวิธีเล่น <span aria-hidden="true">↓</span>
           </a>
         </div>
         <QuizPreview />
       </div>
 
-      <section id="squest-gameplay" className={page.section} aria-labelledby="squest-gameplay-title">
-        <h3 id="squest-gameplay-title" className={page.sectionTitle}>เกมนี้เล่นอย่างไร?</h3>
-        <ol className={page.flow} role="list">
+      <section id="squest-gameplay" className={projectClasses.section} aria-labelledby="squest-gameplay-title">
+        <h3 id="squest-gameplay-title" className={projectClasses.sectionTitle}>เกมนี้เล่นอย่างไร?</h3>
+        <ol className={projectClasses.flow} role="list">
           {squest.rules.map(({ title, description }) => (
-            <li key={title}>
+            <li key={title} className={projectClasses.flowItem}>
               <h4>{title}</h4>
               <p>{description}</p>
             </li>
@@ -66,12 +66,12 @@ export function SquestProject() {
         </ol>
       </section>
 
-      <section id="squest-development" className={page.section} aria-labelledby="squest-development-title">
-        <h3 id="squest-development-title" className={page.sectionTitle}>ขั้นตอนการพัฒนา Squest Game</h3>
+      <section id="squest-development" className={projectClasses.section} aria-labelledby="squest-development-title">
+        <h3 id="squest-development-title" className={projectClasses.sectionTitle}>ขั้นตอนการพัฒนา Squest Game</h3>
         <ProjectDisclosures ordered items={squest.developmentSteps.map(({ id, title, description }) => ({
           id,
           title,
-          content: <p className={page.developmentDescription}>{description}</p>,
+          content: <p className={projectClasses.developmentDescription}>{description}</p>,
         }))} />
       </section>
 
@@ -80,7 +80,7 @@ export function SquestProject() {
         title,
         heading,
         content: (
-          <div className={page.problemWriteup}>
+          <div className={projectClasses.problemWriteup}>
             <section>
               <h4>ปัญหา</h4>
               <p>{problem}</p>

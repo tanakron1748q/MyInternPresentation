@@ -40,7 +40,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
 
   return (
     <main className={styles.page}>
-      <article className={`container ${styles.article}`}>
+      <article className={`site-container ${styles.article}`}>
         <Link className={styles.returnLink} href={contentsHref}>
           <span aria-hidden="true">←</span> กลับไปที่ปัญหาทั้งหมด
         </Link>

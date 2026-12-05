@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "./dog-mascot.module.css";
 
 const cell = 264;
 const pounceDuration = 300;
@@ -444,10 +443,15 @@ export function DogMascot() {
   }, []);
 
   return (
-    <button ref={buttonRef} className={styles.dog} type="button" aria-label="ลูบน้องหมา">
+    <button
+      ref={buttonRef}
+      className="fixed z-2 inset-[0_auto_auto_0] size-0 p-0 rounded-[0.625rem] border-0 bg-transparent cursor-grab touch-none select-none data-[pose=hang]:cursor-grabbing data-[pose=pounce]:pointer-events-none data-following-mouse:pointer-events-none print:hidden"
+      type="button"
+      aria-label="ลูบน้องหมา"
+    >
       <span
         ref={spriteRef}
-        className={styles.sprite}
+        className="pointer-events-none absolute block bg-no-repeat"
         aria-hidden="true"
       />
     </button>

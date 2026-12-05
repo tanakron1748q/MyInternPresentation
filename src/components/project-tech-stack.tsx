@@ -1,5 +1,5 @@
 import Image from "next/image";
-import styles from "./project-page.module.css";
+import { projectClasses } from "./project-classes";
 
 type TechGroup = {
   title: string;
@@ -20,16 +20,16 @@ export function ProjectTechStack({
   const titleId = `${id}-title`;
 
   return (
-    <section id={id} className={styles.section} aria-labelledby={titleId}>
-      <Heading id={titleId} className={styles.sectionTitle}>Tech Stack และเครื่องมือที่ใช้</Heading>
-      <div className={styles.techStackGroups}>
+    <section id={id} className={projectClasses.section} aria-labelledby={titleId}>
+      <Heading id={titleId} className={projectClasses.sectionTitle}>Tech Stack และเครื่องมือที่ใช้</Heading>
+      <div className={projectClasses.cmsColumns}>
         {groups.map(({ title, items }) => (
           <div key={title}>
             <GroupHeading>{title}</GroupHeading>
-            <ul className={styles.technologyIcons} role="list">
+            <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3.5 mbs-3 mbe-0 list-none p-0" role="list">
               {items.map(({ name, icon }) => (
-                <li key={name}>
-                  <span className={styles.technologyMark}>
+                <li key={name} className="grid content-start justify-items-center gap-1.5 text-center text-[0.8125rem] leading-[1.35] text-home-muted wrap-anywhere">
+                  <span className="grid size-13 max-w-full place-items-center rounded-portfolio-control border border-home-line bg-[#f8f8f8]">
                     <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/tech-icons/${icon}.png`} alt="" width={30} height={30} unoptimized />
                   </span>
                   <span>{name}</span>
