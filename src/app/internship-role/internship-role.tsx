@@ -1,5 +1,5 @@
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
-import styles from "@/components/project-page.module.css";
+import { projectClasses } from "@/components/project-classes";
 
 const title = "ตำแหน่งและหน้าที่ฝึกงาน";
 const role = "ฝึกงานด้านพัฒนาซอฟต์แวร์ (Software Development)";
@@ -34,12 +34,12 @@ const responsibilities = [
 export function InternshipRole() {
   return (
     <PortfolioContextSection id="internship-role" title={title} intro={role}>
-      <section className={styles.section} aria-labelledby="responsibilities-title">
-        <h3 id="responsibilities-title" className={styles.sectionTitle}>งานที่มีส่วนร่วม</h3>
-        <p className={styles.sectionIntro}>
+      <section className={projectClasses.section} aria-labelledby="responsibilities-title">
+        <h3 id="responsibilities-title" className={projectClasses.sectionTitle}>งานที่มีส่วนร่วม</h3>
+        <p className={projectClasses.sectionIntro}>
           ที่ CodeSmash ผมมีส่วนร่วมตั้งแต่วิเคราะห์โจทย์ก่อนเริ่มพัฒนา ไปจนถึงทดสอบและปรับปรุงซอฟต์แวร์ร่วมกับทีม
         </p>
-        <div className={styles.cmsDetails}>
+        <div className={projectClasses.cmsDetails}>
           {responsibilities.map(({ title, description }) => (
             <div key={title}>
               <h4>{title}</h4>

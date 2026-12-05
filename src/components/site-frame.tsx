@@ -19,7 +19,7 @@ export function SiteFrame({ page, children }: SiteFrameProps) {
         ข้ามไปยังเนื้อหา
       </a>
       <header className="site-header">
-        <div className="container header-inner">
+        <div className="site-container header-inner">
           <span className="site-name" lang="en">Internship Portfolio</span>
           <nav aria-label="เมนูหลัก">
             <ul className="site-nav">
@@ -37,7 +37,7 @@ export function SiteFrame({ page, children }: SiteFrameProps) {
           </nav>
         </div>
       </header>
-      <main id="main-content" className="container page-main" tabIndex={-1}>
+      <main id="main-content" className="site-container page-main" tabIndex={-1}>
         {children}
       </main>
     </>

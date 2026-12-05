@@ -1,7 +1,8 @@
 import { CodeBlock } from "@/components/code-block";
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
-import styles from "@/components/project-page.module.css";
-import lessonStyles from "./git-workflow.module.css";
+import { projectClasses } from "@/components/project-classes";
+
+const readingSection = `${projectClasses.section} [&>:not(h3)]:max-inline-192`;
 
 const title = "บทเรียน Git และ Gitflow";
 const intro = "ผมฝึกใช้ Git และการทำงานแบบ Gitflow ที่ CodeSmash โดยแบ่งงานลงในแต่ละสาขา ตรวจโค้ดก่อนรวม และแก้ข้อขัดแย้งเมื่อต้องรวมงานของทีม";
@@ -46,12 +47,12 @@ const conflict = [
 export function GitWorkflowLesson() {
   return (
     <PortfolioContextSection id="git-workflow" title={title} intro={intro}>
-      <section className={styles.section} aria-labelledby="git-branches">
-        <h3 id="git-branches" className={styles.sectionTitle}>หน้าที่ของแต่ละสาขา</h3>
-        <ol className={styles.flow} role="list">
+      <section className={projectClasses.section} aria-labelledby="git-branches">
+        <h3 id="git-branches" className={projectClasses.sectionTitle}>หน้าที่ของแต่ละสาขา</h3>
+        <ol className={projectClasses.flow} role="list">
           {branches.map(({ name, description }, index) => (
-            <li key={name}>
-              {index > 0 && <span className={styles.flowArrow} aria-hidden="true">→</span>}
+            <li key={name} className={projectClasses.flowItem}>
+              {index > 0 && <span className={projectClasses.flowArrow} aria-hidden="true">→</span>}
               <h4><code>{name}</code></h4>
               <p>{description}</p>
             </li>
@@ -59,10 +60,10 @@ export function GitWorkflowLesson() {
         </ol>
       </section>
 
-      <section className={`${styles.section} ${lessonStyles.reading}`} aria-labelledby="git-example">
-        <h3 id="git-example" className={styles.sectionTitle}>ตัวอย่างประกอบการปรับหน้า Blog บนมือถือ</h3>
-        <p className={styles.sectionIntro}>ทำงานบนสาขา <code>feature/blog-mobile</code> ตั้งแต่เตรียมสาขาจนถึงส่งให้ทีมตรวจและรวมโค้ด</p>
-        <ol className={lessonStyles.steps}>
+      <section className={readingSection} aria-labelledby="git-example">
+        <h3 id="git-example" className={projectClasses.sectionTitle}>ตัวอย่างประกอบการปรับหน้า Blog บนมือถือ</h3>
+        <p className={projectClasses.sectionIntro}>ทำงานบนสาขา <code>feature/blog-mobile</code> ตั้งแต่เตรียมสาขาจนถึงส่งให้ทีมตรวจและรวมโค้ด</p>
+        <ol className="grid grid-cols-1 gap-6 mbs-6 mbe-0 ps-6 [&_li]:marker:font-bold [&_li]:marker:text-(color:--accent) [&_p]:mbs-1.5 [&_p]:text-home-muted">
           {steps.map(({ title, description, commands }) => (
             <li key={title}>
               <h4>{title}</h4>
@@ -73,20 +74,20 @@ export function GitWorkflowLesson() {
         </ol>
       </section>
 
-      <section className={`${styles.section} ${lessonStyles.reading}`} aria-labelledby="git-conflict">
-        <h3 id="git-conflict" className={styles.sectionTitle}>ตัวอย่างการแก้ Merge Conflict</h3>
-        <p className={styles.sectionIntro}>
+      <section className={readingSection} aria-labelledby="git-conflict">
+        <h3 id="git-conflict" className={projectClasses.sectionTitle}>ตัวอย่างการแก้ Merge Conflict</h3>
+        <p className={projectClasses.sectionIntro}>
           ถ้าสาขาฟีเจอร์กับ develop แก้ระยะห่างของการ์ดในบรรทัดเดียวกัน ให้ใช้ <code>git status</code> ดูไฟล์ที่ขัดแย้งกัน แล้วเปิดดูการเปลี่ยนแปลงทั้งสองฝั่ง
         </p>
         <CodeBlock language="css" source={conflict} />
-        <p className={styles.sectionIntro}>
+        <p className={projectClasses.sectionIntro}>
           คุยกับทีมและคงระยะ 24px บนเดสก์ท็อป โดยใช้ Media Query ลดเป็น 12px บนมือถือ เอาเครื่องหมายขัดแย้งออก แล้วทดสอบทั้งสองขนาดจอ จากนั้นใช้ <code>git add blog.css</code> เพื่อบันทึกว่าแก้ไฟล์แล้ว และใช้ <code>git merge --continue</code> เพื่อจบการรวมก่อนส่งงาน
         </p>
       </section>
 
-      <section className={styles.section} aria-labelledby="git-sources">
-        <h3 id="git-sources" className={styles.sectionTitle}>แหล่งอ้างอิง</h3>
-        <p className={styles.sectionIntro}>บทบาทของสาขาอ้างอิงจากสไลด์ฝึกงานหน้า 4 ตัวอย่างคำสั่งอ้างอิงจากคู่มือ Git</p>
+      <section className={projectClasses.section} aria-labelledby="git-sources">
+        <h3 id="git-sources" className={projectClasses.sectionTitle}>แหล่งอ้างอิง</h3>
+        <p className={projectClasses.sectionIntro}>บทบาทของสาขาอ้างอิงจากสไลด์ฝึกงานหน้า 4 ตัวอย่างคำสั่งอ้างอิงจากคู่มือ Git</p>
         <ul>
           <li><a href="https://git-scm.com/docs/user-manual.html">คู่มือ Git</a></li>
           <li><a href="https://nvie.com/posts/a-successful-git-branching-model/">บทความต้นฉบับ Gitflow โดย Vincent Driessen</a></li>

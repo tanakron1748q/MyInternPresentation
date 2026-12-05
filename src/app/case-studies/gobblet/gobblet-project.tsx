@@ -1,7 +1,7 @@
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
-import page from "@/components/project-page.module.css";
+import { projectClasses } from "@/components/project-classes";
 import { gobblet } from "./content";
 import styles from "./gobblet.module.css";
 
@@ -12,7 +12,7 @@ const boards: { size: 3 | 5; pieces: Partial<Record<number, "light" | "dark" | "
 
 function BoardPreview() {
   return (
-    <figure className={page.heroFigure}>
+    <figure className={projectClasses.heroFigure}>
       <div className={styles.preview} aria-hidden="true">
         {boards.map(({ size, pieces }) => (
           <div className={styles.boardDemo} key={size}>
@@ -37,45 +37,45 @@ function BoardPreview() {
 
 export function GobbletProject() {
   return (
-    <article id="gobblet" className={page.project} aria-labelledby="gobblet-title">
-      <div className={page.hero} data-project-intro>
+    <article id="gobblet" className={projectClasses.project} aria-labelledby="gobblet-title">
+      <div className={projectClasses.hero} data-project-intro>
         <div>
-          <p className={page.eyebrow}>โปรเจกต์ถัดไป</p>
-          <h2 id="gobblet-title" className={page.heroTitle}>{gobblet.title}</h2>
-          <p className={page.subtitle}>{gobblet.subtitle}</p>
-          <div className={`${page.intro} ${styles.story}`}>
+          <p className={projectClasses.eyebrow}>โปรเจกต์ถัดไป</p>
+          <h2 id="gobblet-title" className={projectClasses.heroTitle}>{gobblet.title}</h2>
+          <p className={projectClasses.subtitle}>{gobblet.subtitle}</p>
+          <div className={`${projectClasses.intro} ${styles.story}`}>
             <p>{gobblet.context}</p>
             <p>{gobblet.development}</p>
           </div>
-          <a className={page.heroLink} href="#gobblet-gameplay">
+          <a className={projectClasses.heroLink} href="#gobblet-gameplay">
             ดูวิธีเล่นและงานที่ผมรับผิดชอบ <span aria-hidden="true">↓</span>
           </a>
         </div>
         <BoardPreview />
       </div>
 
-      <section id="gobblet-gameplay" className={page.section} aria-labelledby="gobblet-gameplay-title">
-        <h3 id="gobblet-gameplay-title" className={page.sectionTitle}>เกมนี้เล่นอย่างไร?</h3>
-        <ol className={page.flow} role="list">
+      <section id="gobblet-gameplay" className={projectClasses.section} aria-labelledby="gobblet-gameplay-title">
+        <h3 id="gobblet-gameplay-title" className={projectClasses.sectionTitle}>เกมนี้เล่นอย่างไร?</h3>
+        <ol className={projectClasses.flow} role="list">
           {gobblet.rules.map(({ title, description }) => (
-            <li key={title}>
+            <li key={title} className={projectClasses.flowItem}>
               <h4>{title}</h4>
               <p>{description}</p>
             </li>
           ))}
         </ol>
-        <div className={page.example}>
+        <div className={projectClasses.example}>
           <h4>งานที่ผมรับผิดชอบ</h4>
           <p>{gobblet.role}</p>
         </div>
       </section>
 
-      <section id="gobblet-development" className={page.section} aria-labelledby="gobblet-development-title">
-        <h3 id="gobblet-development-title" className={page.sectionTitle}>ขั้นตอนการพัฒนา Gobblet</h3>
+      <section id="gobblet-development" className={projectClasses.section} aria-labelledby="gobblet-development-title">
+        <h3 id="gobblet-development-title" className={projectClasses.sectionTitle}>ขั้นตอนการพัฒนา Gobblet</h3>
         <ProjectDisclosures ordered items={gobblet.developmentSteps.map(({ title, description }) => ({
           id: title,
           title,
-          content: <p className={page.developmentDescription}>{description}</p>,
+          content: <p className={projectClasses.developmentDescription}>{description}</p>,
         }))} />
       </section>
 
@@ -84,7 +84,7 @@ export function GobbletProject() {
         title: topic.title,
         heading: topic.heading,
         content: (
-          <div className={page.problemWriteup}>
+          <div className={projectClasses.problemWriteup}>
             <section>
               <h4>ปัญหา</h4>
               <p>{topic.problem}</p>

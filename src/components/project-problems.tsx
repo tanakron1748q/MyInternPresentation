@@ -1,5 +1,5 @@
 import { ProjectDisclosures, type ProjectDisclosure } from "./project-disclosures";
-import styles from "./project-page.module.css";
+import { projectClasses } from "./project-classes";
 
 export function ProjectProblems({
   topics,
@@ -14,9 +14,9 @@ export function ProjectProblems({
   const titleId = `${id}-title`;
 
   return (
-    <section id={id} className={styles.section} aria-labelledby={titleId}>
-      <Heading id={titleId} className={styles.sectionTitle}>ปัญหาที่เจอระหว่างพัฒนา</Heading>
-      <p className={styles.sectionIntro}>กดที่หัวข้อเพื่อเปิดหรือพับรายละเอียดของแต่ละปัญหา</p>
+    <section id={id} className={projectClasses.section} aria-labelledby={titleId}>
+      <Heading id={titleId} className={projectClasses.sectionTitle}>ปัญหาที่เจอระหว่างพัฒนา</Heading>
+      <p className={projectClasses.sectionIntro}>กดที่หัวข้อเพื่อเปิดหรือพับรายละเอียดของแต่ละปัญหา</p>
       <ProjectDisclosures items={topics} />
     </section>
   );

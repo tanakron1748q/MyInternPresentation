@@ -1,3 +1,20 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("..");
+
+@theme inline {
+  --color-home-line: var(--home-line);
+  --color-home-muted: var(--home-muted);
+  --text-portfolio-small: var(--text-small);
+  --radius-portfolio-control: var(--radius-control);
+}
+
+@theme {
+  --text-portfolio-heading: clamp(1.625rem, 1.35rem + 0.6vw, 1.875rem);
+}
+
+@custom-variant portfolio-mobile (@media (max-width: 48rem));
+
 @font-face {
   font-family: "Noto Sans Thai";
   src: url("../../public/fonts/noto-sans-thai-thai.woff2") format("woff2");
@@ -93,23 +110,25 @@ body {
   line-height: 1.8;
 }
 
-h1,
-h2,
-h3,
-h4,
-p,
-figure,
-dl,
-dd {
-  margin: 0;
-}
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  dl,
+  dd {
+    margin: 0;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  font-weight: var(--weight-strong);
-  line-height: 1.35;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: var(--weight-strong);
+    line-height: 1.35;
+  }
 }
 
 a {
@@ -126,7 +145,7 @@ a:hover {
   outline-offset: 4px;
 }
 
-.container {
+.site-container {
   width: min(100% - 2 * var(--gutter), 72rem);
   margin-inline: auto;
 }
@@ -267,23 +286,23 @@ a:hover {
   border-top: 1px solid var(--line);
 }
 
-.contents {
+.case-contents {
   grid-area: contents;
 }
 
-.contents h2 {
+.case-contents h2 {
   margin-bottom: 0.5rem;
   font-size: var(--text-body);
 }
 
-.contents ul {
+.case-contents ul {
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--line);
   list-style: none;
 }
 
-.contents a {
+.case-contents a {
   display: flex;
   min-height: 2.75rem;
   align-items: center;
@@ -293,7 +312,7 @@ a:hover {
   text-decoration: none;
 }
 
-.contents a:hover {
+.case-contents a:hover {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -397,7 +416,7 @@ a:hover {
 }
 
 @media (width > 50rem) and (min-height: 34rem) {
-  .contents {
+  .case-contents {
     position: sticky;
     top: 1rem;
   }

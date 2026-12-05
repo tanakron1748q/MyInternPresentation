@@ -1,5 +1,5 @@
 import { ProjectTechStack } from "@/components/project-tech-stack";
-import page from "@/components/project-page.module.css";
+import { projectClasses } from "@/components/project-classes";
 import { PrototypePlayer } from "./prototype-player";
 import styles from "./prototypes.module.css";
 
@@ -43,10 +43,10 @@ const technologies = [
 
 export function PrototypeProject() {
   return (
-    <article id="game-prototypes" className={page.project} aria-labelledby="game-prototypes-title">
+    <article id="game-prototypes" className={projectClasses.project} aria-labelledby="game-prototypes-title">
       <header className={styles.intro} data-project-intro>
-        <h2 id="game-prototypes-title" className={page.heroTitle}>Game Prototypes</h2>
-        <p className={page.sectionIntro}>
+        <h2 id="game-prototypes-title" className={projectClasses.heroTitle}>Game Prototypes</h2>
+        <p className={projectClasses.sectionIntro}>
           จากเกมจับจังหวะเปิดสวิตช์ สู่เกมสยองขวัญที่ต้องเดินสำรวจและจุดเทียนรอบบ่อ
         </p>
       </header>

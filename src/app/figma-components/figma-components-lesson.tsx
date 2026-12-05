@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
-import styles from "@/components/project-page.module.css";
-import lessonStyles from "./figma-components.module.css";
+import { projectClasses } from "@/components/project-classes";
 
 const title = "บทเรียน Nested Component บน Figma";
 const intro = "โจทย์ฝึกสี่แบบพาจากการทำปุ่มและช่องกรอกที่ใช้ซ้ำได้ ไปสู่การประกอบ Product Card และจัดหน้าจอด้วย Auto Layout";
@@ -48,11 +47,11 @@ function ExerciseFigure({ exercise }: { exercise: Exercise }) {
   const src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/lessons/figma/${id}.webp`;
 
   return (
-    <figure className={`${styles.projectScreenshot} ${lessonStyles.figure}`}>
+    <figure className={`${projectClasses.projectScreenshot} mbs-5`}>
       <Image src={src} width={width} height={height} alt={alt} unoptimized />
-      <figcaption>
+      <figcaption className="text-[0.8125rem]">
         {caption}{" "}
-        <a href={src} aria-label={`เปิดภาพ ${title} ขนาดเต็ม`}>เปิดภาพขนาดเต็ม</a>
+        <a className="inline-flex min-h-11 items-center font-semibold" href={src} aria-label={`เปิดภาพ ${title} ขนาดเต็ม`}>เปิดภาพขนาดเต็ม</a>
       </figcaption>
     </figure>
   );
@@ -64,36 +63,36 @@ export function FigmaComponentsLesson() {
   return (
     <PortfolioContextSection id="figma-components" title={title} intro={intro}>
       <nav aria-label="สารบัญโจทย์ Figma">
-        <ul className={lessonStyles.contents} role="list">
+        <ul className="flex flex-wrap gap-x-5 -mbs-3 mbe-5 list-none p-0 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold" role="list">
           {Object.values(exercises).map(({ id, title }) => (
             <li key={id}><a href={`#${id}`}>{title}</a></li>
           ))}
         </ul>
       </nav>
 
-      <section id={button.id} className={styles.section} aria-labelledby="button-title" tabIndex={-1}>
-        <h3 id="button-title" className={styles.sectionTitle}>{button.title}</h3>
-        <p className={styles.sectionIntro}>
+      <section id={button.id} className={projectClasses.section} aria-labelledby="button-title" tabIndex={-1}>
+        <h3 id="button-title" className={projectClasses.sectionTitle}>{button.title}</h3>
+        <p className={projectClasses.sectionIntro}>
           ใช้ Variants เลือกประเภท ขนาด และสถานะของปุ่ม เช่น Primary ขนาด Medium ในสถานะ Loading ใช้ Text Property แก้ข้อความ ใช้ Boolean Property เปิดหรือปิดไอคอนซ้ายและขวา แล้วใช้ Instance Swap เลือกไอคอนที่เหมาะกับแต่ละปุ่ม
         </p>
         <ExerciseFigure exercise={button} />
       </section>
 
-      <section id={input.id} className={styles.section} aria-labelledby="input-title" tabIndex={-1}>
-        <h3 id="input-title" className={styles.sectionTitle}>{input.title}</h3>
-        <p className={styles.sectionIntro}>
+      <section id={input.id} className={projectClasses.section} aria-labelledby="input-title" tabIndex={-1}>
+        <h3 id="input-title" className={projectClasses.sectionTitle}>{input.title}</h3>
+        <p className={projectClasses.sectionIntro}>
           ซ้อน Label, Helper Text และ Error Message ไว้ใน Input Field แล้วเปิดให้แสดงหรือซ่อนแต่ละส่วนด้วย Boolean Property ช่องปกติอาจแสดงคำแนะนำ ส่วนช่องที่กรอกผิดใช้ Variant สถานะ Error และเปิดข้อความแจ้งข้อผิดพลาด
         </p>
         <ExerciseFigure exercise={input} />
       </section>
 
-      <section id={product.id} className={styles.section} aria-labelledby="product-title" tabIndex={-1}>
-        <h3 id="product-title" className={styles.sectionTitle}>{product.title}</h3>
-        <p className={styles.sectionIntro}>
+      <section id={product.id} className={projectClasses.section} aria-labelledby="product-title" tabIndex={-1}>
+        <h3 id="product-title" className={projectClasses.sectionTitle}>{product.title}</h3>
+        <p className={projectClasses.sectionIntro}>
           ให้ Product Card เป็น Component หลัก แล้วนำ Badge, Rating และปุ่ม Add to Cart มาใส่เป็น instance ย่อย แต่ละชิ้นแก้ที่ Component ต้นทางได้ และนำไปประกอบการ์ดสินค้าแบบอื่นต่อได้
         </p>
         <ExerciseFigure exercise={product} />
-        <div className={styles.cmsDetails}>
+        <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Variants</h4>
             <p>เลือกเลย์เอาต์ Normal, Compact, Horizontal หรือ Featured รวมถึงสถานะของการ์ดและธีม Light หรือ Dark</p>
@@ -109,13 +108,13 @@ export function FigmaComponentsLesson() {
         </div>
       </section>
 
-      <section id={layout.id} className={styles.section} aria-labelledby="layout-title" tabIndex={-1}>
-        <h3 id="layout-title" className={styles.sectionTitle}>{layout.title}</h3>
-        <p className={styles.sectionIntro}>
+      <section id={layout.id} className={projectClasses.section} aria-labelledby="layout-title" tabIndex={-1}>
+        <h3 id="layout-title" className={projectClasses.sectionTitle}>{layout.title}</h3>
+        <p className={projectClasses.sectionIntro}>
           ใช้ Hug contents ให้กรอบปรับตามเนื้อหา ใช้ Fill container ให้ลูกใช้พื้นที่ที่เหลือ แล้วใช้ Padding และ Gap คุมระยะ เมื่อย่อเฟรมหรือเพิ่มข้อความ Auto Layout จะคำนวณตำแหน่งของชิ้นส่วนใหม่ตามค่าที่ตั้งไว้
         </p>
         <ExerciseFigure exercise={layout} />
-        <div className={styles.cmsDetails}>
+        <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Navigation Bar</h4>
             <p>ใช้ Auto Layout แนวนอนและ Space between กระจายโลโก้กับกลุ่มเมนู จัดให้ตัวอย่างบนมือถือแสดงปุ่มเมนูแทนรายการลิงก์เต็ม</p>
@@ -135,9 +134,9 @@ export function FigmaComponentsLesson() {
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="figma-sources">
-        <h3 id="figma-sources" className={styles.sectionTitle}>แหล่งอ้างอิง</h3>
-        <p className={styles.sectionIntro}>ภาพทั้งสี่เป็นโจทย์ฝึกที่ผมใช้อ้างอิงในบทเรียน</p>
+      <section className={projectClasses.section} aria-labelledby="figma-sources">
+        <h3 id="figma-sources" className={projectClasses.sectionTitle}>แหล่งอ้างอิง</h3>
+        <p className={projectClasses.sectionIntro}>ภาพทั้งสี่เป็นโจทย์ฝึกที่ผมใช้อ้างอิงในบทเรียน</p>
         <ul>
           <li><a href="https://help.figma.com/hc/en-us/articles/39723486706455-Components-collection-Nesting-instances-fundamentals">Figma Learn · Nesting instances</a></li>
           <li><a href="https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties">Figma Learn · Component properties</a></li>
