@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./code-block.module.css";
 
-const labels = { idle: "Copy", copied: "Copied", failed: "Copy failed" } as const;
+const labels = { idle: "Copy code", copied: "Copied", failed: "Copy failed" } as const;
+const icons = { idle: styles.copyIcon, copied: styles.checkIcon, failed: styles.errorIcon };
 
 export function CopyCodeButton({ source }: { source: string }) {
   const [status, setStatus] = useState<keyof typeof labels>("idle");
@@ -23,9 +24,18 @@ export function CopyCodeButton({ source }: { source: string }) {
   }
 
   return (
-    <button type="button" className={styles.copyButton} data-status={status} onClick={copyCode}>
-      <span className={status === "copied" ? styles.checkIcon : styles.copyIcon} aria-hidden="true" />
-      <span aria-live="polite">{labels[status]}</span>
-    </button>
+    <>
+      <button
+        type="button"
+        className={styles.copyButton}
+        data-status={status}
+        aria-label={labels.idle}
+        title={labels[status]}
+        onClick={copyCode}
+      >
+        <span className={icons[status]} aria-hidden="true" />
+      </button>
+      <span className={styles.copyStatus} role="status">{status === "idle" ? "" : labels[status]}</span>
+    </>
   );
 }

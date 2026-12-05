@@ -7,6 +7,7 @@
   --code-active: #e2deca;
   --code-focus: #644ac9;
   --code-success: #14710a;
+  --code-error: #cb3a2a;
   --code-gutter: clamp(0.875rem, 2vw, 1.125rem);
 
   display: flex;
@@ -30,26 +31,24 @@
   padding: 0.25rem calc(var(--code-gutter) - 0.5rem) 0.25rem var(--code-gutter);
   border-block-end: 1px solid var(--code-border);
   color: var(--code-muted);
-  font: 400 0.875rem/1.45 var(--font-reading);
+  font: 300 0.8125rem/1.45 system-ui, var(--font-reading);
 }
 
 .copyButton {
+  --copy-size: 2.25rem;
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-block-size: 2.25rem;
-  min-inline-size: 4.875rem;
-  padding-inline: 0.5rem;
+  min-block-size: var(--copy-size);
+  min-inline-size: var(--copy-size);
+  padding: 0;
   border: 0;
   border-radius: 0.5rem;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: 400;
   cursor: pointer;
-  white-space: nowrap;
 }
 
 .copyButton:hover {
@@ -63,6 +62,19 @@
 
 .copyButton[data-status="copied"] {
   color: var(--code-success);
+}
+
+.copyButton[data-status="failed"] {
+  color: var(--code-error);
+}
+
+.copyStatus {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .block :is(.copyButton, .code):focus-visible {
@@ -115,6 +127,21 @@
   content: "";
 }
 
+.errorIcon {
+  display: grid;
+  inline-size: 1rem;
+  block-size: 1rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.errorIcon::before {
+  font-weight: 600;
+  line-height: 1;
+  content: "!";
+}
+
 /* Only the code area scrolls, keeping the language and Copy control visible. */
 .code {
   min-inline-size: 0;
@@ -145,6 +172,7 @@
     --code-active: #44475a;
     --code-focus: #bd93f9;
     --code-success: #50fa7b;
+    --code-error: #ff5555;
     color-scheme: dark;
   }
 
@@ -155,7 +183,7 @@
 
 @media (pointer: coarse) {
   .copyButton {
-    min-block-size: 2.75rem;
+    --copy-size: 2.75rem;
   }
 }
 
