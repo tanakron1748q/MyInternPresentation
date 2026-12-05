@@ -17,7 +17,7 @@ const propertyPair =
   "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2";
 const fieldControl =
   "w-full min-w-0 min-h-9.5 rounded-md border px-2.5 py-1.5 text-(color:--home-ink)";
-const propertyFieldControl = `${fieldControl} text-[0.875rem]`;
+const propertyFieldControl = `${fieldControl} text-[12px]`;
 const propertyBorder = "border-[#e2e2e2]";
 const propertyRow = "flex items-center justify-between gap-2.5";
 const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
@@ -37,7 +37,8 @@ const feedback = "text-[0.8125rem] empty:absolute";
 const buttonPress =
   "motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
 const buttonMotion = `${buttonPress} motion-safe:transition-[scale,background-color,box-shadow]`;
-const previewTransition = "motion-safe:duration-[220ms] motion-safe:ease-(--motion-ease)";
+const previewTransition =
+  "motion-safe:duration-[220ms] motion-safe:ease-(--motion-ease)";
 const playgroundPanel = [
   "grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border bg-white text-[0.875rem] wrap-anywhere",
   propertyBorder,
@@ -103,11 +104,20 @@ function Playground({
       !surface?.getClientRects().length ||
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       changeAnimation.current?.playState === "running"
-    ) return;
+    )
+      return;
 
     changeAnimation.current = surface.animate(
-      [{ opacity: 0.72, translate: "0 3px" }, { opacity: 1, translate: "0 0" }],
-      { duration: 220, easing: getComputedStyle(surface).getPropertyValue("--motion-ease").trim() },
+      [
+        { opacity: 0.72, translate: "0 3px" },
+        { opacity: 1, translate: "0 0" },
+      ],
+      {
+        duration: 220,
+        easing: getComputedStyle(surface)
+          .getPropertyValue("--motion-ease")
+          .trim(),
+      },
     );
   }, [previewChange]);
 
@@ -697,7 +707,13 @@ export function InputPlayground() {
   return (
     <Playground
       name="Input Field"
-      previewChange={JSON.stringify([variant, state, showLabel, showHelper, showError])}
+      previewChange={JSON.stringify([
+        variant,
+        state,
+        showLabel,
+        showHelper,
+        showError,
+      ])}
       onReset={reset}
       preview={
         <div className="grid w-80 gap-1.5">
@@ -1032,7 +1048,13 @@ export function AutoLayoutPlayground() {
   return (
     <Playground
       name="Auto Layout"
-      previewChange={JSON.stringify([template, text, sizing, showDetails, previewVersion])}
+      previewChange={JSON.stringify([
+        template,
+        text,
+        sizing,
+        showDetails,
+        previewVersion,
+      ])}
       onReset={() => {
         reset();
         setPreviewVersion((version) => version + 1);
