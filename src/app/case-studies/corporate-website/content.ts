@@ -12,10 +12,8 @@ export const caseStudy = {
     {
       id: "figma-design",
       title: "ออกแบบ UI และ Flow การรับข้อมูลของ Component ใน Figma",
-      frontend:
-        "ก่อนลงมือเขียนโค้ด ผมร่างหน้า Portfolio ใน Figma แยกการ์ดผลงานกับตัวกรองเป็น Component และระบุว่าการ์ดใช้ชื่อกับรูปปก ส่วนตัวกรองใช้หมวดหมู่",
-      backend:
-        "ผมวาง Flow ใน Figma เริ่มจากชื่อ รูปปก และหมวดหมู่ใน Collection ผลงานของ Payload CMS จากนั้นให้หน้า Portfolio ใน Next.js ดึงข้อมูลและส่งต่อให้ Component ที่ใช้ข้อมูลแต่ละส่วน",
+      description:
+        "ก่อนเขียนโค้ด ผมร่างหน้า Portfolio ใน Figma แยกการ์ดผลงานกับตัวกรองเป็น Component และวาง Flow ให้ Next.js ดึงข้อมูลจาก Collection ผลงานใน Payload CMS แล้วส่งชื่อกับรูปปกให้การ์ด และส่งหมวดหมู่ให้ตัวกรอง",
     },
     {
       id: "portfolio",

@@ -100,10 +100,12 @@ export default function Home() {
 
         <section id="codesmash-development" className={projectClasses.section} aria-labelledby="codesmash-development-title">
           <h2 id="codesmash-development-title">ขั้นตอนการพัฒนา CODESMASH</h2>
-          <ProjectDisclosures ordered items={caseStudy.developmentSteps.map(({ id, title, frontend, backend }) => ({
+          <ProjectDisclosures ordered items={caseStudy.developmentSteps.map(({ id, title, description, frontend, backend }) => ({
             id,
             title,
-            content: (
+            content: description ? (
+              <p className={projectClasses.sectionIntro}>{description}</p>
+            ) : (
               <div className={projectClasses.developmentWork}>
                 <div>
                   <h3>Frontend</h3>
