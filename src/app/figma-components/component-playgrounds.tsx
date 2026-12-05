@@ -801,7 +801,7 @@ const inputStates = [
 
 const inputPreview = [
   "grid w-(--input-width) grid-cols-[minmax(0,1fr)] gap-1.5",
-  "[@media(width>44rem)]:sticky [@media(width>44rem)]:top-[calc(var(--portfolio-navbar-height)+1rem)] [@media(width>44rem)]:self-start",
+  "[@media(width>44rem)]:self-start",
   "[--input-width:20rem] [--input-height:2.5rem] [--input-padding:0.625rem]",
   "data-[size=Small]:[--input-width:16rem] data-[size=Small]:[--input-height:2rem] data-[size=Small]:[--input-padding:0.5rem] data-[size=Small]:text-[0.8125rem]",
   "data-[size=Large]:[--input-width:24rem] data-[size=Large]:[--input-height:3rem] data-[size=Large]:[--input-padding:0.75rem] data-[size=Large]:text-[1rem]",
