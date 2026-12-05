@@ -92,7 +92,7 @@ export const squest = {
     },
     {
       category: "ai",
-      items: [{ name: "Claude Sonnet", icon: "claude", details: "5 · Chat" }],
+      items: [{ name: "Claude Sonnet 5", icon: "claude", details: "Chat" }],
     },
   ] satisfies TechnologyGroup[],
 };

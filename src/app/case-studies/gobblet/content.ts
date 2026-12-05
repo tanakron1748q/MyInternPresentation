@@ -39,7 +39,7 @@ export const gobblet = {
     {
       category: "ai",
       items: [
-        { name: "Claude Sonnet", icon: "claude", details: "5 · Chat" },
+        { name: "Claude Sonnet 5", icon: "claude", details: "Chat" },
         { name: "Antigravity", icon: "antigravity" },
       ],
     },
