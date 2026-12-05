@@ -51,7 +51,7 @@ function Playground({ name, preview, children, onReset }: {
 }) {
   return (
     <ProjectDisclosureItem title={`ลองปรับ ${name}`} className="mbs-5 border-y border-home-line">
-      <div role="group" aria-label={`ตัวทดลอง ${name}`} className="grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere [@media(max-width:44rem)]:grid-cols-[minmax(0,1fr)]">
+      <div role="group" aria-label={`ตัวทดลอง ${name}`} className="grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere [&_:is(button,input,select,option)]:[font-family:inherit] [@media(max-width:44rem)]:grid-cols-[minmax(0,1fr)]">
         <div aria-label={`พรีวิว ${name}`} role="group" className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control)">{preview}</div>
         <div className="grid content-start gap-2.5 border-s border-home-line p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs" role="group" aria-label={`Properties ของ ${name}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
