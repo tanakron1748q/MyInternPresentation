@@ -124,7 +124,14 @@ export const carCare = {
     },
     {
       category: "ai",
-      items: [{ name: "Codex", icon: "chatgpt" }],
+      items: [
+        { name: "Sol 6.1", icon: "chatgpt", details: "Codex" },
+        { name: "Sol 6.2", icon: "chatgpt", details: "Codex" },
+        { name: "to-tickets", icon: "ai-skill", details: "Skill" },
+        { name: "issue-to-implementation", icon: "ai-skill", details: "Skill" },
+        { name: "pr", icon: "ai-skill", details: "Skill" },
+        { name: "send-pr", icon: "ai-skill", details: "Skill" },
+      ],
     },
   ] satisfies TechnologyGroup[],
 };
