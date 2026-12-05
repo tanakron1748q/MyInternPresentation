@@ -91,9 +91,12 @@ export const squest = {
       items: [{ name: "TypeScript", icon: "typescript" }],
     },
     {
+      category: "game-engine",
+      items: [{ name: "Cocos Creator", icon: "cocos-creator", details: "3.8.8" }],
+    },
+    {
       category: "development",
       items: [
-        { name: "Cocos Creator", icon: "cocos-creator", details: "3.8.8" },
         { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
       ],

@@ -4,6 +4,7 @@ import { projectClasses } from "./project-classes";
 const categoryTitles = {
   frontend: "Frontend",
   backend: "Backend",
+  "game-engine": "Game engine",
   development: "Development Tools",
   ai: "AI Tools",
 };
