@@ -28,7 +28,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-block: calc(0.25rem - 1px);
+  padding-block: calc(0.25rem - 2px);
   padding-inline: var(--code-gutter) calc(var(--code-gutter) - 0.5rem);
   border-block-end: 1px solid var(--code-border);
   color: var(--code-muted);
@@ -150,7 +150,7 @@
   overflow: auto;
   margin: 0;
   padding: 0.875rem var(--code-gutter) 1rem;
-  font: 0.6875rem/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font: 0.75rem/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   tab-size: 4;
   white-space: pre;
 }
