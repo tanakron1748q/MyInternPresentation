@@ -1,5 +1,4 @@
 import { CodeBlock } from "@/components/code-block";
-import styles from "./payload-example.module.css";
 
 const formExample = `<form action="/portfolio" method="get">
   <label>ชื่อผลงาน <input name="q" type="search" /></label>
@@ -41,14 +40,14 @@ export function PayloadApiCode({ headingLevel }: { headingLevel: 2 | 3 }) {
   const ExampleHeading = headingLevel === 2 ? "h3" : "h4";
 
   return (
-    <section className={styles.codeExamples}>
-      <Heading>ตัวอย่างโค้ดสำหรับฟอร์มค้นหา</Heading>
+    <section className="col-span-full min-inline-0 border-bs border-[#dadada] pbs-4 [&_p]:mbs-1.5 [&_p]:text-[#555]">
+      <Heading className="text-[clamp(1.25rem,1.1rem+0.4vw,1.4375rem)]">ตัวอย่างโค้ดสำหรับฟอร์มค้นหา</Heading>
       <p>
         หน้า <code>/portfolio</code> อ่าน <code>q</code> จาก URL แล้วส่งให้ฟังก์ชันค้นหา
         ตัวอย่างสมมติให้ Collection ชื่อ <code>portfolio</code> และค้นจากฟิลด์ <code>title</code>
       </p>
       <CodeBlock source={formExample} language="html" />
-      <div className={styles.codeGrid}>
+      <div className="my-4 grid grid-cols-1 gap-6">
         <section>
           <ExampleHeading>REST API · เรียก endpoint ผ่าน HTTP</ExampleHeading>
           <p><code>cmsOrigin</code> คือที่อยู่เซิร์ฟเวอร์ Payload ของโปรเจกต์</p>
@@ -60,7 +59,7 @@ export function PayloadApiCode({ headingLevel }: { headingLevel: 2 | 3 }) {
           <CodeBlock source={localExample} language="typescript" />
         </section>
       </div>
-      <p className={styles.sources}>
+      <p className="flex flex-wrap gap-x-4 gap-y-1 text-portfolio-small">
         <a href="https://payloadcms.com/docs/rest-api/overview">เอกสาร REST API</a>
         <a href="https://payloadcms.com/docs/local-api/overview">เอกสาร Local API</a>
       </p>

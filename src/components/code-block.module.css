@@ -1,10 +1,4 @@
-@layer components {
-  .block {
-    max-inline-size: 100%;
-  }
-}
-
-.block {
+.theme {
   --code-surface: #fcfaf4;
   --code-border: #e8e4d9;
   --code-text: #1f1f1f;
@@ -16,27 +10,10 @@
   --code-error: #cb3a2a;
   --code-gutter: clamp(0.875rem, 2vw, 1.125rem);
 
-  display: flex;
-  min-inline-size: 0;
-  flex-direction: column;
-  margin-block-start: 0.625rem;
-  overflow: hidden;
-  border: 1px solid var(--code-border);
-  border-radius: 0.75rem;
-  background: var(--code-surface);
-  color: var(--code-text);
   color-scheme: light;
 }
 
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-block: calc(0.25rem - 2px);
-  padding-inline: var(--code-gutter) calc(var(--code-gutter) - 0.5rem);
-  border-block-end: 1px solid var(--code-border);
-  color: var(--code-muted);
   font: 300 0.8125rem/1.45 system-ui, var(--font-reading);
 }
 
@@ -83,7 +60,7 @@
   white-space: nowrap;
 }
 
-.block :is(.copyButton, .code):focus-visible {
+.theme :is(.copyButton, .code):focus-visible {
   outline: 2px solid var(--code-focus);
   outline-offset: -2px;
 }
@@ -150,14 +127,8 @@
 
 /* Only the code area scrolls, keeping the language and Copy control visible. */
 .code {
-  min-inline-size: 0;
-  max-block-size: min(32rem, 65svh);
-  overflow: auto;
-  margin: 0;
-  padding: 0.875rem var(--code-gutter) 1rem;
   font: 0.75rem/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   tab-size: 4;
-  white-space: pre;
 }
 
 .code code {
@@ -169,7 +140,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .block {
+  .theme {
     --code-surface: #282a36;
     --code-border: #3d4050;
     --code-text: #f8f8f2;
