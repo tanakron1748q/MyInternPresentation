@@ -105,7 +105,7 @@ export const carCare = {
     {
       title: "AI",
       items: [
-        { name: "Codex" },
+        { name: "Codex", icon: "codex" },
         { name: "OpenThai 2.0 OCR Text · ONNX / Local OCR", icon: "iapp" },
       ],
     },

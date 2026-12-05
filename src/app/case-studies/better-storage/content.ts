@@ -118,7 +118,7 @@ export const betterStorage = {
     },
     {
       title: "AI",
-      items: [{ name: "Codex" }],
+      items: [{ name: "Codex", icon: "codex" }],
     },
   ],
 };
