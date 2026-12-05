@@ -23,27 +23,45 @@ import { InternshipRole } from "./internship-role/internship-role";
 
 export const metadata: Metadata = {
   title: { absolute: "Internship Portfolio" },
-  description: "รวมผลงานฝึกงานที่ CodeSmash ทั้งเว็บไซต์ เกม และแอป พร้อมเล่าบทบาทที่รับผิดชอบ วิธีแก้ปัญหาระหว่างพัฒนา และสิ่งที่ได้เรียนรู้จากการทำงานเป็นทีม",
+  description:
+    "รวมผลงานฝึกงานที่ CodeSmash ทั้งเว็บไซต์ เกม และแอป พร้อมเล่าบทบาทที่รับผิดชอบ วิธีแก้ปัญหาระหว่างพัฒนา และสิ่งที่ได้เรียนรู้จากการทำงานเป็นทีม",
 };
 
 const contentFlow = [
   { title: "หน้าแอดมิน", description: "ทีมแก้ชื่อ รูป และหมวดหมู่ของผลงาน" },
-  { title: "Collections", description: "จัดข้อมูลเป็นชุด เช่น ผลงานและตำแหน่งงาน" },
-  { title: "หน้าเว็บ Next.js", description: "นำข้อมูลไปแสดงเป็นการ์ดและใช้กับตัวกรอง" },
+  {
+    title: "Collections",
+    description: "จัดข้อมูลเป็นชุด เช่น ผลงานและตำแหน่งงาน",
+  },
+  {
+    title: "หน้าเว็บ Next.js",
+    description: "นำข้อมูลไปแสดงเป็นการ์ดและใช้กับตัวกรอง",
+  },
 ];
 
 export default function Home() {
   const content = (
-    <main id="main-content" className="portfolio-home min-h-screen bg-white text-[1rem] leading-[1.7] text-(color:--home-ink)" tabIndex={-1}>
+    <main
+      id="main-content"
+      className="portfolio-home min-h-screen bg-white text-[1rem] leading-[1.7] text-(color:--home-ink)"
+      tabIndex={-1}
+    >
       <div className="mx-auto w-[min(100%_-_2_*_var(--gutter),71.25rem)]">
         <CompanyProfile />
         <InternshipRole />
         <GitWorkflowLesson />
         <FigmaComponentsLesson />
-        <section id="codesmash" className={`${projectClasses.project} ${projectClasses.hero}`} aria-labelledby="project-title" data-project-intro>
+        <section
+          id="codesmash"
+          className={`${projectClasses.project} ${projectClasses.hero}`}
+          aria-labelledby="project-title"
+          data-project-intro
+        >
           <div>
             <p className={projectClasses.eyebrow}>บันทึกการฝึกงาน</p>
-            <h2 id="project-title" className={projectClasses.heroTitle}>CODESMASH</h2>
+            <h2 id="project-title" className={projectClasses.heroTitle}>
+              CODESMASH
+            </h2>
             <p className={projectClasses.subtitle}>ต้นแบบเว็บไซต์องค์กร</p>
             <p className={projectClasses.intro}>
               ทีมฝึกงานรวมผลงาน บทความ และตำแหน่งงานไว้ในเว็บไซต์เดียว
@@ -58,17 +76,26 @@ export default function Home() {
           </figure>
         </section>
 
-        <section id="payload" className={projectClasses.section} aria-labelledby="payload-title">
+        <section
+          id="payload"
+          className={projectClasses.section}
+          aria-labelledby="payload-title"
+        >
           <h2 id="payload-title">Payload CMS คืออะไร?</h2>
           <p className={projectClasses.sectionIntro}>
-            Payload CMS เป็นระบบจัดการเนื้อหาแบบ Headless ทีมเพิ่มหรือแก้ไขข้อมูลในหน้าแอดมิน
-            ส่วนหน้าเว็บ Next.js ดึงข้อมูลนั้นไปจัดวางให้ผู้เข้าชมเห็น
+            Payload CMS เป็นระบบจัดการเนื้อหาแบบ Headless
+            ทีมเพิ่มหรือแก้ไขข้อมูลในหน้าแอดมิน ส่วนหน้าเว็บ Next.js
+            ดึงข้อมูลนั้นไปจัดวางให้ผู้เข้าชมเห็น
           </p>
 
           <ol className={projectClasses.flow} role="list">
             {contentFlow.map(({ title, description }, index) => (
               <li key={title} className={projectClasses.flowItem}>
-                {index > 0 && <span className={projectClasses.flowArrow} aria-hidden="true">→</span>}
+                {index > 0 && (
+                  <span className={projectClasses.flowArrow} aria-hidden="true">
+                    →
+                  </span>
+                )}
                 <h3>{title}</h3>
                 <p>{description}</p>
               </li>
@@ -78,7 +105,8 @@ export default function Home() {
           <div className={projectClasses.example}>
             <h3>ตัวอย่างในโปรเจกต์</h3>
             <p>
-              เมื่อทีมเพิ่มผลงานใน CMS หน้า Portfolio จะนำรูป ชื่อ และหมวดหมู่มาใช้ในรายการผลงานและตัวกรอง
+              เมื่อทีมเพิ่มผลงานใน CMS หน้า Portfolio จะนำรูป ชื่อ
+              และหมวดหมู่มาใช้ในรายการผลงานและตัวกรอง
             </p>
           </div>
 
@@ -86,7 +114,8 @@ export default function Home() {
             <div>
               <h3>Collections เก็บข้อมูลแบบไหน?</h3>
               <p>
-                ชุดผลงานเก็บชื่อ รูป และหมวดหมู่ ส่วนชุดตำแหน่งงานมีสถานะเปิดรับที่ทีมเปลี่ยนได้จากหน้าแอดมิน
+                ชุดผลงานเก็บชื่อ รูป และหมวดหมู่
+                ส่วนชุดตำแหน่งงานมีสถานะเปิดรับที่ทีมเปลี่ยนได้จากหน้าแอดมิน
               </p>
             </div>
             <div>
@@ -99,37 +128,48 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="codesmash-development" className={projectClasses.section} aria-labelledby="codesmash-development-title">
+        <section
+          id="codesmash-development"
+          className={projectClasses.section}
+          aria-labelledby="codesmash-development-title"
+        >
           <h2 id="codesmash-development-title">ขั้นตอนการพัฒนา CODESMASH</h2>
-          <ProjectDisclosures ordered items={caseStudy.developmentSteps.map(({ id, title, description, frontend, backend }) => ({
-            id,
-            title,
-            content: description ? (
-              <>
-                <p className={projectClasses.sectionIntro}>{description}</p>
-                {id === "figma-design" ? <PortfolioDataFlow /> : null}
-              </>
-            ) : (
-              <div className={projectClasses.developmentWork}>
-                <div>
-                  <h3>Frontend</h3>
-                  <p>{frontend}</p>
-                </div>
-                <div>
-                  <h3>Backend</h3>
-                  <p>{backend}</p>
-                </div>
-              </div>
-            ),
-          }))} />
+          <ProjectDisclosures
+            ordered
+            items={caseStudy.developmentSteps.map(
+              ({ id, title, description, frontend, backend }) => ({
+                id,
+                title,
+                content: description ? (
+                  <>
+                    <p className={projectClasses.sectionIntro}>{description}</p>
+                    {id === "figma-design" ? <PortfolioDataFlow /> : null}
+                  </>
+                ) : (
+                  <div className={projectClasses.developmentWork}>
+                    <div>
+                      <h3>Frontend</h3>
+                      <p>{frontend}</p>
+                    </div>
+                    <div>
+                      <h3>Backend</h3>
+                      <p>{backend}</p>
+                    </div>
+                  </div>
+                ),
+              }),
+            )}
+          />
         </section>
 
-        <ProjectProblems topics={caseStudy.topics.map((topic) => ({
-          id: topic.id,
-          title: topic.title,
-          heading: topic.heading,
-          content: <TopicContent topic={topic} headingLevel={3} />,
-        }))} />
+        <ProjectProblems
+          topics={caseStudy.topics.map((topic) => ({
+            id: topic.id,
+            title: topic.title,
+            heading: topic.heading,
+            content: <TopicContent topic={topic} headingLevel={3} />,
+          }))}
+        />
 
         <TechStack id="codesmash-tech-stack" groups={caseStudy.technologies} />
 
@@ -146,7 +186,10 @@ export default function Home() {
         <CarCareAiProject />
 
         <footer className="flex flex-wrap justify-between gap-x-4 gap-y-2 mbs-2.5 border-bs border-home-line pbs-5 pbe-[clamp(3.5rem,7vw,6.75rem)] text-[0.875rem] text-home-muted [&_a:hover]:decoration-2">
-          <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI</span>
+          <span>
+            บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game, Spooky Fly,
+            Better Storage และ CarCare AI
+          </span>
           <Link href={caseStudy.href}>กรณีศึกษาเว็บไซต์องค์กร</Link>
         </footer>
       </div>
@@ -156,7 +199,9 @@ export default function Home() {
 
   return (
     <>
-      <a className="skip-link z-11!" href="#main-content">ข้ามไปยังเนื้อหา</a>
+      <a className="skip-link z-11!" href="#main-content">
+        ข้ามไปยังเนื้อหา
+      </a>
       <PortfolioNavbar />
       {content}
     </>
