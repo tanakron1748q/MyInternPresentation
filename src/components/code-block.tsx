@@ -48,12 +48,12 @@ export async function CodeBlock({ language, source }: {
   });
 
   return (
-    <figure className={styles.block}>
-      <figcaption className={styles.header} lang="en">
+    <figure className={`${styles.theme} mbs-2.5 flex min-inline-0 max-inline-full flex-col overflow-hidden rounded-xl border border-(--code-border) bg-(--code-surface) text-(--code-text)`}>
+      <figcaption className={`${styles.header} flex items-center justify-between gap-2 border-be border-(--code-border) py-0.5 ps-(--code-gutter) pe-[calc(var(--code-gutter)-0.5rem)] text-(--code-muted)`} lang="en">
         <span>{language}</span>
         <CopyCodeButton source={source} />
       </figcaption>
-      <pre className={styles.code} tabIndex={0} role="region" aria-label={`Code: ${language}`}>
+      <pre className={`${styles.code} m-0 min-inline-0 max-h-[min(32rem,65svh)] overflow-auto px-(--code-gutter) pt-3.5 pb-4 whitespace-pre`} tabIndex={0} role="region" aria-label={`Code: ${language}`}>
         <code>{lines.map((tokens, index) => (
           <Fragment key={index}>
             {index > 0 && "\n"}
