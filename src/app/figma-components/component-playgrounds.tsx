@@ -82,12 +82,14 @@ function Playground({
   name,
   preview,
   previewChange,
+  previewStatus,
   children,
   onReset,
 }: {
   name: string;
   preview: ReactNode;
   previewChange: string;
+  previewStatus?: string;
   children: ReactNode;
   onReset: () => void;
 }) {
@@ -138,9 +140,17 @@ function Playground({
           ref={canvas}
           aria-label={`${name} preview`}
           role="group"
-          className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 motion-safe:[interpolate-size:allow-keywords] [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control)"
+          className={`grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-s-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] px-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 motion-safe:[interpolate-size:allow-keywords] [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-s-none [@media(max-width:44rem)]:rounded-t-(--radius-control) ${previewStatus === undefined ? "py-[clamp(0.75rem,3vw,2rem)]" : "relative py-8"}`}
         >
           {preview}
+          {previewStatus !== undefined && (
+            <span
+              className="pointer-events-none absolute inset-x-0 inset-bs-2 text-center text-[0.8125rem] tabular-nums"
+              role="status"
+            >
+              {previewStatus}
+            </span>
+          )}
         </div>
         <div
           className={`grid content-start gap-2.5 border-s p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs ${propertyBorder}`}
@@ -534,16 +544,14 @@ export function ButtonPlayground() {
   return (
     <Playground
       name="Button"
-      previewChange={JSON.stringify([properties, presses])}
+      previewChange={JSON.stringify(properties)}
+      previewStatus={presses > 0 ? `Press count ${presses}` : ""}
       onReset={() => {
         reset();
         setPresses(0);
       }}
       preview={
         <div className="grid w-80 grid-cols-[minmax(0,1fr)] justify-items-center gap-2">
-          <span className={feedback} role="status">
-            {presses > 0 && `Press count ${presses}`}
-          </span>
           <button
             type="button"
             className={demoButton}
