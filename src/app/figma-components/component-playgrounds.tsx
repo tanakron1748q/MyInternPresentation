@@ -689,15 +689,29 @@ const fieldIconPaths = {
   Success: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M8 12l3 3 5-6",
   Warning: "M12 3 2 21h20L12 3Z M12 9v5 M12 17h.01",
 };
-type FieldIconName = keyof typeof fieldIconPaths;
+type FieldIconName = keyof typeof fieldIconPaths | "US Flag";
 const fieldIconOptions = ["User", "Lock", "Email", "Search", "Phone", "Calendar"];
-const prefixIconOptions = ["By Input Type", ...fieldIconOptions];
+const prefixIconOptions = ["By Input Type", ...fieldIconOptions, "US Flag"];
 
 function FieldIcon({ name }: { name: FieldIconName }) {
+  if (name === "US Flag") {
+    return (
+      <span
+        aria-hidden="true"
+        className="-ms-(--input-padding) flex shrink-0 items-center gap-1.5 self-stretch rounded-s-[inherit] bg-[color-mix(in_srgb,var(--input-ink)_4%,transparent)] ps-(--input-padding) pe-2"
+      >
+        <span className="relative block h-[0.95em] w-[1.3em] overflow-hidden rounded-[1px] bg-[repeating-linear-gradient(to_bottom,#cc263a_0_7.69%,white_7.69%_15.38%)]">
+          <span className="absolute start-0 top-0 h-[54%] w-[48%] bg-[#21428c] bg-[radial-gradient(circle,#ffffffb3_0.4px,transparent_0.65px)] bg-size-[2px_2px]" />
+        </span>
+        <span className="size-[0.35em] -translate-y-px rotate-45 border-e border-be" />
+      </span>
+    );
+  }
+
   return (
     <svg
       aria-hidden="true"
-      className="size-[1.125em] shrink-0"
+      className="block size-[1.125em] shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -762,7 +776,7 @@ const fieldPresets: Readonly<
   },
   Phone: {
     type: "tel",
-    icon: "Phone",
+    icon: "US Flag",
     label: "Phone",
     placeholder: "02 123 4567",
     helper: "Example: 02 123 4567",
