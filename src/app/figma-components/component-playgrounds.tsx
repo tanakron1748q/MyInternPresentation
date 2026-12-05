@@ -541,6 +541,9 @@ export function ButtonPlayground() {
       }}
       preview={
         <div className="grid w-80 grid-cols-[minmax(0,1fr)] justify-items-center gap-2">
+          <span className={feedback} role="status">
+            {presses > 0 && `Press count ${presses}`}
+          </span>
           <button
             type="button"
             className={demoButton}
@@ -564,9 +567,6 @@ export function ButtonPlayground() {
             <span className="min-w-0">{label}</span>
             {trailing && <span aria-hidden="true">{icons[trailingIcon]}</span>}
           </button>
-          <span className={feedback} role="status">
-            {presses > 0 && `Press count ${presses}`}
-          </span>
         </div>
       }
     >
