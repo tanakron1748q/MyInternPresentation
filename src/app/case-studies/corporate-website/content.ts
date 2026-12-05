@@ -54,7 +54,7 @@ export const caseStudy = {
       category: "backend",
       items: [
         { name: "Payload CMS", icon: "payloadcms" },
-        { name: "PostgreSQL", icon: "postgresql" },
+        { name: "PostgreSQL", icon: "postgresql", details: "ฐานข้อมูล" },
       ],
     },
     {
@@ -67,7 +67,7 @@ export const caseStudy = {
     },
     {
       category: "ai",
-      items: [{ name: "Claude Sonnet", icon: "claude", details: "5 · Chat" }],
+      items: [{ name: "Claude Sonnet 5", icon: "claude", details: "Chat" }],
     },
   ] satisfies TechnologyGroup[],
   topics: [
