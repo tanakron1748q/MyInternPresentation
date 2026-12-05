@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "พอร์ตสรุปงานฝึกงานและกรณีศึกษาเว็บไซต์องค์กร",
   icons: {
     icon: {
-      url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicons/codesmash-helmet.png`,
+      url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicons/internship-notebook.png`,
       type: "image/png",
       sizes: "64x64",
     },
