@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DogMascot } from "@/components/dog-mascot";
 import { MasonryPreview } from "@/components/masonry-preview";
+import { PortfolioIntro } from "@/components/portfolio-intro";
 import { PortfolioNavbar } from "@/components/portfolio-navbar";
 import { ProjectDisclosures } from "@/components/project-disclosures";
+import { ProjectIndex } from "@/components/project-index";
 import { ProjectProblems } from "@/components/project-problems";
 import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
@@ -22,7 +24,7 @@ import { GitWorkflowLesson } from "./git-workflow/git-workflow-lesson";
 import { InternshipRole } from "./internship-role/internship-role";
 
 export const metadata: Metadata = {
-  title: { absolute: "Internship Portfolio" },
+  title: { absolute: "ธนกร ปัญจสุนทร | Internship Portfolio" },
   description:
     "รวมผลงานฝึกงานที่ CodeSmash ทั้งเว็บไซต์ เกม และแอป พร้อมเล่าบทบาทที่รับผิดชอบ วิธีแก้ปัญหาระหว่างพัฒนา และสิ่งที่ได้เรียนรู้จากการทำงานเป็นทีม",
 };
@@ -47,6 +49,8 @@ export default function Home() {
       tabIndex={-1}
     >
       <div className="mx-auto w-[min(100%_-_2_*_var(--gutter),71.25rem)]">
+        <PortfolioIntro />
+        <ProjectIndex />
         <CompanyProfile />
         <InternshipRole />
         <GitWorkflowLesson />
@@ -71,7 +75,7 @@ export default function Home() {
           </div>
 
           <figure className={projectClasses.heroFigure}>
-            <MasonryPreview priority />
+            <MasonryPreview />
             <figcaption>ภาพจำลองหน้า Portfolio ของเว็บไซต์</figcaption>
           </figure>
         </section>
