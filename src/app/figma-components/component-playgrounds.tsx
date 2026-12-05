@@ -15,13 +15,14 @@ const propertyLabel = "grid gap-1 text-home-muted";
 const propertyPair =
   "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2";
 const fieldControl =
-  "w-full min-w-0 min-h-9.5 rounded-md border border-[#a5a1a0] bg-white px-2.5 py-1.5 text-[1rem] text-(color:--home-ink)";
+  "w-full min-w-0 min-h-9.5 rounded-md border px-2.5 py-1.5 text-[1rem] text-(color:--home-ink)";
+const propertyBorder = "border-[#e2e2e2]";
 const propertyRow = "flex items-center justify-between gap-2.5";
 const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
 const switchTrack = [
-  "relative block h-6 w-10 rounded-full border border-[#767676] bg-[#767676]",
-  "after:absolute after:inset-bs-0.75 after:inset-s-0.75 after:size-4 after:rounded-full after:bg-white after:content-['']",
-  "peer-checked:border-(color:--primary) peer-checked:bg-(color:--primary) peer-checked:after:translate-x-4",
+  "relative block h-6 w-10 rounded-full border border-[#bcbcbc] bg-[#efefef]",
+  "after:absolute after:inset-bs-0.75 after:inset-s-0.75 after:size-4 after:rounded-full after:bg-white after:ring-1 after:ring-black/20 after:content-['']",
+  "peer-checked:border-[#ad3e36] peer-checked:bg-[#bd4b43] peer-checked:after:translate-x-4",
   "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-home-muted",
   "motion-safe:transition-[background-color,border-color,scale] motion-safe:duration-200 motion-safe:ease-(--motion-ease) motion-safe:peer-active:scale-95",
   "motion-safe:after:transition-transform motion-safe:after:duration-200 motion-safe:after:ease-(--motion-ease)",
@@ -34,7 +35,8 @@ const feedback = "text-[0.8125rem] empty:absolute";
 const buttonMotion =
   "motion-safe:transition-[scale,background-color,box-shadow] motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:enabled:active:scale-[0.975]";
 const playgroundPanel = [
-  "grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere",
+  "grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border bg-white text-[0.875rem] wrap-anywhere",
+  propertyBorder,
   "[&_:is(button,input)]:[font-family:inherit]",
   "[&_:is(button,input):focus-visible]:[outline:2px_solid_var(--home-muted)]!",
   "[&_:is(button,input):focus-visible]:outline-offset-1!",
@@ -100,7 +102,7 @@ function Playground({
           {preview}
         </div>
         <div
-          className="grid content-start gap-2.5 border-s border-home-line p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs"
+          className={`grid content-start gap-2.5 border-s p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs ${propertyBorder}`}
           role="group"
           aria-label={`${name} Properties`}
         >
@@ -108,7 +110,7 @@ function Playground({
             <strong>Properties</strong>
             <button
               type="button"
-              className={`${buttonMotion} cursor-pointer rounded-md border border-home-line bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)`}
+              className={`${buttonMotion} ${propertyBorder} cursor-pointer rounded-md border bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)`}
               onClick={onReset}
             >
               Reset
@@ -266,7 +268,7 @@ function Choice({
         aria-controls={`${id}-list`}
         aria-expanded={open}
         aria-activedescendant={open ? optionId(active) : undefined}
-        className={`${fieldControl} ${buttonMotion} flex cursor-pointer items-center justify-between gap-1.5 text-start hover:border-home-muted`}
+        className={`${fieldControl} ${propertyBorder} ${buttonMotion} flex cursor-pointer items-center justify-between gap-1.5 bg-white text-start hover:bg-[#f7f7f7] aria-expanded:bg-[#f7f7f7]`}
         onClick={() => {
           if (!open && trigger.current && list.current) {
             trigger.current.focus();
@@ -291,7 +293,7 @@ function Choice({
         aria-hidden={!open}
         popover="auto"
         onToggle={(event) => setOpen(event.newState === "open")}
-        className="pointer-events-none fixed inset-auto m-0 list-none overflow-y-auto overscroll-contain rounded-lg border border-home-line bg-white p-1 text-[0.875rem] text-(color:--home-ink) opacity-0 shadow-[0_6px_20px_#15151520] [&:popover-open]:pointer-events-auto [&:popover-open]:opacity-100 motion-safe:translate-y-1 motion-safe:[&:popover-open]:translate-y-0 motion-safe:transition-[opacity,translate,display,overlay] motion-safe:transition-discrete motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:starting:[&:popover-open]:translate-y-1 motion-safe:starting:[&:popover-open]:opacity-0"
+        className={`${propertyBorder} pointer-events-none fixed inset-auto m-0 list-none overflow-y-auto overscroll-contain rounded-lg border bg-white p-1 text-[0.875rem] text-(color:--home-ink) opacity-0 shadow-[0_6px_20px_#15151520] [&:popover-open]:pointer-events-auto [&:popover-open]:opacity-100 motion-safe:translate-y-1 motion-safe:[&:popover-open]:translate-y-0 motion-safe:transition-[opacity,translate,display,overlay] motion-safe:transition-discrete motion-safe:duration-150 motion-safe:ease-(--motion-ease) motion-safe:starting:[&:popover-open]:translate-y-1 motion-safe:starting:[&:popover-open]:opacity-0`}
       >
         {options.map((option, index) => (
           <li
@@ -346,7 +348,7 @@ function TextProperty({
     <label className={`${propertyLabel} ${propertyPair}`}>
       {label}
       <input
-        className={fieldControl}
+        className={`${fieldControl} border-transparent bg-[#f3f3f3] hover:bg-[#ededed] focus:bg-white`}
         value={value}
         maxLength={100}
         onChange={(event) => onChange(event.target.value)}
@@ -639,7 +641,7 @@ export function InputPlayground() {
             </label>
           )}
           <input
-            className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052]`}
+            className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} border-[#a5a1a0] bg-white aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052]`}
             data-state={state}
             id={fieldId}
             type={field.type}
