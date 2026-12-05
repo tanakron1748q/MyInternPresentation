@@ -625,6 +625,13 @@ export function ButtonPlayground() {
         ]}
         onChange={(value) => change("state", value)}
       />
+      {!iconOnly && (
+        <TextProperty
+          label="Text"
+          value={label}
+          onChange={(value) => change("label", value)}
+        />
+      )}
       <Toggle
         label="Icon-only"
         checked={iconOnly}
@@ -639,11 +646,6 @@ export function ButtonPlayground() {
         />
       ) : (
         <>
-          <TextProperty
-            label="Text"
-            value={label}
-            onChange={(value) => change("label", value)}
-          />
           <ToggleChoice
             toggleLabel="Prefix"
             choiceLabel="Prefix Icon"
