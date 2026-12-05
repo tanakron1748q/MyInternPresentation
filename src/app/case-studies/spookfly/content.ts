@@ -97,7 +97,7 @@ export const spookfly = {
     },
     {
       title: "AI",
-      items: [{ name: "Codex", icon: "codex" }],
+      items: [{ name: "Codex", icon: "chatgpt" }],
     },
   ],
 };
