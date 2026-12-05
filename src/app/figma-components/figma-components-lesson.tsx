@@ -71,8 +71,8 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ใช้ Variants เลือกประเภท ขนาด และสถานะของปุ่ม เช่น Primary ขนาด Medium ในสถานะ Loading ใช้ Text Property แก้ข้อความ ใช้ Boolean Property เปิดหรือปิดไอคอนซ้ายและขวา แล้วใช้ Instance Swap เลือกไอคอนที่เหมาะกับแต่ละปุ่ม
         </p>
-        <ButtonPlayground />
         <ExerciseFigure exercise={button} />
+        <ButtonPlayground />
       </section>
 
       <section id={input.id} className={projectClasses.section} aria-labelledby="input-title" tabIndex={-1}>
@@ -80,8 +80,8 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ซ้อน Label, Helper Text และ Error Message ไว้ใน Input Field แล้วเปิดให้แสดงหรือซ่อนแต่ละส่วนด้วย Boolean Property ช่องปกติอาจแสดงคำแนะนำ ส่วนช่องที่กรอกผิดใช้ Variant สถานะ Error และเปิดข้อความแจ้งข้อผิดพลาด
         </p>
-        <InputPlayground />
         <ExerciseFigure exercise={input} />
+        <InputPlayground />
       </section>
 
       <section id={product.id} className={projectClasses.section} aria-labelledby="product-title" tabIndex={-1}>
@@ -89,8 +89,8 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ให้ Product Card เป็น Component หลัก แล้วนำ Badge, Rating และปุ่ม Add to Cart มาใส่เป็น instance ย่อย แต่ละชิ้นแก้ที่ Component ต้นทางได้ และนำไปประกอบการ์ดสินค้าแบบอื่นต่อได้
         </p>
-        <ProductPlayground />
         <ExerciseFigure exercise={product} />
+        <ProductPlayground />
         <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Variants</h4>
@@ -112,8 +112,8 @@ export function FigmaComponentsLesson() {
         <p className={projectClasses.sectionIntro}>
           ใช้ Hug contents ให้กรอบปรับตามเนื้อหา ใช้ Fill container ให้ลูกใช้พื้นที่ที่เหลือ แล้วใช้ Padding และ Gap คุมระยะ เมื่อย่อเฟรมหรือเพิ่มข้อความ Auto Layout จะคำนวณตำแหน่งของชิ้นส่วนใหม่ตามค่าที่ตั้งไว้
         </p>
-        <AutoLayoutPlayground />
         <ExerciseFigure exercise={layout} />
+        <AutoLayoutPlayground />
         <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Navigation Bar</h4>

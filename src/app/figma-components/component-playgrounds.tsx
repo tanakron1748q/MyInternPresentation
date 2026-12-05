@@ -49,19 +49,22 @@ function Playground({ name, preview, children, onReset }: {
   const titleId = useId();
 
   return (
-    <div className="mbs-5 rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere" role="group" aria-labelledby={titleId}>
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-be border-home-line px-4 py-2.5">
+    <details className="group/playground mbs-5 rounded-portfolio-control border border-home-line bg-white text-[0.875rem] wrap-anywhere">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-portfolio-control px-4 py-2.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash) group-open/playground:rounded-ee-none group-open/playground:rounded-es-none [&::-webkit-details-marker]:hidden">
         <strong id={titleId}>ลองปรับ {name}</strong>
-        <button type="button" className="cursor-pointer rounded-md border border-home-line bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)" onClick={onReset}>คืนค่าเริ่มต้น</button>
-      </header>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] [@media(max-width:44rem)]:grid-cols-[minmax(0,1fr)]">
+        <span aria-hidden="true" className="size-2 shrink-0 -translate-y-0.5 rotate-45 border-e-2 border-be-2 group-open/playground:translate-y-0.5 group-open/playground:rotate-225" />
+      </summary>
+      <div role="group" aria-labelledby={titleId} className="grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] border-bs border-home-line [@media(max-width:44rem)]:grid-cols-[minmax(0,1fr)]">
         <div aria-label={`พรีวิว ${name}`} role="group" className="grid min-h-56 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center rounded-es-(--radius-control) bg-[#f5f5f6] bg-[radial-gradient(circle,#c8c9cb_1px,transparent_1px)] bg-size-[16px_16px] p-[clamp(0.75rem,3vw,2rem)] *:max-w-full *:min-w-0 [@media(max-width:44rem)]:min-h-44 [@media(max-width:44rem)]:rounded-es-none">{preview}</div>
         <div className="grid content-start gap-2.5 border-s border-home-line p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs" role="group" aria-label={`Properties ของ ${name}`}>
-          <strong>Properties</strong>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <strong>Properties</strong>
+            <button type="button" className="cursor-pointer rounded-md border border-home-line bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)" onClick={onReset}>คืนค่าเริ่มต้น</button>
+          </div>
           {children}
         </div>
       </div>
-    </div>
+    </details>
   );
 }
 
