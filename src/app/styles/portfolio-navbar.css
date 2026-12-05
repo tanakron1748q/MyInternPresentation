@@ -1,0 +1,158 @@
+.portfolio-navbar :where(a, button) {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio-navbar :focus-visible {
+  outline-offset: -2px;
+}
+
+.portfolio-nav-menu > a,
+.portfolio-nav-dropdown-button {
+  color: #666;
+}
+
+.portfolio-nav-menu > a:hover,
+.portfolio-nav-dropdown-button:is(:hover, [aria-expanded="true"]),
+.portfolio-nav-links a:hover {
+  color: #151515;
+}
+
+.portfolio-nav-menu > a[aria-current],
+.portfolio-nav-dropdown-button[data-current="true"] {
+  border-block-end-color: var(--primary);
+  color: var(--accent);
+}
+
+.portfolio-nav-links a:hover {
+  background: #f5f5f5;
+}
+
+.portfolio-nav-links a[aria-current] {
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+  font-weight: var(--weight-strong);
+}
+
+.portfolio-nav-brand:hover {
+  color: var(--accent);
+}
+
+:where(.portfolio-nav-menu > div:last-child) .portfolio-nav-dropdown-button {
+  color: #252525;
+}
+
+.portfolio-nav-chevron {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid;
+  border-block-end: 2px solid;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.portfolio-nav-dropdown-button[aria-expanded="true"] .portfolio-nav-chevron {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+.portfolio-nav-dropdown-button[aria-expanded="true"] + .portfolio-nav-links {
+  display: block;
+}
+
+@media (max-width: 46rem) {
+  .portfolio-nav-toggle:is(:hover, [aria-expanded="true"]) {
+    background: var(--accent-wash);
+    color: var(--accent-deep);
+  }
+
+  .portfolio-nav-toggle-icon {
+    position: relative;
+    inline-size: 1.125rem;
+    block-size: 0.75rem;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  }
+
+  .portfolio-nav-toggle-icon::before,
+  .portfolio-nav-toggle-icon::after {
+    position: absolute;
+    inset-inline: 0;
+    block-size: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .portfolio-nav-toggle-icon::before { inset-block-start: 0; }
+  .portfolio-nav-toggle-icon::after { inset-block-end: 0; }
+
+  .portfolio-nav-toggle[aria-expanded="true"] .portfolio-nav-toggle-icon { background-size: 0 2px; }
+  .portfolio-nav-toggle[aria-expanded="true"] .portfolio-nav-toggle-icon::before { transform: translateY(5px) rotate(45deg); }
+  .portfolio-nav-toggle[aria-expanded="true"] .portfolio-nav-toggle-icon::after { transform: translateY(-5px) rotate(-45deg); }
+
+  .portfolio-nav-toggle[aria-expanded="true"] + .portfolio-nav-menu {
+    display: block;
+  }
+
+  .portfolio-nav-menu > a[aria-current],
+  .portfolio-nav-dropdown-button[data-current="true"] {
+    background: var(--accent-wash);
+    color: var(--accent-deep);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-nav-chevron,
+  .portfolio-nav-toggle-icon::before,
+  .portfolio-nav-toggle-icon::after {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+
+  .portfolio-nav-toggle-icon {
+    transition: background-size var(--motion-fast) var(--motion-ease);
+  }
+
+  .portfolio-nav-menu :is(a, button),
+  .portfolio-nav-toggle {
+    transition:
+      color var(--motion-fast) var(--motion-ease),
+      background-color var(--motion-fast) var(--motion-ease);
+  }
+
+  @supports (transition-behavior: allow-discrete) and (interactivity: inert) {
+    .portfolio-nav-links,
+    .portfolio-nav-menu {
+      transition:
+        opacity var(--motion-fast) var(--motion-ease),
+        translate var(--motion-fast) var(--motion-ease),
+        display var(--motion-fast) allow-discrete;
+    }
+
+    @media (width > 46rem) {
+      .portfolio-nav-dropdown-button[aria-expanded="false"] + .portfolio-nav-links {
+        opacity: 0;
+        translate: 0 -0.375rem;
+        interactivity: inert;
+      }
+
+      @starting-style {
+        .portfolio-nav-dropdown-button[aria-expanded="true"] + .portfolio-nav-links {
+          opacity: 0;
+          translate: 0 -0.375rem;
+        }
+      }
+    }
+
+    @media (max-width: 46rem) {
+      .portfolio-nav-toggle[aria-expanded="false"] + .portfolio-nav-menu {
+        opacity: 0;
+        translate: 0 -0.375rem;
+        interactivity: inert;
+      }
+
+      @starting-style {
+        .portfolio-nav-toggle[aria-expanded="true"] + .portfolio-nav-menu {
+          opacity: 0;
+          translate: 0 -0.375rem;
+        }
+      }
+    }
+  }
+}

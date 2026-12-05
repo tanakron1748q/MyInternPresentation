@@ -3,6 +3,7 @@
 @import "tailwindcss/utilities.css" layer(utilities) source("..");
 @import "./styles/case-study.css";
 @import "./styles/code-block.css";
+@import "./styles/portfolio-navbar.css";
 @import "./styles/project-disclosures.css";
 @import "./styles/prototype-player.css";
 
@@ -18,6 +19,7 @@
 }
 
 @custom-variant portfolio-mobile (@media (max-width: 48rem));
+@custom-variant navbar-mobile (@media (max-width: 46rem));
 
 @font-face {
   font-family: "Noto Sans Thai";

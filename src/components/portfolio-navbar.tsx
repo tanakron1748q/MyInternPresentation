@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./portfolio-navbar.module.css";
+
+const navItem = "flex min-h-(--portfolio-navbar-height) items-center border-be-2 border-transparent font-semibold whitespace-nowrap no-underline navbar-mobile:min-h-11 navbar-mobile:rounded-lg navbar-mobile:border-be-0 navbar-mobile:px-3";
+const navButton = "cursor-pointer border-0 bg-transparent p-0 leading-[inherit] [font-family:inherit] [font-size:inherit]";
 
 const companySection = "about-codesmash";
 
@@ -100,7 +102,7 @@ export function PortfolioNavbar() {
   return (
     <header
       ref={header}
-      className={styles.header}
+      className="portfolio-navbar sticky inset-bs-0 z-10 bg-white text-portfolio-small leading-[1.4] text-[#151515] shadow-[inset_0_-1px_#e8e8e8]"
       lang="en"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
@@ -116,14 +118,14 @@ export function PortfolioNavbar() {
         }
       }}
     >
-      <div className={styles.inner}>
-        <a className={styles.brand} href={`#${companySection}`} onClick={closeMenus}>
+      <div className="mx-auto flex min-h-(--portfolio-navbar-height) w-[min(100%_-_2_*_var(--gutter),71.25rem)] items-center justify-between gap-4">
+        <a className="portfolio-nav-brand inline-flex min-h-11 items-center text-[1.125rem] font-bold tracking-[-0.025em] whitespace-nowrap no-underline" href={`#${companySection}`} onClick={closeMenus}>
           Internship Portfolio
         </a>
         <button
           ref={mobileButton}
           type="button"
-          className={styles.mobileButton}
+          className={`portfolio-nav-toggle ${navButton} hidden navbar-mobile:grid navbar-mobile:size-11 navbar-mobile:place-items-center navbar-mobile:rounded-lg navbar-mobile:border navbar-mobile:border-[#e8e8e8]`}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="portfolio-navigation"
@@ -132,30 +134,30 @@ export function PortfolioNavbar() {
             setOpenDropdown(null);
           }}
         >
-          <span aria-hidden="true" className={styles.mobileIcon} />
+          <span aria-hidden="true" className="portfolio-nav-toggle-icon" />
         </button>
-        <nav id="portfolio-navigation" className={styles.navigation} aria-label="Portfolio navigation">
+        <nav id="portfolio-navigation" className="portfolio-nav-menu flex items-center gap-[clamp(1.25rem,3vw,2.25rem)] navbar-mobile:absolute navbar-mobile:inset-x-0 navbar-mobile:top-full navbar-mobile:hidden navbar-mobile:max-h-[calc(100dvh-var(--portfolio-navbar-height))] navbar-mobile:overflow-auto navbar-mobile:[overscroll-behavior-block:contain] navbar-mobile:border-be navbar-mobile:border-[#e8e8e8] navbar-mobile:bg-white navbar-mobile:px-(--gutter) navbar-mobile:pt-2 navbar-mobile:pb-3 navbar-mobile:shadow-[0_0.75rem_1.5rem_rgb(0_0_0/8%)]" aria-label="Portfolio navigation">
           {contextLinks.map(({ id, label }) => (
-            <a href={`#${id}`} key={id} aria-current={sectionCurrent(id)} onClick={closeMenus}>
+            <a className={navItem} href={`#${id}`} key={id} aria-current={sectionCurrent(id)} onClick={closeMenus}>
               {label}
             </a>
           ))}
           {dropdowns.map(({ id, label, links }) => (
-            <div key={id} className={styles.dropdownGroup}>
+            <div key={id} className="relative">
               <button
                 type="button"
-                className={styles.dropdownButton}
+                className={`portfolio-nav-dropdown-button ${navButton} ${navItem} gap-2.5 navbar-mobile:w-full navbar-mobile:justify-between`}
                 aria-expanded={openDropdown === id}
                 aria-controls={`portfolio-${id}`}
                 data-current={links.some((link) => link.id === activeSection)}
                 onClick={() => setOpenDropdown((current) => current === id ? null : id)}
               >
-                {label} <span aria-hidden="true" className={styles.chevron} />
+                {label} <span aria-hidden="true" className="portfolio-nav-chevron" />
               </button>
-              <ul id={`portfolio-${id}`} className={styles.dropdownLinks}>
+              <ul id={`portfolio-${id}`} className="portfolio-nav-links absolute inset-e-0 inset-bs-[calc(100%+0.25rem)] m-0 hidden min-w-44 list-none rounded-xl border border-[#e8e8e8] bg-white p-1.5 shadow-[0_0.5rem_1.5rem_rgb(0_0_0/9%)] navbar-mobile:static navbar-mobile:min-w-0 navbar-mobile:border-0 navbar-mobile:p-0 navbar-mobile:shadow-none">
                 {links.map((link) => (
                   <li key={link.id}>
-                    <a href={`#${link.id}`} aria-current={sectionCurrent(link.id)} onClick={closeMenus}>
+                    <a className="flex min-h-11 items-center rounded-lg px-3 whitespace-nowrap no-underline navbar-mobile:ps-6 navbar-mobile:wrap-anywhere navbar-mobile:whitespace-normal" href={`#${link.id}`} aria-current={sectionCurrent(link.id)} onClick={closeMenus}>
                       {link.label}
                     </a>
                   </li>
