@@ -16,10 +16,10 @@ const projects = [
   { id: "codesmash", label: "CODESMASH" },
   { id: "gobblet", label: "Gobblet" },
   { id: "squest", label: "Squest Game" },
+  { id: "game-prototypes", label: "Game Prototypes" },
   { id: "spookfly", label: "Spooky Fly" },
   { id: "better-storage", label: "Better Storage" },
   { id: "carcare-ai", label: "CarCare AI" },
-  { id: "game-prototypes", label: "Game Prototypes" },
 ];
 
 const dropdowns = [

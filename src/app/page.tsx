@@ -131,13 +131,13 @@ export default function Home() {
 
         <SquestProject />
 
+        <PrototypeProject />
+
         <SpookflyProject />
 
         <BetterStorageProject />
 
         <CarCareAiProject />
-
-        <PrototypeProject />
 
         <footer className="flex flex-wrap justify-between gap-x-4 gap-y-2 mbs-2.5 border-bs border-home-line pbs-5 pbe-[clamp(3.5rem,7vw,6.75rem)] text-[0.875rem] text-home-muted [&_a:hover]:decoration-2">
           <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI</span>
