@@ -5,6 +5,7 @@ export const spookfly = {
   subtitle: "เกมหลบกับดักที่ต้องเลือกจังหวะไปต่อ",
   context: "โจทย์คือพัฒนาเกมเว็บจากแบบและ Assets ที่ได้รับ ให้ฉากเลื่อนต่อเนื่องและมีระยะเป้าหมายของแต่ละด่าน",
   role: "ผมรับผิดชอบการพัฒนาเกมทั้งโปรเจกต์ ตั้งแต่ระบบฉากและกับดักไปจนถึงเครื่องมือสร้างด่านและการจัดการโหลด Assets ตอนนี้ส่งงานแล้ว",
+  engineChoice: "ผมเลือก Phazer 3 เพราะเหมาะกับการทำเกมเว็บ 2D และมีชุมชนผู้ใช้ขนาดใหญ่ให้ค้นตัวอย่างและวิธีแก้ปัญหา อีกอย่างคือผมสร้างฉากและระบบเกมผ่านโค้ดได้ ทำให้ AI Agent อ่านและแก้โค้ดในโปรเจกต์ได้โดยตรง",
   rules: [
     {
       title: "เลือกด่านและอ่านภารกิจ",
@@ -81,11 +82,14 @@ export const spookfly = {
     {
       category: "frontend",
       items: [
-        { name: "Phaser", icon: "phaser" },
         { name: "React", icon: "react" },
         { name: "TypeScript", icon: "typescript" },
         { name: "Tailwind CSS", icon: "tailwindcss" },
       ],
+    },
+    {
+      category: "game-engine",
+      items: [{ name: "Phazer 3", icon: "phaser" }],
     },
     {
       category: "development",
@@ -99,7 +103,11 @@ export const spookfly = {
     },
     {
       category: "ai",
-      items: [{ name: "Codex", icon: "chatgpt" }],
+      items: [
+        { name: "GPT 5.6 Luna", icon: "chatgpt", details: "Codex" },
+        { name: "GPT 5.6 Sol", icon: "chatgpt", details: "Codex" },
+        { name: "mattpocock", icon: "ai-skill", details: "Skill" },
+      ],
     },
   ] satisfies TechnologyGroup[],
 };

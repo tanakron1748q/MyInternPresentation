@@ -20,6 +20,7 @@ export function SpookflyProject() {
           <div className={projectClasses.intro}>
             <p>{spookfly.context}</p>
             <p className="mbs-3">{spookfly.role}</p>
+            <p className="mbs-3">{spookfly.engineChoice}</p>
           </div>
         </div>
 

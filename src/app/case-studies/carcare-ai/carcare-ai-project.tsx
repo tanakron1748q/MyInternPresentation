@@ -69,7 +69,7 @@ export function CarCareAiProject() {
       </section>
 
       <ProjectProblems id="carcare-ai-problems" headingLevel={3} topics={carCare.problems.map(
-        ({ id, title, heading, problem, approach, outcome, source, additionalSource }) => ({
+        ({ id, title, heading, problem, approach, outcome, sources }) => ({
           id,
           title,
           heading,
@@ -90,14 +90,9 @@ export function CarCareAiProject() {
                 </section>
               </div>
               <div className={projectClasses.heroLinks}>
-                {additionalSource ? (
-                  <>
-                    <a className={projectClasses.heroLink} href={`${carCare.repository}/${additionalSource}`}>ดู PR งานสแกนใบขับขี่</a>
-                    <a className={projectClasses.heroLink} href={`${carCare.repository}/${source}`}>ดู PR งานสแกนใบเสนอราคา</a>
-                  </>
-                ) : (
-                  <a className={projectClasses.heroLink} href={`${carCare.repository}/${source}`}>ดู commit ที่แก้ปัญหานี้</a>
-                )}
+                {sources.map(({ path, label }) => (
+                  <a key={path} className={projectClasses.heroLink} href={`${carCare.repository}/${path}`}>{label}</a>
+                ))}
               </div>
             </>
           ),

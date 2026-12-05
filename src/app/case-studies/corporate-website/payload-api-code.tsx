@@ -59,10 +59,6 @@ export function PayloadApiCode({ headingLevel }: { headingLevel: 2 | 3 }) {
           <CodeBlock source={localExample} language="typescript" />
         </section>
       </div>
-      <p className="flex flex-wrap gap-x-4 gap-y-1 text-portfolio-small">
-        <a href="https://payloadcms.com/docs/rest-api/overview">เอกสาร REST API</a>
-        <a href="https://payloadcms.com/docs/local-api/overview">เอกสาร Local API</a>
-      </p>
     </section>
   );
 }

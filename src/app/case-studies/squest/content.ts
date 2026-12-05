@@ -45,6 +45,14 @@ export const squest = {
   ],
   topics: [
     {
+      id: "question-data",
+      title: "การอ่านข้อมูลคำถาม",
+      heading: "ไฟล์ JSON ที่จำลองจาก API มีโครงสร้างซับซ้อน",
+      problem: "ไฟล์ JSON ที่เกมใช้จำลองมาจากข้อมูลที่ API หลังบ้านของบริษัทส่งกลับมา ซึ่งพี่ ๆ ในทีมทำไว้ให้ โครงสร้างข้อมูลซับซ้อนจนตอนแรกผมอ่านแล้วแยกได้ยากว่าส่วนไหนเป็นคำถาม ตัวเลือก และเงื่อนไขการไปข้อถัดไป",
+      approach: "ผมย้อนกลับไปศึกษาว่าระบบหลังบ้านของบริษัทจัดข้อมูลอย่างไร แล้วฝึกอ่านข้อมูลที่ API ส่งกลับมา เทียบกับไฟล์ JSON ที่ใช้ในเกมเพื่อทำความเข้าใจว่าข้อมูลแต่ละส่วนมีไว้ทำอะไร",
+      outcome: "ผมเข้าใจโครงสร้างข้อมูลและรู้ว่า Game Manager ต้องอ่านข้อมูลส่วนไหนเพื่อแสดงคำถามกับตัวเลือก และกำหนดทางไปข้อถัดไป",
+    },
+    {
       id: "mock-stats",
       title: "สถิติหลอก",
       heading: "เปอร์เซ็นต์ของตัวเลือกรวมกันเกิน 100% ได้",
@@ -83,16 +91,19 @@ export const squest = {
       items: [{ name: "TypeScript", icon: "typescript" }],
     },
     {
+      category: "game-engine",
+      items: [{ name: "Cocos Creator", icon: "cocos-creator", details: "3.8.8" }],
+    },
+    {
       category: "development",
       items: [
-        { name: "Cocos Creator", icon: "cocos-creator", details: "3.8.8" },
         { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
       ],
     },
     {
       category: "ai",
-      items: [{ name: "Claude Sonnet", icon: "claude", details: "5 · Chat" }],
+      items: [{ name: "Claude Sonnet 5", icon: "claude", details: "Chat" }],
     },
   ] satisfies TechnologyGroup[],
 };

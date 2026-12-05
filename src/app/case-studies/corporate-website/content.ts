@@ -10,10 +10,16 @@ export const caseStudy = {
     "ผมรับผิดชอบงานบางส่วนในทีม ตั้งแต่เชื่อมข้อมูลผลงานจาก CMS เข้ากับหน้า Portfolio ปรับหน้าบทความและเมนูบนมือถือ ไปจนถึงเตรียมข้อมูลตำแหน่งงานและพัฒนาหน้าแบบฟอร์มสมัครงานในต้นแบบ",
   developmentSteps: [
     {
+      id: "figma-design",
+      title: "ออกแบบ UI และ Flow การรับข้อมูลของ Component ใน Figma",
+      description:
+        "ก่อนเขียนโค้ด ผมร่างหน้า Portfolio ใน Figma แยกการ์ดผลงานกับตัวกรองเป็น Component และวาง Flow ให้ Next.js ดึงข้อมูลจาก Collection ผลงานใน Payload CMS แล้วส่งชื่อกับรูปปกให้การ์ด และส่งหมวดหมู่ให้ตัวกรอง",
+    },
+    {
       id: "portfolio",
       title: "พัฒนาหน้า Portfolio",
       frontend:
-        "ผมร่างโครงหน้าใน Figma แล้วแยกส่วนแสดงผลงานกับตัวกรองหมวดหมู่ หน้าเว็บใช้ Masonry จัดการ์ดที่สูงต่างกันและปรับจำนวนคอลัมน์ตามขนาดจอ",
+        "ผมพัฒนาส่วนแสดงผลงานและตัวกรองหมวดหมู่ตามแบบ โดยใช้ Masonry จัดการ์ดที่สูงต่างกันและปรับจำนวนคอลัมน์ตามขนาดจอ",
       backend:
         "ผมทำ Collection สำหรับผลงานใน Payload CMS ให้ทีมจัดการชื่อ รูปปก หมวดหมู่ และสถานะการแสดงผล แล้วเชื่อมข้อมูลกับรายการผลงานและตัวกรองบนหน้าเว็บ",
     },
@@ -48,7 +54,7 @@ export const caseStudy = {
       category: "backend",
       items: [
         { name: "Payload CMS", icon: "payloadcms" },
-        { name: "PostgreSQL", icon: "postgresql" },
+        { name: "PostgreSQL", icon: "postgresql", details: "ฐานข้อมูล" },
       ],
     },
     {
@@ -61,7 +67,7 @@ export const caseStudy = {
     },
     {
       category: "ai",
-      items: [{ name: "Claude Sonnet", icon: "claude", details: "5 · Chat" }],
+      items: [{ name: "Claude Sonnet 5", icon: "claude", details: "Chat" }],
     },
   ] satisfies TechnologyGroup[],
   topics: [

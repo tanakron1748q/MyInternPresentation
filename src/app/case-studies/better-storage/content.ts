@@ -4,7 +4,7 @@ export const betterStorage = {
   title: "Better Storage",
   subtitle: "คลังผลงาน AI สำหรับทีม CODESMASH",
   context: "ทีมต้องการเก็บภาพ วิดีโอ และ Prompt ไว้ด้วยกัน เพื่อค้นงานเก่าและนำวิธีสร้างภาพกลับมาใช้กับงานใหม่",
-  role: "ผมออกแบบ UI ใน Figma ปรับตาม Feedback ของผู้ใช้ แล้วพัฒนาหน้าจัดการข้อมูล หน้าอัปโหลดและคลังภาพ ไปจนถึงระบบเข้าสู่ระบบ",
+  role: "ผมเริ่มจากออกแบบต้นแบบ UI ใน Figma แล้วส่งให้ผู้ใช้ดูและให้ฟีดแบ็ก ผมนำฟีดแบ็กมาปรับหน้าจอจนแบบลงตัว แล้วจึงลงมือพัฒนาหน้าจัดการข้อมูล หน้าอัปโหลด คลังภาพ และระบบเข้าสู่ระบบ",
   repository: "https://github.com/cs-trainee-69/BetterImageStorage",
   workflow: [
     {
@@ -24,7 +24,7 @@ export const betterStorage = {
     {
       id: "prototype",
       title: "ทำต้นแบบใน Figma และปรับตาม Feedback",
-      description: "ผมใช้ Codex ผ่าน Figma MCP ช่วยร่าง UI Prototype ให้เห็นเส้นทางใช้งาน จากนั้นปรับทีละหน้าตาม Feedback และสร้าง Component เพิ่มเมื่อหน้าจอต้องใช้ซ้ำ",
+      description: "ช่วงแรกผมใช้ Codex เชื่อมกับ Figma ผ่าน MCP เพื่อช่วยร่างต้นแบบ UI และวางเส้นทางการใช้งาน หลังจากได้ร่างแรก ผมทำงานออกแบบที่เหลือใน Figma ด้วยตัวเองทั้งหมด ทั้งปรับหน้าจอทีละหน้าตามฟีดแบ็กของผู้ใช้และสร้าง Component สำหรับส่วนที่ใช้ซ้ำ",
     },
     {
       id: "design-handoff",
@@ -120,7 +120,15 @@ export const betterStorage = {
     },
     {
       category: "ai",
-      items: [{ name: "Codex", icon: "chatgpt" }],
+      items: [
+        { name: "GPT-6-Sol", icon: "chatgpt", details: "Codex" },
+        { name: "GPT-6.1-Sol", icon: "chatgpt", details: "Codex" },
+        { name: "mattpocock", icon: "ai-skill", details: "Skill" },
+        { name: "frontend-design", icon: "ai-skill", details: "Skill" },
+        { name: "vercel-react-best-practices", icon: "ai-skill", details: "Skill" },
+        { name: "web-design-guidelines", icon: "ai-skill", details: "Skill" },
+        { name: "supabase-postgres-best-practices", icon: "ai-skill", details: "Skill" },
+      ],
     },
   ] satisfies TechnologyGroup[],
 };

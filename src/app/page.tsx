@@ -10,6 +10,7 @@ import { projectClasses } from "@/components/project-classes";
 import { BetterStorageProject } from "./case-studies/better-storage/better-storage-project";
 import { CarCareAiProject } from "./case-studies/carcare-ai/carcare-ai-project";
 import { caseStudy } from "./case-studies/corporate-website/content";
+import { PortfolioDataFlow } from "./case-studies/corporate-website/portfolio-data-flow";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
 import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
 import { PrototypeProject } from "./case-studies/prototypes/prototype-project";
@@ -100,10 +101,15 @@ export default function Home() {
 
         <section id="codesmash-development" className={projectClasses.section} aria-labelledby="codesmash-development-title">
           <h2 id="codesmash-development-title">ขั้นตอนการพัฒนา CODESMASH</h2>
-          <ProjectDisclosures ordered items={caseStudy.developmentSteps.map(({ id, title, frontend, backend }) => ({
+          <ProjectDisclosures ordered items={caseStudy.developmentSteps.map(({ id, title, description, frontend, backend }) => ({
             id,
             title,
-            content: (
+            content: description ? (
+              <>
+                <p className={projectClasses.sectionIntro}>{description}</p>
+                {id === "figma-design" ? <PortfolioDataFlow /> : null}
+              </>
+            ) : (
               <div className={projectClasses.developmentWork}>
                 <div>
                   <h3>Frontend</h3>

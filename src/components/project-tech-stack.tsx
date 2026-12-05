@@ -4,6 +4,9 @@ import { projectClasses } from "./project-classes";
 const categoryTitles = {
   frontend: "Frontend",
   backend: "Backend",
+  "game-engine": "Game engine",
+  ocr: "OCR",
+  map: "Map",
   development: "Development Tools",
   ai: "AI Tools",
 };
@@ -69,7 +72,7 @@ function TechStackGroup({ category, items, headingLevel }: TechnologyGroup & { h
     <div>
       <Heading className="text-[1.0625rem]">{categoryTitles[category]}</Heading>
       <ul
-        className="tech-stack-items mt-3 mb-0 flex flex-wrap gap-x-4 gap-y-6 list-none p-0"
+        className={`tech-stack-items mt-3 mb-0 flex flex-wrap gap-x-4 gap-y-6 list-none p-0${category === "ai" || category === "map" ? " [&>li]:w-28" : ""}`}
         role="list"
       >
         {items.map((item) => <TechStackItem key={item.name} {...item} />)}
