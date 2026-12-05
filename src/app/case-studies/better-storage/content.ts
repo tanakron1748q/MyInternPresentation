@@ -22,7 +22,7 @@ export const betterStorage = {
     {
       id: "prototype",
       title: "ทำต้นแบบใน Figma และปรับตาม Feedback",
-      description: "ผมใช้ AI ผ่าน Figma MCP ช่วยร่าง UI Prototype ให้เห็นเส้นทางใช้งาน จากนั้นปรับทีละหน้าตาม Feedback และสร้าง Component เพิ่มเมื่อหน้าจอต้องใช้ซ้ำ",
+      description: "ผมใช้ Codex ผ่าน Figma MCP ช่วยร่าง UI Prototype ให้เห็นเส้นทางใช้งาน จากนั้นปรับทีละหน้าตาม Feedback และสร้าง Component เพิ่มเมื่อหน้าจอต้องใช้ซ้ำ",
     },
     {
       id: "design-handoff",
@@ -115,6 +115,10 @@ export const betterStorage = {
         { name: "Git", icon: "git" },
         { name: "GitHub", icon: "github" },
       ],
+    },
+    {
+      title: "AI",
+      items: [{ name: "Codex" }],
     },
   ],
 };

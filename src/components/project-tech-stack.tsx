@@ -3,7 +3,7 @@ import { projectClasses } from "./project-classes";
 
 type TechGroup = {
   title: string;
-  items: { name: string; icon: string }[];
+  items: { name: string; icon?: string }[];
 };
 
 export function ProjectTechStack({
@@ -30,7 +30,7 @@ export function ProjectTechStack({
               {items.map(({ name, icon }) => (
                 <li key={name} className="grid content-start justify-items-center gap-1.5 text-center text-[0.8125rem] leading-[1.35] text-home-muted wrap-anywhere">
                   <span className="grid size-13 max-w-full place-items-center rounded-portfolio-control border border-home-line bg-[#f8f8f8]">
-                    <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/tech-icons/${icon}.png`} alt="" width={30} height={30} unoptimized />
+                    {icon ? <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/tech-icons/${icon}.png`} alt="" width={30} height={30} unoptimized /> : <span aria-hidden="true" className="text-xs font-semibold">Codex</span>}
                   </span>
                   <span>{name}</span>
                 </li>
