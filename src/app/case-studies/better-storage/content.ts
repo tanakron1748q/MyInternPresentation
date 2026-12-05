@@ -120,7 +120,15 @@ export const betterStorage = {
     },
     {
       category: "ai",
-      items: [{ name: "Codex", icon: "chatgpt" }],
+      items: [
+        { name: "GPT-Sol 6", icon: "chatgpt", details: "Codex" },
+        { name: "Sol 6.1", icon: "chatgpt", details: "Codex" },
+        { name: "mattpocock", icon: "ai-skill", details: "Skill" },
+        { name: "frontend-design", icon: "ai-skill", details: "Skill" },
+        { name: "vercel-react-best-practices", icon: "ai-skill", details: "Skill" },
+        { name: "web-design-guidelines", icon: "ai-skill", details: "Skill" },
+        { name: "supabase-postgres-best-practices", icon: "ai-skill", details: "Skill" },
+      ],
     },
   ] satisfies TechnologyGroup[],
 };
