@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./code-block.module.css";
 
 const labels = { idle: "Copy code", copied: "Copied", failed: "Copy failed" } as const;
-const icons = { idle: styles.copyIcon, copied: styles.checkIcon, failed: styles.errorIcon };
+const icons = {
+  idle: "code-copy-icon",
+  copied: "code-copy-check",
+  failed: "code-copy-error",
+};
 
 export function CopyCodeButton({ source }: { source: string }) {
   const [status, setStatus] = useState<keyof typeof labels>("idle");
@@ -27,7 +30,7 @@ export function CopyCodeButton({ source }: { source: string }) {
     <>
       <button
         type="button"
-        className={styles.copyButton}
+        className="code-copy-button inline-flex min-h-9 min-w-9 flex-none cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 [color:inherit] [font:inherit] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
         data-status={status}
         aria-label={labels.idle}
         title={labels[status]}
@@ -35,7 +38,7 @@ export function CopyCodeButton({ source }: { source: string }) {
       >
         <span className={icons[status]} aria-hidden="true" />
       </button>
-      <span className={styles.copyStatus} role="status">{status === "idle" ? "" : labels[status]}</span>
+      <span className="absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]" role="status">{status === "idle" ? "" : labels[status]}</span>
     </>
   );
 }
