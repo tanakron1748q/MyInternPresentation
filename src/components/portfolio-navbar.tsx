@@ -9,6 +9,7 @@ const companySection = "about-codesmash";
 const contextLinks = [
   { href: "/internship-role", label: "Internship Role" },
   { href: "/git-workflow", label: "Git & Gitflow" },
+  { href: "/figma-components", label: "Figma Components" },
 ] as const;
 
 export type PortfolioContextRoute = (typeof contextLinks)[number]["href"];
