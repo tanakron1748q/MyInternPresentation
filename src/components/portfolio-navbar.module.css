@@ -40,7 +40,7 @@
 .navigation {
   display: flex;
   align-items: stretch;
-  gap: clamp(1rem, 2.5vw, 2rem);
+  gap: clamp(1rem, 2vw, 2rem);
 }
 
 .navigation > a,
@@ -130,7 +130,7 @@
   display: none;
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 62rem) {
   .header {
     box-shadow: none;
   }
@@ -237,7 +237,7 @@
         display var(--motion-fast) allow-discrete;
     }
 
-    @media (width > 42rem) {
+    @media (width > 62rem) {
       .projectButton[aria-expanded="false"] + .projectLinks {
         opacity: 0;
         translate: 0 -0.375rem;
@@ -252,7 +252,7 @@
       }
     }
 
-    @media (max-width: 42rem) {
+    @media (max-width: 62rem) {
       .mobileButton[aria-expanded="false"] + .navigation {
         opacity: 0;
         translate: 0 -0.375rem;
