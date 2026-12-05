@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
-import styles from "./payload-example.module.css";
+import { CodeBlock } from "@/components/code-block";
+import styles from "@/components/code-block.module.css";
 
 // These token patterns cover the syntax used by the three Payload examples.
 const typescriptTokens = /("(?:\\.|[^"\\])*")|(\b(?:async|await|const|from|function|if|import|new|return|throw)\b)|(\b(?:false|undefined)\b)|(\b(?:Error|URL|string)\b)|(\b[$A-Z_a-z][$\w]*(?=\())/g;
@@ -59,12 +60,8 @@ export function PayloadCodeBlock({
     ]);
 
   return (
-    <figure className={styles.editor}>
-      <figcaption className={styles.editorCaption}>
-        <span>{filename}</span>
-        <span className={styles.editorLanguage}>{language === "html" ? "HTML" : "TypeScript"}</span>
-      </figcaption>
-      <pre><code>{code}</code></pre>
-    </figure>
+    <CodeBlock caption={filename} language={language === "html" ? "HTML" : "TypeScript"}>
+      {code}
+    </CodeBlock>
   );
 }

@@ -1,0 +1,71 @@
+.editor {
+  /* Dracula Official editor background, foreground, and selection colors. */
+  --dracula-selection: #44475a;
+  display: flex;
+  min-inline-size: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-block-start: 0.625rem;
+  overflow: hidden;
+  border: 1px solid var(--dracula-selection);
+  border-radius: var(--radius-control);
+  background: #282a36;
+  color: #f8f8f2;
+}
+
+.editor ::selection {
+  background: var(--dracula-selection);
+}
+
+.editorCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 0.5rem clamp(0.75rem, 2vw, 1rem);
+  border-block-end: 1px solid var(--dracula-selection);
+  background: #191a21;
+  font: 0.8125rem/1.6 ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.editorLanguage {
+  color: #bd93f9;
+}
+
+.editor pre {
+  margin: 0;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  font: 0.875rem/1.75 ui-monospace, "SF Mono", Consolas, var(--font-reading), monospace;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.editor code {
+  font: inherit;
+}
+
+.tokenTag,
+.tokenKeyword {
+  color: #ff79c6;
+}
+
+.tokenAttribute,
+.tokenFunction {
+  color: #50fa7b;
+}
+
+.tokenAttribute {
+  font-style: italic;
+}
+
+.tokenString {
+  color: #f1fa8c;
+}
+
+.tokenType {
+  color: #8be9fd;
+}
+
+.tokenLiteral {
+  color: #bd93f9;
+}
