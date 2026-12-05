@@ -194,4 +194,29 @@
     transition: color var(--motion-fast) var(--motion-ease),
       background-color var(--motion-fast) var(--motion-ease);
   }
+
+  .copyButton > :is(.copyIcon, .checkIcon, .errorIcon) {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+
+  .copyButton:active > :is(.copyIcon, .checkIcon, .errorIcon) {
+    transform: scale(0.88);
+  }
+
+  .copyButton[data-status="copied"] > .checkIcon,
+  .copyButton[data-status="failed"] > .errorIcon {
+    animation: copy-feedback 220ms var(--motion-ease) both;
+  }
+}
+
+@keyframes copy-feedback {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
