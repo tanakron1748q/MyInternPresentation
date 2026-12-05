@@ -5,7 +5,7 @@ import { MasonryPreview } from "@/components/masonry-preview";
 import { PortfolioNavbar } from "@/components/portfolio-navbar";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { BetterStorageProject } from "./case-studies/better-storage/better-storage-project";
 import { CarCareAiProject } from "./case-studies/carcare-ai/carcare-ai-project";
@@ -125,7 +125,7 @@ export default function Home() {
           content: <TopicContent topic={topic} headingLevel={3} />,
         }))} />
 
-        <ProjectTechStack id="codesmash-tech-stack" groups={caseStudy.technologies} />
+        <TechStack id="codesmash-tech-stack" groups={caseStudy.technologies} />
 
         <GobbletProject />
 

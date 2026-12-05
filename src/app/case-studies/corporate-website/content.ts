@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const caseStudy = {
   title: "เว็บไซต์องค์กร",
   href: "/case-studies/corporate-website/",
@@ -34,7 +36,7 @@ export const caseStudy = {
   ],
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [
         { name: "Next.js", icon: "nextdotjs" },
         { name: "React", icon: "react" },
@@ -43,14 +45,14 @@ export const caseStudy = {
       ],
     },
     {
-      title: "Backend",
+      category: "backend",
       items: [
         { name: "Payload CMS", icon: "payloadcms" },
         { name: "PostgreSQL", icon: "postgresql" },
       ],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
         { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
@@ -58,10 +60,10 @@ export const caseStudy = {
       ],
     },
     {
-      title: "AI ที่ใช้",
-      items: [{ name: "Claude Sonnet 5 · Chat", icon: "claude" }],
+      category: "ai",
+      items: [{ name: "Claude Sonnet", icon: "claude", details: "5 · Chat" }],
     },
-  ],
+  ] satisfies TechnologyGroup[],
   topics: [
     {
       id: "portfolio" as const,

@@ -1,6 +1,6 @@
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { gobblet } from "./content";
 
@@ -103,7 +103,7 @@ export function GobbletProject() {
         ),
       }))} />
 
-      <ProjectTechStack id="gobblet-tech-stack" groups={gobblet.technologies} headingLevel={3} />
+      <TechStack id="gobblet-tech-stack" groups={gobblet.technologies} headingLevel={3} />
     </article>
   );
 }

@@ -1,4 +1,4 @@
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack, type TechnologyGroup } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { PrototypePlayer } from "./prototype-player";
 
@@ -26,17 +26,17 @@ const games = [
   },
 ];
 
-const technologies = [
+const technologies: TechnologyGroup[] = [
   {
-    title: "เกมบนเว็บ",
+    category: "frontend",
     items: [
       { name: "HTML5 Canvas", icon: "html5" },
       { name: "JavaScript", icon: "javascript" },
     ],
   },
   {
-    title: "AI ที่ใช้",
-    items: [{ name: "GLM 5.3 · Chat", icon: "zai" }],
+    category: "ai",
+    items: [{ name: "GLM", icon: "zai", details: "5.3 · Chat" }],
   },
 ];
 
@@ -52,7 +52,7 @@ export function PrototypeProject() {
 
       <PrototypePlayer games={games} />
 
-      <ProjectTechStack id="prototypes-tech-stack" groups={technologies} headingLevel={3} />
+      <TechStack id="prototypes-tech-stack" groups={technologies} headingLevel={3} />
     </article>
   );
 }

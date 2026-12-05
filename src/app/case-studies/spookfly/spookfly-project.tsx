@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { spookfly } from "./content";
 
@@ -92,7 +92,7 @@ export function SpookflyProject() {
         ),
       }))} />
 
-      <ProjectTechStack id="spookfly-tech-stack" groups={spookfly.technologies} headingLevel={3} />
+      <TechStack id="spookfly-tech-stack" groups={spookfly.technologies} headingLevel={3} />
     </article>
   );
 }

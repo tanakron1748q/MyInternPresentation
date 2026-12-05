@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { betterStorage } from "./content";
 
@@ -100,7 +100,7 @@ export function BetterStorageProject() {
         }),
       )} />
 
-      <ProjectTechStack id="better-storage-tech-stack" groups={betterStorage.technologies} headingLevel={3} />
+      <TechStack id="better-storage-tech-stack" groups={betterStorage.technologies} headingLevel={3} />
     </article>
   );
 }

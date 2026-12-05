@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const carCare = {
   title: "CarCare AI",
   subtitle: "แอปบันทึกประวัติดูแลรถและสแกนเอกสารภาษาไทย",
@@ -80,14 +82,14 @@ export const carCare = {
   ],
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [
         { name: "Flutter", icon: "flutter" },
         { name: "Dart", icon: "dart" },
       ],
     },
     {
-      title: "Backend และการจัดเก็บข้อมูล",
+      category: "backend",
       items: [
         { name: "Firebase Auth", icon: "firebase" },
         { name: "Cloud Firestore", icon: "firebase" },
@@ -95,7 +97,7 @@ export const carCare = {
       ],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
         { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
@@ -103,11 +105,11 @@ export const carCare = {
       ],
     },
     {
-      title: "AI",
+      category: "ai",
       items: [
         { name: "Codex", icon: "chatgpt" },
-        { name: "OpenThai 2.0 OCR Text · ONNX / Local OCR", icon: "iapp" },
+        { name: "OpenThai", icon: "iapp", details: "2.0 OCR Text · ONNX / Local OCR" },
       ],
     },
-  ],
+  ] satisfies TechnologyGroup[],
 };

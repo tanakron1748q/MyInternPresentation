@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const spookfly = {
   title: "Spooky Fly",
   subtitle: "เกมหลบกับดักที่ต้องเลือกจังหวะไปต่อ",
@@ -77,7 +79,7 @@ export const spookfly = {
   ],
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [
         { name: "Phaser", icon: "phaser" },
         { name: "React", icon: "react" },
@@ -86,7 +88,7 @@ export const spookfly = {
       ],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
         { name: "Vite", icon: "vite" },
         { name: "Vitest", icon: "vitest" },
@@ -96,8 +98,8 @@ export const spookfly = {
       ],
     },
     {
-      title: "AI",
+      category: "ai",
       items: [{ name: "Codex", icon: "chatgpt" }],
     },
-  ],
+  ] satisfies TechnologyGroup[],
 };

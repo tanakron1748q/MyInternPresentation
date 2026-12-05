@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const betterStorage = {
   title: "Better Storage",
   subtitle: "คลังผลงาน AI สำหรับทีม CODESMASH",
@@ -90,7 +92,7 @@ export const betterStorage = {
   ],
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [
         { name: "Next.js", icon: "nextdotjs" },
         { name: "TypeScript", icon: "typescript" },
@@ -99,7 +101,7 @@ export const betterStorage = {
       ],
     },
     {
-      title: "Backend",
+      category: "backend",
       items: [
         { name: "PostgreSQL", icon: "postgresql" },
         { name: "Prisma", icon: "prisma" },
@@ -108,7 +110,7 @@ export const betterStorage = {
       ],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
         { name: "Figma", icon: "figma" },
         { name: "Docker", icon: "docker" },
@@ -117,8 +119,8 @@ export const betterStorage = {
       ],
     },
     {
-      title: "AI",
+      category: "ai",
       items: [{ name: "Codex", icon: "chatgpt" }],
     },
-  ],
+  ] satisfies TechnologyGroup[],
 };
