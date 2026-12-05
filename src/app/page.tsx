@@ -22,8 +22,8 @@ import { GitWorkflowLesson } from "./git-workflow/git-workflow-lesson";
 import { InternshipRole } from "./internship-role/internship-role";
 
 export const metadata: Metadata = {
-  title: "CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI",
-  description: "บันทึกงานฝึกงานจากเว็บไซต์องค์กร CODESMASH เกม Gobblet, Squest Game และ Spooky Fly คลังผลงาน Better Storage และแอป CarCare AI",
+  title: { absolute: "Internship Portfolio" },
+  description: "รวมผลงานฝึกงานที่ CodeSmash ทั้งเว็บไซต์ เกม และแอป พร้อมเล่าบทบาทที่รับผิดชอบ วิธีแก้ปัญหาระหว่างพัฒนา และสิ่งที่ได้เรียนรู้จากการทำงานเป็นทีม",
 };
 
 const contentFlow = [
