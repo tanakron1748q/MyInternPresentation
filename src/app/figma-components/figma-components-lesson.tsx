@@ -110,26 +110,26 @@ export function FigmaComponentsLesson() {
       <section id={layout.id} className={projectClasses.section} aria-labelledby="layout-title" tabIndex={-1}>
         <h3 id="layout-title" className={projectClasses.sectionTitle}>{layout.title}</h3>
         <p className={projectClasses.sectionIntro}>
-          ใช้ Hug contents ให้กรอบปรับตามเนื้อหา ใช้ Fill container ให้ลูกใช้พื้นที่ที่เหลือ แล้วใช้ Padding และ Gap คุมระยะ เมื่อย่อเฟรมหรือเพิ่มข้อความ Auto Layout จะคำนวณตำแหน่งของชิ้นส่วนใหม่ตามค่าที่ตั้งไว้
+          ลองสลับ Hug Contents, Fill Container และ Fixed Width แล้วปรับความกว้างเฟรม ข้อความ Padding และ Gap เพื่อดูว่าองค์ประกอบจัดวางใหม่อย่างไร
         </p>
         <ExerciseFigure exercise={layout} />
         <AutoLayoutPlayground />
         <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Navigation Bar</h4>
-            <p>ใช้ Auto Layout แนวนอนและ Space between กระจายโลโก้กับกลุ่มเมนู จัดให้ตัวอย่างบนมือถือแสดงปุ่มเมนูแทนรายการลิงก์เต็ม</p>
+            <p>ใช้ Space Between จัดระยะระหว่างโลโก้ เมนู และช่องค้นหา เฟรมเดสก์ท็อปแสดงเมนูครบตั้งแต่ 1,200 พิกเซล แท็บเล็ตลดจำนวนรายการตั้งแต่ 768 พิกเซล และมือถือเปิดเมนูผ่านปุ่ม Hamburger</p>
           </div>
           <div>
             <h4>User Profile Card</h4>
-            <p>ให้การ์ดสูงตามชื่อและตำแหน่งที่ยาวขึ้น ใช้ Auto Layout ซ้อนเพื่อรักษาระยะเมื่อซ่อน Location หรือปุ่ม Message</p>
+            <p>ลองเปลี่ยนรูปโปรไฟล์ เพิ่มความยาวชื่อหรือตำแหน่ง ซ่อน Location หรือปุ่ม Message และเปิด Tags เพื่อดูการขึ้นบรรทัดเมื่อพื้นที่แคบลง</p>
           </div>
           <div>
             <h4>Pricing Card</h4>
-            <p>เรียงราคา รายการฟีเจอร์ และปุ่มในแนวตั้ง ให้พื้นที่รายการขยายตามจำนวนฟีเจอร์และเก็บปุ่มไว้ท้ายการ์ด</p>
+            <p>ปรับราคาและจำนวนฟีเจอร์ได้ 2–10 ข้อ เปิด Compare Plans เพื่อดูการ์ดสูงเท่ากันและปุ่มอยู่ท้ายการ์ดแม้เนื้อหายาวต่างกัน</p>
           </div>
           <div>
             <h4>Notification List</h4>
-            <p>ให้ข้อความใช้พื้นที่ที่เหลือและขึ้นบรรทัดใหม่ได้ วาง Avatar และ Badge ในแถวย่อยเพื่อให้ตำแหน่งสม่ำเสมอทั้งสถานะอ่านแล้วและยังไม่ได้อ่าน</p>
+            <p>แก้ข้อความและเวลาในแถวแรก ลองซ่อน Avatar หรือ Badge และสลับ Online กับ Read / Unread เพื่อดูว่ารายการจัดวางใหม่อย่างไร</p>
           </div>
         </div>
       </section>
