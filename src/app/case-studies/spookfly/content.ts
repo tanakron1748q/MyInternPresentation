@@ -88,7 +88,7 @@ export const spookfly = {
     },
     {
       category: "game-engine",
-      items: [{ name: "Phaser", icon: "phaser" }],
+      items: [{ name: "Phazer 3", icon: "phaser" }],
     },
     {
       category: "development",
