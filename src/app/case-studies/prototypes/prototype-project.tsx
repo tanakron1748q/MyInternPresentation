@@ -36,7 +36,7 @@ const technologies: TechnologyGroup[] = [
   },
   {
     category: "ai",
-    items: [{ name: "GLM", icon: "zai", details: "5.3 · Chat" }],
+    items: [{ name: "GLM 5.3", icon: "zai", details: "Chat" }],
   },
 ];
 
