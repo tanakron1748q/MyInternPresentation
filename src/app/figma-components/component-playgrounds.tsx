@@ -421,6 +421,47 @@ const icons: Readonly<Record<string, string>> = {
   Star: "★",
 };
 
+function ToggleChoice({
+  toggleLabel,
+  choiceLabel,
+  checked,
+  value,
+  options,
+  onToggle,
+  onChange,
+}: {
+  toggleLabel: string;
+  choiceLabel: string;
+  checked: boolean;
+  value: string;
+  options: readonly string[];
+  onToggle: (value: boolean) => void;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div>
+      <Toggle label={toggleLabel} checked={checked} onChange={onToggle} />
+      <div
+        data-expanded={checked}
+        inert={!checked}
+        aria-hidden={!checked}
+        className="grid grid-rows-[0fr] opacity-0 data-[expanded=true]:grid-rows-[1fr] data-[expanded=true]:opacity-100 motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-[220ms] motion-safe:ease-(--motion-ease)"
+      >
+        <div className="-mx-1 min-h-0 overflow-hidden px-1">
+          <div className="pt-2.5 pb-1">
+            <Choice
+              label={choiceLabel}
+              value={value}
+              options={options}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const buttonDefaults = {
   variant: "Primary",
   size: "Medium",
@@ -517,32 +558,24 @@ export function ButtonPlayground() {
         value={label}
         onChange={(value) => change("label", value)}
       />
-      <Toggle
-        label="Prefix"
+      <ToggleChoice
+        toggleLabel="Prefix"
+        choiceLabel="Prefix Icon"
         checked={leading}
-        onChange={(value) => change("leading", value)}
+        value={leadingIcon}
+        options={Object.keys(icons)}
+        onToggle={(value) => change("leading", value)}
+        onChange={(value) => change("leadingIcon", value)}
       />
-      {leading && (
-        <Choice
-          label="Prefix Icon"
-          value={leadingIcon}
-          options={Object.keys(icons)}
-          onChange={(value) => change("leadingIcon", value)}
-        />
-      )}
-      <Toggle
-        label="Suffix"
+      <ToggleChoice
+        toggleLabel="Suffix"
+        choiceLabel="Suffix Icon"
         checked={trailing}
-        onChange={(value) => change("trailing", value)}
+        value={trailingIcon}
+        options={Object.keys(icons)}
+        onToggle={(value) => change("trailing", value)}
+        onChange={(value) => change("trailingIcon", value)}
       />
-      {trailing && (
-        <Choice
-          label="Suffix Icon"
-          value={trailingIcon}
-          options={Object.keys(icons)}
-          onChange={(value) => change("trailingIcon", value)}
-        />
-      )}
       <Toggle
         label="Fill container"
         checked={fullWidth}
@@ -823,19 +856,15 @@ export function ProductPlayground() {
         value={title}
         onChange={(value) => change("title", value)}
       />
-      <Toggle
-        label="Show Badge"
+      <ToggleChoice
+        toggleLabel="Show Badge"
+        choiceLabel="Badge"
         checked={showBadge}
-        onChange={(value) => change("showBadge", value)}
+        value={badge}
+        options={Object.keys(badgeColors)}
+        onToggle={(value) => change("showBadge", value)}
+        onChange={(value) => change("badge", value)}
       />
-      {showBadge && (
-        <Choice
-          label="Badge"
-          value={badge}
-          options={Object.keys(badgeColors)}
-          onChange={(value) => change("badge", value)}
-        />
-      )}
       <Toggle
         label="Show Rating"
         checked={showRating}
