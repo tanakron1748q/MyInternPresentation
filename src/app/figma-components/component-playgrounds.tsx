@@ -16,7 +16,8 @@ const propertyLabel = "grid gap-1 text-home-muted";
 const propertyPair =
   "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2";
 const fieldControl =
-  "w-full min-w-0 min-h-9.5 rounded-md border px-2.5 py-1.5 text-[1rem] text-(color:--home-ink)";
+  "w-full min-w-0 min-h-9.5 rounded-md border px-2.5 py-1.5 text-(color:--home-ink)";
+const propertyFieldControl = `${fieldControl} text-[0.875rem]`;
 const propertyBorder = "border-[#e2e2e2]";
 const propertyRow = "flex items-center justify-between gap-2.5";
 const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
@@ -298,7 +299,7 @@ function Choice({
         aria-controls={`${id}-list`}
         aria-expanded={open}
         aria-activedescendant={open ? optionId(active) : undefined}
-        className={`${fieldControl} ${propertyBorder} ${buttonMotion} flex cursor-pointer items-center justify-between gap-1.5 bg-white text-start hover:bg-[#f7f7f7] aria-expanded:bg-[#f7f7f7]`}
+        className={`${propertyFieldControl} ${propertyBorder} ${buttonMotion} flex cursor-pointer items-center justify-between gap-1.5 bg-white text-start hover:bg-[#f7f7f7] aria-expanded:bg-[#f7f7f7]`}
         onClick={() => {
           if (!open && trigger.current && list.current) {
             trigger.current.focus();
@@ -378,7 +379,7 @@ function TextProperty({
     <label className={`${propertyLabel} ${propertyPair}`}>
       {label}
       <input
-        className={`${fieldControl} border-transparent bg-[#f3f3f3] hover:bg-[#ededed] focus:bg-white`}
+        className={`${propertyFieldControl} border-transparent bg-[#f3f3f3] hover:bg-[#ededed] focus:bg-white`}
         value={value}
         maxLength={100}
         onChange={(event) => onChange(event.target.value)}
@@ -706,7 +707,7 @@ export function InputPlayground() {
             </label>
           )}
           <input
-            className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} ${previewTransition} border-[#a5a1a0] bg-white aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052] motion-safe:transition-[background-color,border-color,color,outline-color]`}
+            className={`${fieldControl} ${state === "Focus" ? simulatedFocus : ""} ${disabledControl} ${previewTransition} border-[#a5a1a0] bg-white text-[1rem] aria-[invalid=true]:border-(color:--primary) data-[state=Filled]:bg-(color:--home-wash) data-[state=Success]:border-[#288052] motion-safe:transition-[background-color,border-color,color,outline-color]`}
             data-state={state}
             id={fieldId}
             type={field.type}
