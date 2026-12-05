@@ -87,6 +87,7 @@ function Playground({
   preview,
   previewChange,
   previewStatus,
+  className = "",
   children,
   onReset,
 }: {
@@ -94,6 +95,7 @@ function Playground({
   preview: ReactNode;
   previewChange: string;
   previewStatus?: string;
+  className?: string;
   children: ReactNode;
   onReset: () => void;
 }) {
@@ -138,7 +140,7 @@ function Playground({
         role="group"
         lang="en"
         aria-label={`${name} playground`}
-        className={playgroundPanel}
+        className={`${playgroundPanel} ${className}`}
       >
         <div
           ref={canvas}
@@ -165,7 +167,7 @@ function Playground({
             <strong>Properties</strong>
             <button
               type="button"
-              className={`${buttonMotion} ${propertyBorder} cursor-pointer rounded-md border bg-white px-2.5 py-1.5 text-(color:--accent-deep) hover:bg-(color:--accent-wash)`}
+              className={`${buttonMotion} ${propertyBorder} cursor-pointer rounded-md border bg-white px-2.5 py-1.5 text-(color:--accent-deep) [--playground-focus:var(--home-muted)] hover:bg-(color:--accent-wash)`}
               onClick={onReset}
             >
               Reset
@@ -395,19 +397,28 @@ function TextProperty({
   value,
   onChange,
   type = "text",
+  stacked = false,
+  max,
+  step,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  type?: "text" | "password";
+  type?: "text" | "password" | "number";
+  stacked?: boolean;
+  max?: number;
+  step?: string;
 }) {
   return (
-    <label className={`${propertyLabel} ${propertyPair}`}>
+    <label className={stacked ? propertyLabel : `${propertyLabel} ${propertyPair}`}>
       {label}
       <input
         className={`${propertyFieldControl} border-transparent bg-[#f3f3f3] hover:bg-[#ededed] focus:bg-white`}
         type={type}
         value={value}
+        min={type === "number" ? 0 : undefined}
+        max={max}
+        step={step}
         maxLength={100}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -1061,151 +1072,426 @@ export function InputPlayground() {
   );
 }
 
+const productPalette = [
+  "[--demo-primary:#5e43e7] [--demo-disabled:#d8d8dc] [--demo-disabled-border:#d8d8dc] [--demo-disabled-ink:#444452]",
+  "[--playground-focus:var(--demo-primary)]",
+].join(" ");
+
 const badgeColors: Readonly<Record<string, string>> = {
-  NEW: "bg-[#d9f1e5] text-[#16462f]",
-  SALE: "bg-[#fce1dd] text-[#832416]",
-  HOT: "bg-[#fce3d2] text-[#833013]",
-  LIMITED: "bg-[#ece3fd] text-[#503181]",
-  "BEST SELLER": "bg-[#f9e9ba] text-[#553703]",
+  NEW: "bg-[#138054]",
+  SALE: "bg-[#c62948]",
+  HOT: "bg-[#c34614]",
+  LIMITED: "bg-[#6334d2]",
+  "BEST SELLER": "bg-[#8239e1]",
 };
 
 const productDefaults = {
   layout: "Normal",
+  state: "Default",
   theme: "Light",
   stock: "In Stock",
+  preview: "Product",
+  imageRatio: "Auto",
   title: "CODESMASH Helmet",
-  showBadge: true,
+  price: "790",
+  oldPrice: "990",
+  discount: "20",
+  rating: "4.8",
+  reviewCount: "128",
   badge: "NEW",
+  showImage: true,
+  showBadge: true,
+  showDiscount: false,
+  showFavorite: true,
   showRating: true,
+  showReviewCount: true,
+  showStock: true,
+  showShipping: false,
   showCart: true,
 };
+
+type ProductProperties = typeof productDefaults;
+
+const productNumberFields = [
+  { key: "price", label: "Price (฿)", step: "0.01" },
+  { key: "oldPrice", label: "Old Price (฿)", step: "0.01" },
+  { key: "discount", label: "Discount %", max: 100, step: "0.1" },
+  { key: "rating", label: "Rating", max: 5, step: "0.1" },
+  { key: "reviewCount", label: "Review Count", step: "1" },
+] as const satisfies readonly {
+  key: keyof ProductProperties;
+  label: string;
+  max?: number;
+  step: string;
+}[];
+
+const productVisibility = [
+  { key: "showDiscount", label: "Show Discount" },
+  { key: "showFavorite", label: "Show Favorite Button" },
+  { key: "showRating", label: "Show Rating" },
+  { key: "showReviewCount", label: "Show Review Count" },
+  { key: "showStock", label: "Show Stock Status" },
+  { key: "showShipping", label: "Show Free Shipping" },
+  { key: "showCart", label: "Show Add to Cart Button" },
+] as const;
+
+const helmetSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/case-studies/codesmash/company-helmet-3d.webp`;
+const productNumberFormat = new Intl.NumberFormat("en-TH", {
+  maximumFractionDigits: 2,
+});
+
+function formatProductNumber(value: string, max = Infinity) {
+  if (value === "" || !Number.isFinite(Number(value))) return "";
+  return productNumberFormat.format(Math.min(max, Math.max(0, Number(value))));
+}
+
+const productIconPaths = {
+  cart: "M2 3h2l2.4 10h10.7l2-7H5m2 11h.01m9 0h.01",
+  box: "M2 7l8-4 8 4v9l-8 4-8-4V7Zm0 0 8 4 8-4m-8 4v9M6 5l8 4",
+  truck: "M1 4h11v10H1zm11 4h4l3 3v3h-7m-7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",
+  heart: "M10 18.5 3.3 12.1C-1 8 4.1 1.9 8.7 5.9L10 7l1.3-1.1C15.9 1.9 21 8 16.7 12.1Z",
+};
+
+function ProductIcon({ name, filled = false }: { name: keyof typeof productIconPaths; filled?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 22" className="size-4 shrink-0" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d={productIconPaths[name]} />
+    </svg>
+  );
+}
+
+function ProductBadge({ badge }: { badge: string }) {
+  return (
+    <span className={`me-auto min-w-0 rounded px-1.5 py-0.5 text-[0.625rem] leading-tight font-bold wrap-anywhere text-white ${badgeColors[badge]}`}>
+      {badge}
+    </span>
+  );
+}
+
+function ProductRating({ rating, reviewCount }: { rating: string; reviewCount: string }) {
+  if (!rating && !reviewCount) return null;
+
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-1 text-xs tabular-nums">
+      {rating && (
+        <span aria-label={`Rating ${rating} out of 5 stars`}>
+          <span className="me-0.5 text-[#fdac21]" aria-hidden="true">★</span>
+          {rating}
+        </span>
+      )}
+      {reviewCount && (
+        <span aria-label={`${reviewCount} reviews`} className="opacity-80">
+          {rating ? `(${reviewCount})` : `${reviewCount} reviews`}
+        </span>
+      )}
+    </div>
+  );
+}
+
+const productSurface = [
+  "group/product grid overflow-hidden rounded-xl border border-[#dbd9f2] bg-(--product-surface) text-[#151840] [--product-surface:#fefefe] [--product-image-bg:#f3f3f3]",
+  "data-[theme=Dark]:border-[#3c3c46] data-[theme=Dark]:text-white data-[theme=Dark]:[--product-surface:#212125] data-[theme=Dark]:[--product-image-bg:#19191d]",
+].join(" ");
+
+function ProductPlaceholder({
+  theme,
+  preview,
+  notified,
+  onAction,
+}: {
+  theme: string;
+  preview: string;
+  notified: boolean;
+  onAction: () => void;
+}) {
+  if (preview === "Skeleton Loading") {
+    return (
+      <div className={`${productSurface} w-60 gap-3 p-3`} data-theme={theme} role="status">
+        <span className="sr-only">Loading product</span>
+        <div className="grid gap-3 group-data-[theme=Dark]/product:[--skeleton-color:#46444d]" aria-hidden="true">
+          <div className={`aspect-video ${skeletonBar} bg-(--skeleton-color,#d9dde2)!`} />
+          <div className={`h-3 w-4/5 ${skeletonBar} bg-(--skeleton-color,#d9dde2)!`} />
+          <div className={`h-3 w-2/5 ${skeletonBar} bg-(--skeleton-color,#d9dde2)!`} />
+          <div className={`h-8 ${skeletonBar} bg-(--skeleton-color,#d9dde2)!`} />
+        </div>
+      </div>
+    );
+  }
+
+  const empty = preview === "Empty Product";
+
+  return (
+    <div className={`${productSurface} w-60 justify-items-center gap-2 p-5 text-center`} data-theme={theme}>
+      <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-[#f0f3fa] text-[#63749a] group-data-[theme=Dark]/product:bg-white/10 group-data-[theme=Dark]/product:text-[#adb9d1] [&>svg]:size-7">
+        <ProductIcon name="box" />
+      </span>
+      <strong>{empty ? "No products found" : "Out of Stock"}</strong>
+      {!empty && <p className="text-xs opacity-80">This product is temporarily unavailable.</p>}
+      <button
+        type="button"
+        className={demoButton}
+        data-size="Small"
+        data-state={notified && !empty ? "Disabled" : "Default"}
+        disabled={notified && !empty}
+        onClick={onAction}
+      >
+        {empty ? "Browse All Products" : "Notify Me"}
+      </button>
+      {!empty && <span role="status" className={feedback}>{notified && "Notification requested (demo)."}</span>}
+    </div>
+  );
+}
+
+function ProductCard({
+  product,
+  favorite,
+  quantity,
+  onFavorite,
+  onAdd,
+}: {
+  product: ProductProperties;
+  favorite: boolean;
+  quantity: number;
+  onFavorite: () => void;
+  onAdd: () => void;
+}) {
+  const {
+    layout, state, theme, stock, imageRatio, title, badge, showImage, showBadge,
+    showDiscount, showFavorite, showRating, showReviewCount, showStock, showShipping, showCart,
+  } = product;
+  const soldOut = stock === "Out of Stock";
+  const disabled = state === "Disabled";
+  const compact = layout === "Compact";
+  const horizontal = layout === "Horizontal";
+  const sideLayout = compact || horizontal;
+  const portrait = imageRatio === "Portrait (4:5)" || (imageRatio === "Auto" && horizontal);
+  const showPhotoFavorite = showFavorite && !sideLayout;
+  const hasMedia = showImage || showBadge || showPhotoFavorite;
+  const price = formatProductNumber(product.price);
+  const oldPrice = showDiscount ? formatProductNumber(product.oldPrice) : "";
+  const discount = showDiscount ? formatProductNumber(product.discount, 100) : "";
+  const rating = showRating ? formatProductNumber(product.rating, 5) : "";
+  const reviewCount = showReviewCount ? formatProductNumber(product.reviewCount) : "";
+  const photoDiscount = compact && showImage && discount;
+  const discountLabel = discount && (
+    <span className="rounded bg-[#d62d65] px-1.5 py-0.5 text-[0.625rem] leading-tight font-bold text-white">−{discount}%</span>
+  );
+  const favoriteButton = showFavorite && (
+    <button
+      type="button"
+      aria-label="Favorite product"
+      aria-pressed={favorite}
+      disabled={disabled}
+      className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-transparent p-0 text-inherit aria-pressed:text-[#e72e5b] group-data-[state=Selected]/product:aria-pressed:text-[#704dff] disabled:cursor-not-allowed [&>svg]:size-5.5"
+      onClick={onFavorite}
+    >
+      <ProductIcon name="heart" filled={favorite} />
+    </button>
+  );
+  const productTitle = (
+    <strong className="min-w-0 leading-snug wrap-anywhere whitespace-pre-wrap group-data-[layout=Featured]/product:text-base">{title}</strong>
+  );
+  const productRating = <ProductRating rating={rating} reviewCount={reviewCount} />;
+  const productPrice = (price || oldPrice || (discount && !photoDiscount)) && (
+    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
+      {price && <strong>฿{price}</strong>}
+      {oldPrice && <del aria-label={`Old price ฿${oldPrice}`} className="text-xs opacity-75">฿{oldPrice}</del>}
+      {!photoDiscount && discountLabel}
+    </div>
+  );
+  const cartButton = showCart && (
+    <button
+      type="button"
+      className={`${demoButton} ${compact && !soldOut ? "min-w-8 shrink-0 [--button-icon-padding:0px]" : ""}`}
+      data-size="Small"
+      data-full-width={!sideLayout}
+      data-state={soldOut || disabled ? "Disabled" : "Default"}
+      disabled={soldOut || disabled}
+      aria-label={compact && !soldOut ? "Add to Cart" : undefined}
+      onClick={onAdd}
+    >
+      {!horizontal && <ProductIcon name="cart" />}
+      {soldOut ? "Out of Stock" : !compact && "Add to Cart"}
+    </button>
+  );
+
+  return (
+    <div className="w-full max-w-xl @container">
+      <article
+        data-layout={layout}
+        data-state={state}
+        data-theme={theme}
+        data-side-media={showImage}
+        data-sold-out={soldOut}
+        className={[
+          productSurface,
+          "mx-auto w-60 max-w-full data-[layout=Compact]:w-80 data-[layout=Horizontal]:w-88 data-[layout=Featured]:w-full",
+          "data-[layout=Compact]:text-xs data-[layout=Compact]:p-2 @min-[14rem]:data-[layout=Compact]:data-[side-media=true]:grid-cols-[minmax(0,10fr)_minmax(0,11fr)]",
+          "data-[layout=Horizontal]:p-2.5 @min-[15rem]:data-[layout=Horizontal]:data-[side-media=true]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]",
+          "@min-[24rem]:data-[layout=Featured]:data-[side-media=true]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]",
+          "data-[state=Selected]:ring-2 data-[state=Selected]:ring-(--demo-primary) data-[state=Hover]:shadow-md data-[state=Default]:hover:shadow-md data-[state=Disabled]:opacity-70",
+          "motion-safe:transition-[background-color,border-color,box-shadow,color] motion-safe:duration-200",
+        ].join(" ")}
+      >
+        {hasMedia && (
+          <div className={`relative grid min-w-0 place-items-center ${sideLayout && showImage ? "self-center overflow-hidden rounded-lg" : ""}`}>
+            {showImage && (
+              <Image
+                className={`block h-auto w-full bg-(--product-image-bg) object-contain group-data-[state=Disabled]/product:grayscale group-data-[sold-out=true]/product:grayscale ${portrait ? "aspect-4/5" : "aspect-video"}`}
+                src={helmetSrc}
+                alt=""
+                width={240}
+                height={240}
+                unoptimized
+              />
+            )}
+            {(showBadge || showPhotoFavorite || photoDiscount) && (
+              <div className={`flex w-full items-start gap-1 ${sideLayout ? "flex-wrap p-1.5" : "justify-end p-2"} ${showImage ? "absolute inset-x-0 top-0" : ""} ${showImage && showPhotoFavorite ? "pe-10.5" : ""}`}>
+                {photoDiscount && discountLabel}
+                {showBadge && <ProductBadge badge={badge} />}
+                {showPhotoFavorite && (
+                  <div
+                    className={`grid shrink-0 place-items-center bg-(--product-surface) ${showImage ? "absolute inset-e-0 top-0 size-9.5 rounded-es-2xl" : ""}`}
+                  >
+                    {favoriteButton}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+        <div className={`min-w-0 ${sideLayout ? "flex flex-col gap-1.5 p-1 ps-2" : "grid content-center gap-2 p-3 group-data-[layout=Featured]/product:p-4"}`}>
+          {horizontal ? (
+            <div className="flex items-start justify-between gap-1">
+              <div className="grid min-w-0 gap-1.5">
+                {productTitle}
+                {productRating}
+              </div>
+              {favoriteButton}
+            </div>
+          ) : compact ? (
+            <div className={`relative grid gap-1.5 ${showFavorite ? "min-h-8 pe-8" : ""}`}>
+              {productRating}
+              {productTitle}
+              {showFavorite && <div className="absolute inset-e-0 top-0">{favoriteButton}</div>}
+            </div>
+          ) : (
+            <>
+              {productRating}
+              {productTitle}
+              {productPrice}
+            </>
+          )}
+          {(showStock || showShipping) && (
+            <div className="flex flex-wrap gap-x-2 gap-y-1 text-[0.6875rem]">
+              {showShipping && <span className="inline-flex items-center gap-1 [&>svg]:text-[#9e6317] group-data-[theme=Dark]/product:[&>svg]:text-[#fdac21]"><ProductIcon name="truck" />Free Shipping</span>}
+              {showStock && (
+                <span className={soldOut ? "font-semibold opacity-80" : "font-semibold text-[#16754e] group-data-[theme=Dark]/product:text-[#70e1ab]"}>
+                  {soldOut ? "Out of Stock" : "✓ In Stock"}
+                </span>
+              )}
+            </div>
+          )}
+          {sideLayout && (productPrice || showCart) && (
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+              {productPrice}
+              {cartButton}
+            </div>
+          )}
+          {!sideLayout && cartButton}
+          <span role="status" className={feedback}>{showCart && quantity > 0 && `Cart quantity ${quantity}`}</span>
+        </div>
+      </article>
+    </div>
+  );
+}
 
 export function ProductPlayground() {
   const { properties, change, reset } = useProperties(productDefaults);
   const [quantity, setQuantity] = useState(0);
-  const {
-    layout,
-    theme,
-    stock,
-    title,
-    showBadge,
-    badge,
-    showRating,
-    showCart,
-  } = properties;
-  const inStock = stock === "In Stock";
-  const imageSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/case-studies/codesmash/company-helmet-3d.webp`;
+  const [favorite, setFavorite] = useState<boolean | null>(null);
+  const [notified, setNotified] = useState(false);
+  const isFavorite = favorite ?? properties.state === "Selected";
 
   return (
     <Playground
       name="Product Card"
-      previewChange={JSON.stringify([properties, quantity])}
+      className={productPalette}
+      previewChange={JSON.stringify(properties)}
       onReset={() => {
         reset();
         setQuantity(0);
+        setFavorite(null);
+        setNotified(false);
       }}
       preview={
-        <div
-          className={`${previewTransition} group/product grid w-60 overflow-hidden rounded-xl border border-home-line bg-white data-[theme=Dark]:border-[#49474e] data-[theme=Dark]:bg-[#25242a] data-[theme=Dark]:text-white data-[theme=Dark]:scheme-dark data-[layout=Compact]:w-42 data-[layout=Featured]:w-84 data-[layout=Horizontal]:w-92 data-[layout=Horizontal]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] motion-safe:transition-[width,background-color,border-color,color]`}
-          data-layout={layout}
-          data-theme={theme}
-        >
-          <div className="relative grid place-items-center bg-[#e9e4e0]">
-            <Image
-              className="block aspect-[16/10] h-auto w-full object-contain group-data-[layout=Compact]/product:aspect-2/1"
-              src={imageSrc}
-              alt="CODESMASH Helmet"
-              width={240}
-              height={240}
-              unoptimized
-            />
-            {showBadge && (
-              <span
-                className={`absolute inset-bs-2 inset-s-2 rounded-md px-2 py-0.5 text-[0.75rem] font-bold ${badgeColors[badge]}`}
-                data-badge={badge}
-              >
-                {badge}
-              </span>
-            )}
-          </div>
-          <div className="grid min-w-0 content-start gap-1.5 p-3">
-            <strong className="group-data-[layout=Featured]/product:text-[1.125rem]">
-              {title}
-            </strong>
-            <span>฿790</span>
-            {showRating && (
-              <span aria-label="Rating 4.8 out of 5 stars">
-                <span
-                  className="text-[#a36100] group-data-[theme=Dark]/product:text-[#ffca72]"
-                  aria-hidden="true"
-                >
-                  ★
-                </span>{" "}
-                4.8
-              </span>
-            )}
-            {showCart && (
-              <button
-                type="button"
-                className={demoButton}
-                data-variant="Primary"
-                data-size="Small"
-                data-state={inStock ? "Default" : "Disabled"}
-                disabled={!inStock}
-                onClick={() => setQuantity((count) => count + 1)}
-              >
-                {inStock ? "Add to Cart" : "Out of Stock"}
-              </button>
-            )}
-            <span className={feedback} role="status">
-              {quantity > 0 && `Cart quantity ${quantity}`}
-            </span>
-          </div>
-        </div>
+        properties.preview === "Product" ? (
+          <ProductCard
+            product={properties}
+            favorite={isFavorite}
+            quantity={quantity}
+            onFavorite={() => setFavorite(!isFavorite)}
+            onAdd={() => setQuantity((count) => count + 1)}
+          />
+        ) : (
+          <ProductPlaceholder
+            theme={properties.theme}
+            preview={properties.preview}
+            notified={notified}
+            onAction={() => {
+              if (properties.preview === "Empty Product") change("preview", "Product");
+              else setNotified(true);
+            }}
+          />
+        )
       }
     >
+      <Choice label="Card Style" value={properties.layout} options={["Normal", "Compact", "Horizontal", "Featured"]} onChange={(value) => change("layout", value)} />
       <Choice
-        label="Card Style"
-        value={layout}
-        options={["Normal", "Compact", "Horizontal", "Featured"]}
-        onChange={(value) => change("layout", value)}
+        label="State"
+        value={properties.state}
+        options={["Default", "Hover", "Selected", "Disabled"]}
+        onChange={(value) => {
+          change("state", value);
+          setFavorite(null);
+        }}
       />
-      <Choice
-        label="Theme"
-        value={theme}
-        options={["Light", "Dark"]}
-        onChange={(value) => change("theme", value)}
-      />
-      <Choice
-        label="Stock Status"
-        value={stock}
-        options={["In Stock", "Out of Stock"]}
-        onChange={(value) => change("stock", value)}
-      />
-      <TextProperty
-        label="Product Name"
-        value={title}
-        onChange={(value) => change("title", value)}
-      />
-      <ToggleChoice
-        toggleLabel="Show Badge"
-        choiceLabel="Badge"
-        checked={showBadge}
-        value={badge}
-        options={Object.keys(badgeColors)}
-        onToggle={(value) => change("showBadge", value)}
-        onChange={(value) => change("badge", value)}
-      />
-      <Toggle
-        label="Show Rating"
-        checked={showRating}
-        onChange={(value) => change("showRating", value)}
-      />
-      <Toggle
-        label="Show Add to Cart Button"
-        checked={showCart}
-        onChange={(value) => change("showCart", value)}
-      />
+      <Choice label="Theme" value={properties.theme} options={["Light", "Dark"]} onChange={(value) => change("theme", value)} />
+      <Choice label="Stock Status" value={properties.stock} options={["In Stock", "Out of Stock"]} onChange={(value) => change("stock", value)} />
+      <Choice label="Preview" value={properties.preview} options={["Product", "Skeleton Loading", "Empty Product", "Out of Stock"]} onChange={(value) => change("preview", value)} />
+      <ProjectDisclosureItem title="Product data" className="border-bs border-home-line">
+        <div className="grid gap-2.5">
+          <TextProperty stacked label="Product Name" value={properties.title} onChange={(value) => change("title", value)} />
+          {productNumberFields.map(({ key, label, step, ...limits }) => (
+            <TextProperty key={key} label={label} type="number" step={step} {...limits} value={properties[key]} onChange={(value) => change(key, value)} />
+          ))}
+        </div>
+      </ProjectDisclosureItem>
+      <ProjectDisclosureItem title="Card elements" initiallyOpen className="border-y border-home-line">
+        <div className="grid gap-2.5">
+          <ToggleChoice
+            toggleLabel="Show Product Image"
+            choiceLabel="Image Ratio"
+            checked={properties.showImage}
+            value={properties.imageRatio}
+          options={["Auto", "Landscape (16:9)", "Portrait (4:5)"]}
+            onToggle={(value) => change("showImage", value)}
+            onChange={(value) => change("imageRatio", value)}
+          />
+          <ToggleChoice
+            toggleLabel="Show Badge"
+            choiceLabel="Badge"
+            checked={properties.showBadge}
+            value={properties.badge}
+            options={Object.keys(badgeColors)}
+            onToggle={(value) => change("showBadge", value)}
+            onChange={(value) => change("badge", value)}
+          />
+          {productVisibility.map(({ key, label }) => (
+            <Toggle key={key} label={label} checked={properties[key]} onChange={(value) => change(key, value)} />
+          ))}
+        </div>
+      </ProjectDisclosureItem>
     </Playground>
   );
 }

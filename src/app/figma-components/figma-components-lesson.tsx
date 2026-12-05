@@ -94,11 +94,11 @@ export function FigmaComponentsLesson() {
         <div className={projectClasses.cmsDetails}>
           <div>
             <h4>Variants</h4>
-            <p>เลือกเลย์เอาต์ Normal, Compact, Horizontal หรือ Featured รวมถึงสถานะของการ์ดและธีม Light หรือ Dark</p>
+            <p>เลือกเลย์เอาต์ Normal, Compact, Horizontal หรือ Featured สลับสถานะ Default, Hover, Selected และ Disabled แล้วลองทั้งธีม Light และ Dark รวมถึงตัวอย่าง Skeleton Loading, Empty Product และ Out of Stock</p>
           </div>
           <div>
             <h4>Component Properties</h4>
-            <p>เปิดให้แก้ชื่อสินค้าและเปิดหรือปิด Badge, Rating และปุ่ม Add to Cart จาก instance ของการ์ด</p>
+            <p>แก้ชื่อ ราคา ราคาก่อนลด เปอร์เซ็นต์ส่วนลด คะแนน และจำนวนรีวิว จากนั้นลองซ่อนองค์ประกอบทีละส่วน หรือสลับรูปสินค้าระหว่างแนวตั้ง 4:5 กับแนวนอน 16:9</p>
           </div>
           <div>
             <h4>Instance Swap</h4>

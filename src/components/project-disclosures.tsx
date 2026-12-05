@@ -9,14 +9,15 @@ export type ProjectDisclosure = {
   content: ReactNode;
 };
 
-export function ProjectDisclosureItem({ title, heading, children, className = "" }: {
+export function ProjectDisclosureItem({ title, heading, children, className = "", initiallyOpen }: {
   title: string;
   heading?: string;
   children: ReactNode;
   className?: string;
+  initiallyOpen?: boolean;
 }) {
   return (
-    <details className={`project-disclosure ${className}`}>
+    <details open={initiallyOpen} className={`project-disclosure ${className}`}>
       <summary className={heading
         ? `${summary} grid-cols-[minmax(0,15.625rem)_minmax(0,1fr)_auto] portfolio-mobile:grid-cols-[minmax(0,1fr)_auto]`
         : `${summary} grid-cols-[minmax(0,1fr)_auto]`}>
