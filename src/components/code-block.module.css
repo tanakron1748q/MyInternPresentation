@@ -30,7 +30,7 @@
   padding: 0.25rem calc(var(--code-gutter) - 0.5rem) 0.25rem var(--code-gutter);
   border-block-end: 1px solid var(--code-border);
   color: var(--code-muted);
-  font: 500 0.9375rem/1.45 var(--font-reading);
+  font: 400 0.875rem/1.45 var(--font-reading);
 }
 
 .copyButton {
