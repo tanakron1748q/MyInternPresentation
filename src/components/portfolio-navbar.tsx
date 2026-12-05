@@ -154,7 +154,7 @@ export function PortfolioNavbar() {
               >
                 {label} <span aria-hidden="true" className="portfolio-nav-chevron" />
               </button>
-              <ul id={`portfolio-${id}`} className="portfolio-nav-links absolute inset-e-0 inset-bs-[calc(100%+0.25rem)] m-0 hidden min-w-44 list-none rounded-xl border border-[#e8e8e8] bg-white p-1.5 shadow-[0_0.5rem_1.5rem_rgb(0_0_0/9%)] navbar-mobile:static navbar-mobile:min-w-0 navbar-mobile:border-0 navbar-mobile:p-0 navbar-mobile:shadow-none">
+              <ul id={`portfolio-${id}`} className="portfolio-nav-links absolute inset-s-0 inset-bs-[calc(100%+0.25rem)] m-0 hidden min-w-44 list-none rounded-xl border border-[#e8e8e8] bg-white p-1.5 shadow-[0_0.5rem_1.5rem_rgb(0_0_0/9%)] navbar-mobile:static navbar-mobile:min-w-0 navbar-mobile:border-0 navbar-mobile:p-0 navbar-mobile:shadow-none">
                 {links.map((link) => (
                   <li key={link.id}>
                     <a className="flex min-h-11 items-center rounded-lg px-3 whitespace-nowrap no-underline navbar-mobile:ps-6 navbar-mobile:wrap-anywhere navbar-mobile:whitespace-normal" href={`#${link.id}`} aria-current={sectionCurrent(link.id)} onClick={closeMenus}>

@@ -58,6 +58,13 @@
   display: block;
 }
 
+@media (46rem < width < 86rem) {
+  /* Projects sits next to the viewport edge on narrower desktops. */
+  .portfolio-nav-menu > div:last-child .portfolio-nav-links {
+    inset-inline: auto 0;
+  }
+}
+
 @media (max-width: 46rem) {
   .portfolio-nav-toggle:is(:hover, [aria-expanded="true"]) {
     background: var(--accent-wash);
