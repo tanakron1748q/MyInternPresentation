@@ -1,5 +1,4 @@
 import { CodeBlock } from "@/components/code-block";
-import codeStyles from "@/components/code-block.module.css";
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import styles from "@/components/project-page.module.css";
 import lessonStyles from "./git-workflow.module.css";
@@ -44,10 +43,6 @@ const conflict = [
   ">>>>>>> origin/develop",
 ].join("\n");
 
-function highlightCommand(command: string) {
-  return <><span className={codeStyles.tokenFunction}>git</span>{command.slice(3)}</>;
-}
-
 export function GitWorkflowLesson() {
   return (
     <PortfolioContextSection id="git-workflow" title={title} intro={intro}>
@@ -72,7 +67,7 @@ export function GitWorkflowLesson() {
             <li key={title}>
               <h4>{title}</h4>
               <p>{description}</p>
-              <CodeBlock caption="Terminal" language="Shell" source={commands.join("\n")} highlightLine={highlightCommand} terminal />
+              <CodeBlock language="bash" source={commands.join("\n")} />
             </li>
           ))}
         </ol>
@@ -83,7 +78,7 @@ export function GitWorkflowLesson() {
         <p className={styles.sectionIntro}>
           ถ้าสาขาฟีเจอร์กับ develop แก้ระยะห่างของการ์ดในบรรทัดเดียวกัน ให้ใช้ <code>git status</code> ดูไฟล์ที่ขัดแย้งกัน แล้วเปิดดูการเปลี่ยนแปลงทั้งสองฝั่ง
         </p>
-        <CodeBlock caption="blog.css" language="เครื่องหมายจาก Git" source={conflict} />
+        <CodeBlock language="css" filename="blog.css" source={conflict} />
         <p className={styles.sectionIntro}>
           คุยกับทีมและคงระยะ 24px บนเดสก์ท็อป โดยใช้ Media Query ลดเป็น 12px บนมือถือ เอาเครื่องหมายขัดแย้งออก แล้วทดสอบทั้งสองขนาดจอ จากนั้นใช้ <code>git add blog.css</code> เพื่อบันทึกว่าแก้ไฟล์แล้ว และใช้ <code>git merge --continue</code> เพื่อจบการรวมก่อนส่งงาน
         </p>

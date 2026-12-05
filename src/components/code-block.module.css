@@ -1,63 +1,67 @@
-.editor {
-  /* Dracula Official editor background, foreground, and selection colors. */
-  --dracula-selection: #44475a;
-  --editor-gutter: clamp(0.875rem, 2.25vw, 1.5rem);
+.block {
+  --code-surface: #f7f7f7;
+  --code-header: #f2f2f2;
+  --code-border: #e0e0e0;
+  --code-text: #242424;
+  --code-muted: #555;
+  --code-hover: #e5e5e5;
+  --code-active: #dcdcdc;
+  --code-focus: #555;
+  --code-success: #23633b;
+  --code-gutter: clamp(0.75rem, 2vw, 1rem);
+
   display: flex;
   min-inline-size: 0;
-  flex: 1;
+  max-inline-size: 100%;
   flex-direction: column;
   margin-block-start: 0.625rem;
   overflow: hidden;
-  border: 1px solid var(--dracula-selection);
-  border-radius: 0.75rem;
-  background: #282a36;
-  color: #f8f8f2;
+  border: 1px solid var(--code-border);
+  border-radius: 0.875rem;
+  background: var(--code-surface);
+  color: var(--code-text);
+  color-scheme: light;
 }
 
-.editor ::selection {
-  background: var(--dracula-selection);
-}
-
-.editorCaption {
+.header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 0.75rem;
-  padding: 0.5rem var(--editor-gutter);
-  border-block-end: 1px solid var(--dracula-selection);
-  background: #191a21;
-  font: var(--weight-medium) 0.875rem/1.5 var(--font-reading);
+  gap: 0.5rem;
+  padding: 0.125rem 0.375rem 0.125rem var(--code-gutter);
+  border-block-end: 1px solid var(--code-border);
+  background: var(--code-header);
+  color: var(--code-muted);
+  font: 500 0.8125rem/1.4 var(--font-reading);
 }
 
-.editorTitle,
-.editorActions,
+.metadata,
 .copyButton {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.terminalIcon {
-  display: grid;
-  place-content: center;
-  inline-size: 1rem;
-  block-size: 0.875rem;
-  border: 1px solid currentColor;
-  border-radius: 0.2rem;
-  font: 0.625rem/1 ui-monospace, Menlo, monospace;
+.metadata {
+  min-inline-size: 0;
 }
 
-.editorLanguage {
-  color: #bd93f9;
-  font: 0.8125rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+.filename {
+  overflow: hidden;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid var(--code-border);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .copyButton {
-  min-block-size: 2.75rem;
+  flex: none;
+  justify-content: center;
+  min-block-size: 2rem;
+  min-inline-size: 4.875rem;
   padding-inline: 0.5rem;
   border: 0;
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -66,15 +70,25 @@
 }
 
 .copyButton:hover {
-  background: var(--dracula-selection);
+  background: var(--code-hover);
+  color: var(--code-text);
 }
 
-.copyButton:focus-visible {
-  outline: 2px solid #bd93f9;
+.copyButton:active {
+  background: var(--code-active);
+}
+
+.copyButton[data-status="copied"] {
+  color: var(--code-success);
+}
+
+.block :is(.copyButton, .code):focus-visible {
+  outline: 2px solid var(--code-focus);
   outline-offset: -2px;
 }
 
-.copyIcon {
+.copyIcon,
+.checkIcon {
   position: relative;
   inline-size: 1rem;
   block-size: 1rem;
@@ -83,10 +97,10 @@
 .copyIcon::before,
 .copyIcon::after {
   position: absolute;
-  inline-size: 0.65rem;
-  block-size: 0.65rem;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
   border: 1px solid currentColor;
-  border-radius: 0.18rem;
+  border-radius: 0.1875rem;
   content: "";
 }
 
@@ -96,69 +110,77 @@
 
 .copyIcon::after {
   inset: auto auto 0 0;
-  background: #191a21;
+  background: var(--code-header);
 }
 
 .copyButton:hover .copyIcon::after {
-  background: var(--dracula-selection);
+  background: var(--code-hover);
 }
 
-.editor pre {
+.copyButton:active .copyIcon::after {
+  background: var(--code-active);
+}
+
+.checkIcon::before {
+  position: absolute;
+  inset: 0.125rem 0.25rem auto auto;
+  inline-size: 0.375rem;
+  block-size: 0.625rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+/* Only the code area scrolls, keeping the language and Copy control visible. */
+.code {
+  min-inline-size: 0;
+  max-block-size: min(32rem, 65svh);
+  overflow: auto;
   margin: 0;
-  padding: clamp(1rem, 2.5vw, 1.5rem) var(--editor-gutter);
-  font: 0.875rem/1.9 ui-monospace, Menlo, Consolas, monospace;
-  tab-size: 2;
-  white-space: normal;
+  padding: 0.625rem var(--code-gutter) 0.75rem;
+  font: 0.875rem/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  tab-size: 4;
+  white-space: pre;
 }
 
-.editor code {
+.code code {
   font: inherit;
 }
 
-.codeLine {
-  display: grid;
-  grid-template-columns: minmax(2ch, max-content) minmax(0, 1fr);
-  gap: 0.75rem;
-  min-block-size: 1lh;
+.code span {
+  color: var(--token-light, inherit);
 }
 
-.lineNumber {
-  color: #a7a8b8;
-  text-align: end;
-  user-select: none;
+@media (prefers-color-scheme: dark) {
+  .block {
+    --code-surface: #1c1c1c;
+    --code-header: #222;
+    --code-border: #393939;
+    --code-text: #f0f0f0;
+    --code-muted: #c1c1c1;
+    --code-hover: #343434;
+    --code-active: #424242;
+    --code-focus: #c1c1c1;
+    --code-success: #9dd9ab;
+    color-scheme: dark;
+  }
+
+  .code span {
+    color: var(--token-dark, inherit);
+  }
 }
 
-.lineNumber::before {
-  content: attr(data-number);
+@media (pointer: coarse) {
+  .copyButton {
+    min-block-size: 2.75rem;
+  }
 }
 
-.lineContent {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.tokenTag,
-.tokenKeyword {
-  color: #ff79c6;
-}
-
-.tokenAttribute,
-.tokenFunction {
-  color: #50fa7b;
-}
-
-.tokenAttribute {
-  font-style: italic;
-}
-
-.tokenString {
-  color: #f1fa8c;
-}
-
-.tokenType {
-  color: #8be9fd;
-}
-
-.tokenLiteral {
-  color: #bd93f9;
+@media (prefers-reduced-motion: no-preference) {
+  .copyButton,
+  .copyIcon::after {
+    transition: color var(--motion-fast) var(--motion-ease),
+      background-color var(--motion-fast) var(--motion-ease);
+  }
 }

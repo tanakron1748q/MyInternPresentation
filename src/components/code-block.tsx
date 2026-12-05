@@ -1,35 +1,43 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties } from "react";
+import { codeToTokensWithThemes, type BundledLanguage } from "shiki";
 import { CopyCodeButton } from "./copy-code-button";
 import styles from "./code-block.module.css";
 
-export function CodeBlock({ caption, language, source, highlightLine, terminal }: {
-  caption: string;
-  language: string;
+export async function CodeBlock({ language, source, filename }: {
+  language: BundledLanguage | "text";
   source: string;
-  highlightLine?: (line: string) => ReactNode;
-  terminal?: boolean;
+  filename?: string;
 }) {
+  const lines = await codeToTokensWithThemes(source, {
+    lang: language,
+    themes: {
+      light: "github-light",
+      dark: "github-dark-high-contrast",
+    },
+  });
+
   return (
-    <figure className={styles.editor}>
-      <figcaption className={styles.editorCaption}>
-        <span className={styles.editorTitle}>
-          {terminal && <span className={styles.terminalIcon} aria-hidden="true">›_</span>}
-          {caption}
+    <figure className={styles.block}>
+      <figcaption className={styles.header} lang="en">
+        <span className={styles.metadata}>
+          <span>{language}</span>
+          {filename && <span className={styles.filename} title={filename}>{filename}</span>}
         </span>
-        <span className={styles.editorActions}>
-          <span className={styles.editorLanguage}>{language}</span>
-          <CopyCodeButton source={source} />
-        </span>
+        <CopyCodeButton source={source} />
       </figcaption>
-      <pre><code>{source.split("\n").map((line, index) => (
-        <Fragment key={index}>
-          {index > 0 && "\n"}
-          <span className={styles.codeLine}>
-            <span className={styles.lineNumber} data-number={index + 1} aria-hidden="true" />
-            <span className={styles.lineContent}>{highlightLine ? highlightLine(line) : line}</span>
-          </span>
-        </Fragment>
-      ))}</code></pre>
+      <pre className={styles.code} tabIndex={0} role="region" aria-label={`Code: ${filename ?? language}`}>
+        <code>{lines.map((tokens, index) => (
+          <Fragment key={index}>
+            {index > 0 && "\n"}
+            {tokens.map(({ content, offset, variants }) => (
+              <span key={offset} style={{
+                "--token-light": variants.light.color,
+                "--token-dark": variants.dark.color,
+              } as CSSProperties}>{content}</span>
+            ))}
+          </Fragment>
+        ))}</code>
+      </pre>
     </figure>
   );
 }
