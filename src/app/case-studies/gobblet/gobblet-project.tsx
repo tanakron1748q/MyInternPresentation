@@ -5,6 +5,12 @@ import { projectClasses } from "@/components/project-classes";
 import { gobblet } from "./content";
 import styles from "./gobblet.module.css";
 
+const pieceClasses = {
+  light: "w-[52%] border bg-[#dedede]",
+  dark: "w-[52%] border bg-(--home-ink)",
+  stack: `w-[72%] border-2 bg-white ${styles.stack}`,
+};
+
 const boards: { size: 3 | 5; pieces: Partial<Record<number, "light" | "dark" | "stack">> }[] = [
   { size: 3, pieces: { 0: "light", 2: "dark", 4: "stack", 6: "dark", 8: "light" } },
   { size: 5, pieces: { 2: "light", 6: "dark", 8: "light", 12: "stack", 16: "light", 18: "dark", 22: "dark" } },
@@ -13,16 +19,16 @@ const boards: { size: 3 | 5; pieces: Partial<Record<number, "light" | "dark" | "
 function BoardPreview() {
   return (
     <figure className={projectClasses.heroFigure}>
-      <div className={styles.preview} aria-hidden="true">
+      <div className={`${projectClasses.demoFrame} grid grid-cols-2 gap-[clamp(0.75rem,3vw,2.125rem)] p-[clamp(0.75rem,2.2vw,1.625rem)]`} aria-hidden="true">
         {boards.map(({ size, pieces }) => (
-          <div className={styles.boardDemo} key={size}>
-            <span className={styles.boardLabel}>{size} × {size}</span>
-            <div className={`${styles.board} ${size === 5 ? styles.largeBoard : ""}`}>
+          <div className="grid justify-items-center gap-2.5" key={size}>
+            <span className="text-portfolio-small font-semibold text-home-muted">{size} × {size}</span>
+            <div className={`grid aspect-square w-full max-w-51 border-bs border-s border-[#999] bg-white ${size === 5 ? "grid-cols-5 grid-rows-5" : "grid-cols-3 grid-rows-3"}`}>
               {Array.from({ length: size * size }, (_, index) => {
                 const piece = pieces[index];
                 return (
-                  <span className={styles.cell} key={index}>
-                    {piece && <span className={`${styles.piece} ${styles[piece]}`} />}
+                  <span className="grid place-items-center border-be border-e border-[#999]" key={index}>
+                    {piece && <span className={`grid aspect-square place-items-center rounded-[50%] border-(--home-ink) ${pieceClasses[piece]}`} />}
                   </span>
                 );
               })}
@@ -43,7 +49,7 @@ export function GobbletProject() {
           <p className={projectClasses.eyebrow}>โปรเจกต์ถัดไป</p>
           <h2 id="gobblet-title" className={projectClasses.heroTitle}>{gobblet.title}</h2>
           <p className={projectClasses.subtitle}>{gobblet.subtitle}</p>
-          <div className={`${projectClasses.intro} ${styles.story}`}>
+          <div className={`${projectClasses.intro} [&_p+p]:mbs-2.5`}>
             <p>{gobblet.context}</p>
             <p>{gobblet.development}</p>
           </div>

@@ -15,18 +15,18 @@ const exampleChoices = [
 function QuizPreview() {
   return (
     <figure className={projectClasses.heroFigure}>
-      <div className={styles.preview}>
-        <div className={styles.round}>
-          <span className={styles.question}>ดาวเคราะห์ดวงใดอยู่ใกล้ดวงอาทิตย์ที่สุด?</span>
-          <span className={styles.timer}>08 วิ</span>
+      <div className={`${projectClasses.demoFrame} p-[clamp(0.75rem,3vw,1.75rem)]`}>
+        <div className="flex items-center justify-between gap-2.5 rounded-md border border-home-line bg-white px-[clamp(0.5rem,2vw,0.875rem)] py-2.5 leading-[1.45]">
+          <span className="text-portfolio-small font-semibold">ดาวเคราะห์ดวงใดอยู่ใกล้ดวงอาทิตย์ที่สุด?</span>
+          <span className="rounded-sm bg-(--home-ink) px-2 py-1 text-[0.8125rem] whitespace-nowrap text-white tabular-nums">08 วิ</span>
         </div>
-        <ul className={styles.platforms} role="list">
+        <ul className="m-0 grid list-none grid-cols-4 gap-[clamp(0.25rem,1.4vw,0.875rem)] px-0 pt-12 pb-0" role="list">
           {exampleChoices.map(({ letter, answer, percent, hasPlayer }) => (
-            <li key={letter}>
+            <li key={letter} className="relative grid justify-items-center gap-0.5 rounded-sm border border-be-[0.375rem] border-[#999] bg-white px-0.5 py-[0.45rem] text-center text-[clamp(0.75rem,2.8vw,0.9375rem)] leading-[1.4]">
               {hasPlayer && <span className={styles.player} aria-hidden="true" />}
-              <span className={styles.letter}>{letter}</span>
+              <span className="text-[0.75rem] font-semibold text-home-muted">{letter}</span>
               <span>{answer}</span>
-              <strong>{percent}%</strong>
+              <strong className="text-[clamp(0.875rem,3.5vw,1.25rem)] tabular-nums">{percent}%</strong>
             </li>
           ))}
         </ul>
@@ -43,7 +43,7 @@ export function SquestProject() {
         <div>
           <h2 id="squest-title" className={projectClasses.heroTitle}>{squest.title}</h2>
           <p className={projectClasses.subtitle}>{squest.subtitle}</p>
-          <div className={`${projectClasses.intro} ${styles.story}`}>
+          <div className={`${projectClasses.intro} [&_p+p]:mbs-2.5`}>
             <p>{squest.context}</p>
             <p>{squest.role}</p>
           </div>

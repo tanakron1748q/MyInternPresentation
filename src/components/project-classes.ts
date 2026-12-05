@@ -11,6 +11,7 @@ export const projectClasses = {
   subtitle: "mbs-1.5 mbe-3.5 text-[clamp(1.375rem,1.15rem+0.5vw,1.625rem)] font-bold leading-[1.3]",
   intro: "max-inline-105 text-home-muted",
   heroLink: `inline-block mbs-5.75 py-0.5 text-portfolio-small font-semibold hover:decoration-2 ${styles.heroLink}`,
+  demoFrame: "rounded-portfolio-control border border-home-line bg-[#f8f8f8]",
   heroLinks: "flex flex-wrap gap-x-5 gap-y-2 mbs-5.75 [&>a]:mbs-0",
   projectScreenshot: "[&_img]:block [&_img]:w-full [&_img]:h-auto [&_img]:rounded-[0.4375rem] [&_img]:border [&_img]:border-home-line [&_figcaption]:mbs-2 [&_figcaption]:text-home-muted",
   section: "border-bs border-home-line scroll-mbs-9.5 pbs-10.25 pbe-11.5 [&_h2]:text-portfolio-heading [&_h2]:tracking-[-0.025em] [&_h3:not(.text-portfolio-heading)]:text-[1.0625rem]",
