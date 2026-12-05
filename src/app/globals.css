@@ -3,6 +3,7 @@
 @import "tailwindcss/utilities.css" layer(utilities) source("..");
 @import "./styles/case-study.css";
 @import "./styles/code-block.css";
+@import "./styles/git-branch-graph.css";
 @import "./styles/portfolio-navbar.css";
 @import "./styles/project-disclosures.css";
 @import "./styles/project-tech-stack.css";

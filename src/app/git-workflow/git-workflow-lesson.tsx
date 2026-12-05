@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/code-block";
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import { projectClasses } from "@/components/project-classes";
+import { GitBranchGraph } from "./git-branch-graph";
 
 const readingSection = `${projectClasses.section} [&>:not(h3)]:max-inline-192`;
 
@@ -70,6 +71,7 @@ export function GitWorkflowLesson() {
             </li>
           ))}
         </ol>
+        <GitBranchGraph />
       </section>
 
       <section className={readingSection} aria-labelledby="git-example">

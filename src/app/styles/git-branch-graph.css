@@ -1,0 +1,25 @@
+@media (prefers-reduced-motion: no-preference) {
+  .git-branch-graph [data-playing] .git-branch-graph__line {
+    stroke-dasharray: 1;
+    animation-name: git-branch-draw;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  .git-branch-graph [data-playing] .git-branch-graph__commit {
+    animation-name: git-branch-appear;
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+}
+
+@keyframes git-branch-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes git-branch-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
