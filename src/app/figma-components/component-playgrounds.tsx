@@ -516,7 +516,7 @@ export function ButtonPlayground() {
         onChange={(value) => change("label", value)}
       />
       <Toggle
-        label="Prefix icon"
+        label="Prefix"
         checked={leading}
         onChange={(value) => change("leading", value)}
       />
