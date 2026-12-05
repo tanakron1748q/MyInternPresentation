@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const spookfly = {
   title: "Spooky Fly",
   subtitle: "เกมหลบกับดักที่ต้องเลือกจังหวะไปต่อ",
@@ -63,7 +65,7 @@ export const spookfly = {
       title: "กับดักแต่ละชนิดมีกติกาเฉพาะ",
       heading: "กำหนดพฤติกรรมก่อนแยกงานพัฒนา",
       problem: "กับดักแต่ละตัวมีเงื่อนไขเริ่มทำงาน ช่วงเตือน และจังหวะที่สร้างความเสียหายต่างกัน ทำให้ต้องเคลียร์รายละเอียดก่อนลงมือ",
-      approach: "ผมใช้ AI ช่วยถามไล่เงื่อนไข บันทึกพฤติกรรมเป็นเอกสาร แล้วแยกเป็น Ticket รายกับดักและให้ Agent ทำใน Git Worktree ของแต่ละงาน",
+      approach: "ผมใช้ Codex ช่วยถามไล่เงื่อนไข บันทึกพฤติกรรมเป็นเอกสาร แล้วแยกเป็น Ticket รายกับดักและให้ Agent ทำใน Git Worktree ของแต่ละงาน",
       outcome: "งานของกับดักหลายชนิดเดินพร้อมกันได้ และมีเอกสารอ้างอิงตอนรวมและทดสอบ เช่น เงื่อนไขของใบมีด ไฟ และค้างคาว",
     },
     {
@@ -77,7 +79,7 @@ export const spookfly = {
   ],
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [
         { name: "Phaser", icon: "phaser" },
         { name: "React", icon: "react" },
@@ -86,7 +88,7 @@ export const spookfly = {
       ],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
         { name: "Vite", icon: "vite" },
         { name: "Vitest", icon: "vitest" },
@@ -95,5 +97,9 @@ export const spookfly = {
         { name: "Docker", icon: "docker" },
       ],
     },
-  ],
+    {
+      category: "ai",
+      items: [{ name: "Codex", icon: "chatgpt" }],
+    },
+  ] satisfies TechnologyGroup[],
 };

@@ -1,6 +1,6 @@
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { squest } from "./content";
 
@@ -46,9 +46,6 @@ export function SquestProject() {
             <p>{squest.context}</p>
             <p>{squest.role}</p>
           </div>
-          <a className={projectClasses.heroLink} href="#squest-gameplay">
-            ดูวิธีเล่น <span aria-hidden="true">↓</span>
-          </a>
         </div>
         <QuizPreview />
       </div>
@@ -96,7 +93,7 @@ export function SquestProject() {
         ),
       }))} />
 
-      <ProjectTechStack id="squest-tech-stack" groups={squest.technologies} headingLevel={3} />
+      <TechStack id="squest-tech-stack" groups={squest.technologies} headingLevel={3} />
     </article>
   );
 }

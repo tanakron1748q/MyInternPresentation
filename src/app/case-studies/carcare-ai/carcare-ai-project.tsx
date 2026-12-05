@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { carCare } from "./content";
 
@@ -16,11 +16,6 @@ export function CarCareAiProject() {
           <p className={projectClasses.subtitle}>{carCare.subtitle}</p>
           <p className={projectClasses.intro}>{carCare.context}</p>
           <p className={`${projectClasses.intro} ${projectClasses.sectionIntro}`}>{carCare.role}</p>
-          <div className={projectClasses.heroLinks}>
-            <a className={projectClasses.heroLink} href="#carcare-ai-workflow">ดูวิธีสแกนเอกสาร <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href="#carcare-ai-problems">ดูปัญหาและวิธีแก้ <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href={carCare.repository}>ดูซอร์สบน GitHub <span aria-hidden="true">↗</span></a>
-          </div>
         </div>
 
         <figure className={projectClasses.projectScreenshot}>
@@ -109,7 +104,7 @@ export function CarCareAiProject() {
         }),
       )} />
 
-      <ProjectTechStack id="carcare-ai-tech-stack" groups={carCare.technologies} headingLevel={3} />
+      <TechStack id="carcare-ai-tech-stack" groups={carCare.technologies} headingLevel={3} />
     </article>
   );
 }

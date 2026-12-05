@@ -5,7 +5,7 @@ import { MasonryPreview } from "@/components/masonry-preview";
 import { PortfolioNavbar } from "@/components/portfolio-navbar";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { BetterStorageProject } from "./case-studies/better-storage/better-storage-project";
 import { CarCareAiProject } from "./case-studies/carcare-ai/carcare-ai-project";
@@ -125,19 +125,19 @@ export default function Home() {
           content: <TopicContent topic={topic} headingLevel={3} />,
         }))} />
 
-        <ProjectTechStack id="codesmash-tech-stack" groups={caseStudy.technologies} />
+        <TechStack id="codesmash-tech-stack" groups={caseStudy.technologies} />
 
         <GobbletProject />
 
         <SquestProject />
+
+        <PrototypeProject />
 
         <SpookflyProject />
 
         <BetterStorageProject />
 
         <CarCareAiProject />
-
-        <PrototypeProject />
 
         <footer className="flex flex-wrap justify-between gap-x-4 gap-y-2 mbs-2.5 border-bs border-home-line pbs-5 pbe-[clamp(3.5rem,7vw,6.75rem)] text-[0.875rem] text-home-muted [&_a:hover]:decoration-2">
           <span>บันทึกการฝึกงาน · CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI</span>

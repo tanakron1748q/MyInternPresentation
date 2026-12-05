@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const gobblet = {
   title: "Gobblet",
   subtitle: "เกมกระดานแนว XO",
@@ -8,7 +10,7 @@ export const gobblet = {
   role: "ผมรับผิดชอบงานฝั่งหน้าเกม ตั้งแต่การลากหมาก การจัดกระดานบนหลายขนาดจอ ไปจนถึงการแสดงชื่อผู้เล่นในห้องรอ",
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [
         { name: "Next.js", icon: "nextdotjs" },
         { name: "React", icon: "react" },
@@ -18,7 +20,7 @@ export const gobblet = {
       ],
     },
     {
-      title: "Backend",
+      category: "backend",
       items: [
         { name: "Node.js", icon: "nodedotjs" },
         { name: "Express", icon: "express" },
@@ -26,7 +28,7 @@ export const gobblet = {
       ],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
         { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
@@ -35,13 +37,13 @@ export const gobblet = {
       ],
     },
     {
-      title: "AI ที่ใช้",
+      category: "ai",
       items: [
-        { name: "Claude Sonnet 5 · Chat", icon: "claude" },
+        { name: "Claude Sonnet", icon: "claude", details: "5 · Chat" },
         { name: "Antigravity", icon: "antigravity" },
       ],
     },
-  ],
+  ] satisfies TechnologyGroup[],
   developmentSteps: [
     {
       title: "พัฒนา Frontend และ Game Logic",

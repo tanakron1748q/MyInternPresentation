@@ -1,3 +1,7 @@
+.portfolio-navbar {
+  --portfolio-navbar-max-width: 71.25rem;
+}
+
 .portfolio-navbar :where(a, button) {
   color: inherit;
   -webkit-tap-highlight-color: transparent;
@@ -56,6 +60,13 @@
 
 .portfolio-nav-dropdown-button[aria-expanded="true"] + .portfolio-nav-links {
   display: block;
+}
+
+@media (width > 46rem) {
+  .portfolio-nav-menu {
+    /* Reserve room for the centered Projects panel near the viewport edge. */
+    margin-inline-end: max(0px, 3.5rem - max(var(--gutter), (100vw - var(--portfolio-navbar-max-width)) / 2));
+  }
 }
 
 @media (max-width: 46rem) {

@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const betterStorage = {
   title: "Better Storage",
   subtitle: "คลังผลงาน AI สำหรับทีม CODESMASH",
@@ -22,7 +24,7 @@ export const betterStorage = {
     {
       id: "prototype",
       title: "ทำต้นแบบใน Figma และปรับตาม Feedback",
-      description: "ผมใช้ AI ผ่าน Figma MCP ช่วยร่าง UI Prototype ให้เห็นเส้นทางใช้งาน จากนั้นปรับทีละหน้าตาม Feedback และสร้าง Component เพิ่มเมื่อหน้าจอต้องใช้ซ้ำ",
+      description: "ผมใช้ Codex ผ่าน Figma MCP ช่วยร่าง UI Prototype ให้เห็นเส้นทางใช้งาน จากนั้นปรับทีละหน้าตาม Feedback และสร้าง Component เพิ่มเมื่อหน้าจอต้องใช้ซ้ำ",
     },
     {
       id: "design-handoff",
@@ -90,7 +92,7 @@ export const betterStorage = {
   ],
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [
         { name: "Next.js", icon: "nextdotjs" },
         { name: "TypeScript", icon: "typescript" },
@@ -99,7 +101,7 @@ export const betterStorage = {
       ],
     },
     {
-      title: "Backend",
+      category: "backend",
       items: [
         { name: "PostgreSQL", icon: "postgresql" },
         { name: "Prisma", icon: "prisma" },
@@ -108,7 +110,7 @@ export const betterStorage = {
       ],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
         { name: "Figma", icon: "figma" },
         { name: "Docker", icon: "docker" },
@@ -116,5 +118,9 @@ export const betterStorage = {
         { name: "GitHub", icon: "github" },
       ],
     },
-  ],
+    {
+      category: "ai",
+      items: [{ name: "Codex", icon: "chatgpt" }],
+    },
+  ] satisfies TechnologyGroup[],
 };

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { betterStorage } from "./content";
 
@@ -16,11 +16,6 @@ export function BetterStorageProject() {
           <p className={projectClasses.subtitle}>{betterStorage.subtitle}</p>
           <p className={projectClasses.intro}>{betterStorage.context}</p>
           <p className={`${projectClasses.intro} ${projectClasses.sectionIntro}`}>{betterStorage.role}</p>
-          <div className={projectClasses.heroLinks}>
-            <a className={projectClasses.heroLink} href="#better-storage-workflow">ดูวิธีใช้งาน <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href="#better-storage-problems">ดูปัญหาและวิธีแก้ <span aria-hidden="true">↓</span></a>
-            <a className={projectClasses.heroLink} href={betterStorage.repository}>ดูซอร์สบน GitHub <span aria-hidden="true">↗</span></a>
-          </div>
         </div>
 
         <figure className={projectClasses.projectScreenshot}>
@@ -105,7 +100,7 @@ export function BetterStorageProject() {
         }),
       )} />
 
-      <ProjectTechStack id="better-storage-tech-stack" groups={betterStorage.technologies} headingLevel={3} />
+      <TechStack id="better-storage-tech-stack" groups={betterStorage.technologies} headingLevel={3} />
     </article>
   );
 }

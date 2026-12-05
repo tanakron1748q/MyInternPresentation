@@ -5,6 +5,7 @@
 @import "./styles/code-block.css";
 @import "./styles/portfolio-navbar.css";
 @import "./styles/project-disclosures.css";
+@import "./styles/project-tech-stack.css";
 @import "./styles/prototype-player.css";
 
 @theme inline {

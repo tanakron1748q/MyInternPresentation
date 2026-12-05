@@ -1,3 +1,5 @@
+import type { TechnologyGroup } from "@/components/project-tech-stack";
+
 export const squest = {
   title: "Squest Game",
   subtitle: "เกมตอบคำถาม 3D กับสถิติหลอก",
@@ -77,20 +79,20 @@ export const squest = {
   ],
   technologies: [
     {
-      title: "Frontend",
+      category: "frontend",
       items: [{ name: "TypeScript", icon: "typescript" }],
     },
     {
-      title: "เครื่องมือพัฒนา",
+      category: "development",
       items: [
-        { name: "Cocos Creator 3.8.8", icon: "cocos-creator" },
+        { name: "Cocos Creator", icon: "cocos-creator", details: "3.8.8" },
         { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
       ],
     },
     {
-      title: "AI ที่ใช้",
-      items: [{ name: "Claude Sonnet 5 · Chat", icon: "claude" }],
+      category: "ai",
+      items: [{ name: "Claude Sonnet", icon: "claude", details: "5 · Chat" }],
     },
-  ],
+  ] satisfies TechnologyGroup[],
 };

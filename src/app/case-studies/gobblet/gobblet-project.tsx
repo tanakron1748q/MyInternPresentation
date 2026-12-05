@@ -1,6 +1,6 @@
 import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
-import { ProjectTechStack } from "@/components/project-tech-stack";
+import { TechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { gobblet } from "./content";
 
@@ -52,9 +52,6 @@ export function GobbletProject() {
             <p>{gobblet.context}</p>
             <p>{gobblet.development}</p>
           </div>
-          <a className={projectClasses.heroLink} href="#gobblet-gameplay">
-            ดูวิธีเล่นและงานที่ผมรับผิดชอบ <span aria-hidden="true">↓</span>
-          </a>
         </div>
         <BoardPreview />
       </div>
@@ -106,7 +103,7 @@ export function GobbletProject() {
         ),
       }))} />
 
-      <ProjectTechStack id="gobblet-tech-stack" groups={gobblet.technologies} headingLevel={3} />
+      <TechStack id="gobblet-tech-stack" groups={gobblet.technologies} headingLevel={3} />
     </article>
   );
 }

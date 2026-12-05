@@ -1,0 +1,12 @@
+/* Balance groups of four or five when the available width would leave one item alone. */
+@container tech-stack (20rem <= width < 27rem) {
+  .tech-stack-items:has(> :nth-child(4):last-child) {
+    max-inline-size: 13rem;
+  }
+}
+
+@container tech-stack (27rem <= width < 34rem) {
+  .tech-stack-items:has(> :nth-child(5):last-child) {
+    max-inline-size: 20rem;
+  }
+}

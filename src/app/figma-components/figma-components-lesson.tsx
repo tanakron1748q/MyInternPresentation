@@ -43,16 +43,13 @@ const exercises = {
 type Exercise = (typeof exercises)[keyof typeof exercises];
 
 function ExerciseFigure({ exercise }: { exercise: Exercise }) {
-  const { id, title, width, height, alt, caption } = exercise;
+  const { id, width, height, alt, caption } = exercise;
   const src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/lessons/figma/${id}.webp`;
 
   return (
     <figure className={`${projectClasses.projectScreenshot} mbs-5`}>
       <Image src={src} width={width} height={height} alt={alt} unoptimized />
-      <figcaption className="text-[0.8125rem]">
-        {caption}{" "}
-        <a className="inline-flex min-h-11 items-center font-semibold" href={src} aria-label={`เปิดภาพ ${title} ขนาดเต็ม`}>เปิดภาพขนาดเต็ม</a>
-      </figcaption>
+      <figcaption className="text-[0.8125rem]">{caption}</figcaption>
     </figure>
   );
 }
@@ -62,13 +59,6 @@ export function FigmaComponentsLesson() {
 
   return (
     <PortfolioContextSection id="figma-components" title={title} intro={intro}>
-      <nav aria-label="สารบัญโจทย์ Figma">
-        <ul className="flex flex-wrap gap-x-5 -mbs-3 mbe-5 list-none p-0 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold" role="list">
-          {Object.values(exercises).map(({ id, title }) => (
-            <li key={id}><a href={`#${id}`}>{title}</a></li>
-          ))}
-        </ul>
-      </nav>
 
       <section id={button.id} className={projectClasses.section} aria-labelledby="button-title" tabIndex={-1}>
         <h3 id="button-title" className={projectClasses.sectionTitle}>{button.title}</h3>
@@ -134,15 +124,6 @@ export function FigmaComponentsLesson() {
         </div>
       </section>
 
-      <section className={projectClasses.section} aria-labelledby="figma-sources">
-        <h3 id="figma-sources" className={projectClasses.sectionTitle}>แหล่งอ้างอิง</h3>
-        <p className={projectClasses.sectionIntro}>ภาพทั้งสี่เป็นโจทย์ฝึกที่ผมใช้อ้างอิงในบทเรียน</p>
-        <ul>
-          <li><a href="https://help.figma.com/hc/en-us/articles/39723486706455-Components-collection-Nesting-instances-fundamentals">Figma Learn · Nesting instances</a></li>
-          <li><a href="https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties">Figma Learn · Component properties</a></li>
-          <li><a href="https://help.figma.com/hc/en-us/articles/31351261703063-FD4B-Auto-layout-fundamentals">Figma Learn · Auto layout</a></li>
-        </ul>
-      </section>
     </PortfolioContextSection>
   );
 }

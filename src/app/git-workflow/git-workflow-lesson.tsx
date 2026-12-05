@@ -85,14 +85,6 @@ export function GitWorkflowLesson() {
         </p>
       </section>
 
-      <section className={projectClasses.section} aria-labelledby="git-sources">
-        <h3 id="git-sources" className={projectClasses.sectionTitle}>แหล่งอ้างอิง</h3>
-        <p className={projectClasses.sectionIntro}>บทบาทของสาขาอ้างอิงจากสไลด์ฝึกงานหน้า 4 ตัวอย่างคำสั่งอ้างอิงจากคู่มือ Git</p>
-        <ul>
-          <li><a href="https://git-scm.com/docs/user-manual.html">คู่มือ Git</a></li>
-          <li><a href="https://nvie.com/posts/a-successful-git-branching-model/">บทความต้นฉบับ Gitflow โดย Vincent Driessen</a></li>
-        </ul>
-      </section>
     </PortfolioContextSection>
   );
 }
