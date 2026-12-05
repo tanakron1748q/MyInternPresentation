@@ -15,14 +15,6 @@ html:has(.page) {
   scroll-padding-block-start: var(--portfolio-navbar-height);
 }
 
-.page a {
-  color: var(--home-ink);
-}
-
-.page :focus-visible {
-  outline-color: var(--home-ink);
-}
-
 .container {
   width: min(100% - 2 * var(--gutter), 71.25rem);
   margin-inline: auto;
@@ -180,8 +172,8 @@ html:has(.page) {
 
 .example {
   padding: 0.75rem 1rem;
-  border-inline-start: 3px solid var(--home-ink);
-  background: var(--home-wash);
+  border-inline-start: 3px solid var(--primary);
+  background: var(--accent-wash);
 }
 
 .example p,

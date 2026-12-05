@@ -51,13 +51,13 @@
   gap: 0.65rem;
   padding-inline: 0.9rem;
   border-radius: 0.25rem;
-  background: var(--home-ink);
+  background: var(--primary);
   color: #fff;
   text-decoration: none;
 }
 
 .projectLink:hover {
-  background: #333;
+  background: var(--accent);
 }
 
 .logoPanel {
