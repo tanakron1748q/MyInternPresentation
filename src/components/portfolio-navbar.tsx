@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react";
 const navItem = "flex min-h-(--portfolio-navbar-height) items-center border-be-2 border-transparent font-semibold whitespace-nowrap no-underline navbar-mobile:min-h-11 navbar-mobile:rounded-lg navbar-mobile:border-be-0 navbar-mobile:px-3";
 const navButton = "cursor-pointer border-0 bg-transparent p-0 leading-[inherit] [font-family:inherit] [font-size:inherit]";
 
-const companySection = "about-codesmash";
+const introSection = "portfolio-intro";
 
 const contextLinks = [
-  { id: companySection, label: "Overview" },
+  { id: introSection, label: "Overview" },
   { id: "internship-role", label: "Experience" },
 ];
 
@@ -39,7 +39,7 @@ type DropdownId = (typeof dropdowns)[number]["id"];
 const sections = [...contextLinks, ...dropdowns.flatMap(({ links }) => links)].map(({ id }) => id);
 
 export function PortfolioNavbar() {
-  const [activeSection, setActiveSection] = useState(companySection);
+  const [activeSection, setActiveSection] = useState(introSection);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<DropdownId | null>(null);
   const header = useRef<HTMLElement>(null);
@@ -52,7 +52,7 @@ export function PortfolioNavbar() {
     function updateSection() {
       frame = undefined;
       const readingLine = (header.current?.offsetHeight ?? 0) + 56;
-      let currentSection = companySection;
+      let currentSection = introSection;
 
       for (const target of targets) {
         if (target && target.getBoundingClientRect().top <= readingLine) {
@@ -119,7 +119,7 @@ export function PortfolioNavbar() {
       }}
     >
       <div className="mx-auto flex min-h-(--portfolio-navbar-height) w-[min(100%_-_2_*_var(--gutter),var(--portfolio-navbar-max-width))] items-center justify-between gap-4">
-        <a className="portfolio-nav-brand inline-flex min-h-11 items-center text-[1.125rem] font-bold tracking-[-0.025em] whitespace-nowrap no-underline" href={`#${companySection}`} onClick={closeMenus}>
+        <a className="portfolio-nav-brand inline-flex min-h-11 items-center text-[1.125rem] font-bold tracking-[-0.025em] whitespace-nowrap no-underline" href={`#${introSection}`} onClick={closeMenus}>
           Internship Portfolio
         </a>
         <button
