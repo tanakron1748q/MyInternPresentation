@@ -14,36 +14,30 @@ const services = [
 export function CompanyProfile() {
   return (
     <section id="about-codesmash" className="border-bs border-home-line py-[clamp(1.5rem,3vw,2.5rem)]" aria-labelledby="company-title" tabIndex={-1}>
-      <header className="flex flex-wrap items-start gap-x-6 gap-y-1">
-        <div className="flex min-w-0 flex-auto items-center gap-4">
-          <Image className="block size-14 shrink-0 rounded-portfolio-control bg-(--home-wash) p-1 object-contain" src={logo} alt="" width={56} height={56} unoptimized />
-          <div>
-            <h2 id="company-title" className="text-(length:--text-lead)">บริษัท โค้ดสแมช จำกัด</h2>
-            <p className="mbs-1 text-portfolio-small text-home-muted">
-              ให้คำปรึกษาด้านไอทีและพัฒนาโซลูชันดิจิทัล เพื่อช่วยธุรกิจนำเทคโนโลยีมาใช้ในการทำงานและเติบโต
-            </p>
+      <div className="grid rounded-xl border border-home-line min-[55rem]:grid-cols-[minmax(14rem,0.83fr)_minmax(0,2fr)]">
+        <header className="rounded-t-xl border-be border-home-line bg-(--accent-wash) p-[clamp(1rem,2.5vw,2rem)] min-[55rem]:rounded-tr-none min-[55rem]:rounded-bl-xl min-[55rem]:border-be-0 min-[55rem]:border-e">
+          <div className="flex items-center gap-3 min-[55rem]:block">
+            <Image className="block size-14 shrink-0 rounded-portfolio-control bg-white p-1 object-contain min-[55rem]:mb-4 min-[55rem]:size-[4.5rem]" src={logo} alt="" width={72} height={72} unoptimized />
+            <h2 id="company-title" className="text-(length:--text-lead) tracking-[-0.015em]">บริษัท โค้ดสแมช จำกัด</h2>
           </div>
-        </div>
-        <a className="inline-flex min-h-11 items-center text-portfolio-small font-semibold" href="https://www.codesmash.co.th/th">เว็บไซต์ CodeSmash</a>
-      </header>
+          <p className="mbs-3 max-w-112 text-portfolio-small text-home-muted">
+            ให้คำปรึกษาด้านไอทีและพัฒนาโซลูชันดิจิทัล เพื่อช่วยธุรกิจนำเทคโนโลยีมาใช้ในการทำงานและเติบโต
+          </p>
+          <a className="mbs-2 inline-flex min-h-11 items-center text-portfolio-small font-semibold hover:decoration-2" href="https://www.codesmash.co.th/th">เว็บไซต์ CodeSmash</a>
+        </header>
 
-      <details className="group mbs-2 border-bs border-home-line">
-        <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-portfolio-small font-semibold hover:text-(--accent)">
-          <span aria-hidden="true" className="w-3 text-(--accent)">
-            <span className="group-open:hidden">+</span>
-            <span className="hidden group-open:inline">−</span>
-          </span>
-          บริการหลักของบริษัท
-        </summary>
-        <ul className="mb-0 mt-2 grid list-none grid-cols-2 gap-x-8 gap-y-4 p-0 portfolio-mobile:grid-cols-1" role="list">
-          {services.map((service) => (
-            <li key={service.title}>
-              <h3 className="text-(length:--text-body)">{service.title}</h3>
-              <p className="mbs-1 text-portfolio-small text-home-muted">{service.description}</p>
-            </li>
-          ))}
-        </ul>
-      </details>
+        <section className="min-w-0 p-[clamp(1rem,2.5vw,2rem)]" aria-labelledby="company-services-title">
+          <h3 id="company-services-title" className="mbe-3 text-(length:--text-lead)">บริการหลักของบริษัท</h3>
+          <ul className="m-0 grid list-none gap-x-7 p-0 min-[40rem]:grid-cols-2" role="list">
+            {services.map(({ title, description }) => (
+              <li key={title} className="min-w-0 border-bs border-home-line py-3 last:pb-0 min-[40rem]:nth-last-2:pb-0">
+                <h4 className="text-(length:--text-body)">{title}</h4>
+                <p className="mbs-1 text-portfolio-small text-home-muted">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </section>
   );
 }
