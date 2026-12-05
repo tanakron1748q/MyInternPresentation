@@ -3,12 +3,11 @@ import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { gobblet } from "./content";
-import styles from "./gobblet.module.css";
 
 const pieceClasses = {
   light: "w-[52%] border bg-[#dedede]",
   dark: "w-[52%] border bg-(--home-ink)",
-  stack: `w-[72%] border-2 bg-white ${styles.stack}`,
+  stack: "w-[72%] border-2 bg-white after:aspect-square after:w-[55%] after:rounded-[50%] after:bg-(--home-ink) after:content-['']",
 };
 
 const boards: { size: 3 | 5; pieces: Partial<Record<number, "light" | "dark" | "stack">> }[] = [

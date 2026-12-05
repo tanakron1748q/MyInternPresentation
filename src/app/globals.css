@@ -1,6 +1,8 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source("..");
+@import "./styles/case-study.css";
+@import "./styles/prototype-player.css";
 
 @theme inline {
   --color-home-line: var(--home-line);

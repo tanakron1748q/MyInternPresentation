@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudy, caseStudyTopicHref } from "../content";
 import { TopicContent } from "../topic-content";
-import styles from "./topic.module.css";
 
 export const dynamicParams = false;
 
@@ -40,7 +39,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
   const nextTopic = caseStudy.topics[index + 1];
 
   return (
-    <main className={`${styles.page} min-h-screen bg-white text-[#151515]`}>
+    <main className="case-study-topic min-h-screen bg-white text-[#151515]">
       <article className="site-container pbs-[clamp(2rem,5vw,4.375rem)] pbe-14">
         <Link className={`${topicLink} text-portfolio-small text-[#555]!`} href={contentsHref}>
           <span aria-hidden="true">←</span> กลับไปที่ปัญหาทั้งหมด

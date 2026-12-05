@@ -3,7 +3,6 @@ import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
 import { squest } from "./content";
-import styles from "./squest.module.css";
 
 const exampleChoices = [
   { letter: "A", answer: "พุธ", percent: 16 },
@@ -23,7 +22,7 @@ function QuizPreview() {
         <ul className="m-0 grid list-none grid-cols-4 gap-[clamp(0.25rem,1.4vw,0.875rem)] px-0 pt-12 pb-0" role="list">
           {exampleChoices.map(({ letter, answer, percent, hasPlayer }) => (
             <li key={letter} className="relative grid justify-items-center gap-0.5 rounded-sm border border-be-[0.375rem] border-[#999] bg-white px-0.5 py-[0.45rem] text-center text-[clamp(0.75rem,2.8vw,0.9375rem)] leading-[1.4]">
-              {hasPlayer && <span className={styles.player} aria-hidden="true" />}
+              {hasPlayer && <span className="absolute inset-be-full inset-s-1/2 h-5.5 w-4 rounded-[0.4rem_0.4rem_0.125rem_0.125rem] bg-(--home-ink) [transform:translateX(-50%)] before:absolute before:inset-be-[calc(100%+0.125rem)] before:inset-s-1/2 before:aspect-square before:w-3 before:rounded-[50%] before:bg-inherit before:[transform:translateX(-50%)] before:content-['']" aria-hidden="true" />}
               <span className="text-[0.75rem] font-semibold text-home-muted">{letter}</span>
               <span>{answer}</span>
               <strong className="text-[clamp(0.875rem,3.5vw,1.25rem)] tabular-nums">{percent}%</strong>

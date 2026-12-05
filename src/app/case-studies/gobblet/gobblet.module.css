@@ -1,7 +1,0 @@
-.stack::after {
-  width: 55%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--home-ink);
-  content: "";
-}
