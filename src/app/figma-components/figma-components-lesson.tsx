@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { PortfolioContextPage } from "@/components/portfolio-context-page";
+import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import styles from "@/components/project-page.module.css";
 import lessonStyles from "./figma-components.module.css";
 
 const title = "บทเรียน Nested Component บน Figma";
 const intro = "โจทย์ฝึกสี่แบบพาจากการทำปุ่มและช่องกรอกที่ใช้ซ้ำได้ ไปสู่การประกอบ Product Card และจัดหน้าจอด้วย Auto Layout";
-
-export const metadata: Metadata = { title, description: intro };
 
 const exercises = {
   button: {
@@ -61,11 +58,11 @@ function ExerciseFigure({ exercise }: { exercise: Exercise }) {
   );
 }
 
-export default function FigmaComponentsLesson() {
+export function FigmaComponentsLesson() {
   const { button, input, product, layout } = exercises;
 
   return (
-    <PortfolioContextPage route="/figma-components" title={title} intro={intro}>
+    <PortfolioContextSection id="figma-components" title={title} intro={intro}>
       <nav aria-label="สารบัญโจทย์ Figma">
         <ul className={lessonStyles.contents} role="list">
           {Object.values(exercises).map(({ id, title }) => (
@@ -75,7 +72,7 @@ export default function FigmaComponentsLesson() {
       </nav>
 
       <section id={button.id} className={styles.section} aria-labelledby="button-title" tabIndex={-1}>
-        <h2 id="button-title">{button.title}</h2>
+        <h3 id="button-title" className={styles.sectionTitle}>{button.title}</h3>
         <p className={styles.sectionIntro}>
           ใช้ Variants เลือกประเภท ขนาด และสถานะของปุ่ม เช่น Primary ขนาด Medium ในสถานะ Loading ใช้ Text Property แก้ข้อความ ใช้ Boolean Property เปิดหรือปิดไอคอนซ้ายและขวา แล้วใช้ Instance Swap เลือกไอคอนที่เหมาะกับแต่ละปุ่ม
         </p>
@@ -83,7 +80,7 @@ export default function FigmaComponentsLesson() {
       </section>
 
       <section id={input.id} className={styles.section} aria-labelledby="input-title" tabIndex={-1}>
-        <h2 id="input-title">{input.title}</h2>
+        <h3 id="input-title" className={styles.sectionTitle}>{input.title}</h3>
         <p className={styles.sectionIntro}>
           ซ้อน Label, Helper Text และ Error Message ไว้ใน Input Field แล้วเปิดให้แสดงหรือซ่อนแต่ละส่วนด้วย Boolean Property ช่องปกติอาจแสดงคำแนะนำ ส่วนช่องที่กรอกผิดใช้ Variant สถานะ Error และเปิดข้อความแจ้งข้อผิดพลาด
         </p>
@@ -91,55 +88,55 @@ export default function FigmaComponentsLesson() {
       </section>
 
       <section id={product.id} className={styles.section} aria-labelledby="product-title" tabIndex={-1}>
-        <h2 id="product-title">{product.title}</h2>
+        <h3 id="product-title" className={styles.sectionTitle}>{product.title}</h3>
         <p className={styles.sectionIntro}>
           ให้ Product Card เป็น Component หลัก แล้วนำ Badge, Rating และปุ่ม Add to Cart มาใส่เป็น instance ย่อย แต่ละชิ้นแก้ที่ Component ต้นทางได้ และนำไปประกอบการ์ดสินค้าแบบอื่นต่อได้
         </p>
         <ExerciseFigure exercise={product} />
         <div className={styles.cmsDetails}>
           <div>
-            <h3>Variants</h3>
+            <h4>Variants</h4>
             <p>เลือกเลย์เอาต์ Normal, Compact, Horizontal หรือ Featured รวมถึงสถานะของการ์ดและธีม Light หรือ Dark</p>
           </div>
           <div>
-            <h3>Component Properties</h3>
+            <h4>Component Properties</h4>
             <p>เปิดให้แก้ชื่อสินค้าและเปิดหรือปิด Badge, Rating และปุ่ม Add to Cart จาก instance ของการ์ด</p>
           </div>
           <div>
-            <h3>Instance Swap</h3>
+            <h4>Instance Swap</h4>
             <p>ใช้พร็อพเพอร์ตีชนิดนี้สลับ Badge ย่อย เช่น เปลี่ยน New เป็น Sale หรือ Best Seller โดยใช้ตำแหน่งและเลย์เอาต์ของการ์ดเดิม</p>
           </div>
         </div>
       </section>
 
       <section id={layout.id} className={styles.section} aria-labelledby="layout-title" tabIndex={-1}>
-        <h2 id="layout-title">{layout.title}</h2>
+        <h3 id="layout-title" className={styles.sectionTitle}>{layout.title}</h3>
         <p className={styles.sectionIntro}>
           ใช้ Hug contents ให้กรอบปรับตามเนื้อหา ใช้ Fill container ให้ลูกใช้พื้นที่ที่เหลือ แล้วใช้ Padding และ Gap คุมระยะ เมื่อย่อเฟรมหรือเพิ่มข้อความ Auto Layout จะคำนวณตำแหน่งของชิ้นส่วนใหม่ตามค่าที่ตั้งไว้
         </p>
         <ExerciseFigure exercise={layout} />
         <div className={styles.cmsDetails}>
           <div>
-            <h3>Navigation Bar</h3>
+            <h4>Navigation Bar</h4>
             <p>ใช้ Auto Layout แนวนอนและ Space between กระจายโลโก้กับกลุ่มเมนู จัดให้ตัวอย่างบนมือถือแสดงปุ่มเมนูแทนรายการลิงก์เต็ม</p>
           </div>
           <div>
-            <h3>User Profile Card</h3>
+            <h4>User Profile Card</h4>
             <p>ให้การ์ดสูงตามชื่อและตำแหน่งที่ยาวขึ้น ใช้ Auto Layout ซ้อนเพื่อรักษาระยะเมื่อซ่อน Location หรือปุ่ม Message</p>
           </div>
           <div>
-            <h3>Pricing Card</h3>
+            <h4>Pricing Card</h4>
             <p>เรียงราคา รายการฟีเจอร์ และปุ่มในแนวตั้ง ให้พื้นที่รายการขยายตามจำนวนฟีเจอร์และเก็บปุ่มไว้ท้ายการ์ด</p>
           </div>
           <div>
-            <h3>Notification List</h3>
+            <h4>Notification List</h4>
             <p>ให้ข้อความใช้พื้นที่ที่เหลือและขึ้นบรรทัดใหม่ได้ วาง Avatar และ Badge ในแถวย่อยเพื่อให้ตำแหน่งสม่ำเสมอทั้งสถานะอ่านแล้วและยังไม่ได้อ่าน</p>
           </div>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="figma-sources">
-        <h2 id="figma-sources">แหล่งอ้างอิง</h2>
+        <h3 id="figma-sources" className={styles.sectionTitle}>แหล่งอ้างอิง</h3>
         <p className={styles.sectionIntro}>ภาพทั้งสี่เป็นโจทย์ฝึกที่ผมใช้อ้างอิงในบทเรียน</p>
         <ul>
           <li><a href="https://help.figma.com/hc/en-us/articles/39723486706455-Components-collection-Nesting-instances-fundamentals">Figma Learn · Nesting instances</a></li>
@@ -147,6 +144,6 @@ export default function FigmaComponentsLesson() {
           <li><a href="https://help.figma.com/hc/en-us/articles/31351261703063-FD4B-Auto-layout-fundamentals">Figma Learn · Auto layout</a></li>
         </ul>
       </section>
-    </PortfolioContextPage>
+    </PortfolioContextSection>
   );
 }

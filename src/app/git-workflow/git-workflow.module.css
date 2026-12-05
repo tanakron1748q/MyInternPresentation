@@ -1,4 +1,4 @@
-.reading > :not(h2) {
+.reading > :not(h3) {
   max-inline-size: 48rem;
 }
 

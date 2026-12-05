@@ -16,6 +16,9 @@ import { PrototypeProject } from "./case-studies/prototypes/prototype-project";
 import { SpookflyProject } from "./case-studies/spookfly/spookfly-project";
 import { SquestProject } from "./case-studies/squest/squest-project";
 import { CompanyProfile } from "./company/company-profile";
+import { FigmaComponentsLesson } from "./figma-components/figma-components-lesson";
+import { GitWorkflowLesson } from "./git-workflow/git-workflow-lesson";
+import { InternshipRole } from "./internship-role/internship-role";
 
 export const metadata: Metadata = {
   title: "CODESMASH, Gobblet, Squest Game, Spooky Fly, Better Storage และ CarCare AI",
@@ -30,9 +33,12 @@ const contentFlow = [
 
 export default function Home() {
   const content = (
-    <main className={styles.page}>
+    <main id="main-content" className={styles.page} tabIndex={-1}>
       <div className={styles.container}>
         <CompanyProfile />
+        <InternshipRole />
+        <GitWorkflowLesson />
+        <FigmaComponentsLesson />
         <section id="codesmash" className={`${styles.project} ${styles.hero}`} aria-labelledby="project-title" data-project-intro>
           <div>
             <p className={styles.eyebrow}>บันทึกการฝึกงาน</p>
@@ -144,6 +150,7 @@ export default function Home() {
 
   return (
     <>
+      <a className={`skip-link ${styles.skipLink}`} href="#main-content">ข้ามไปยังเนื้อหา</a>
       <PortfolioNavbar />
       {content}
     </>

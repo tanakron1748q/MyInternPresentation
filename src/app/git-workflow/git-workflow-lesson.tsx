@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import { Fragment } from "react";
 import { CodeBlock } from "@/components/code-block";
 import codeStyles from "@/components/code-block.module.css";
-import { PortfolioContextPage } from "@/components/portfolio-context-page";
+import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import styles from "@/components/project-page.module.css";
 import lessonStyles from "./git-workflow.module.css";
 
 const title = "บทเรียน Git และ Gitflow";
 const intro = "ผมฝึกใช้ Git และการทำงานแบบ Gitflow ที่ CodeSmash โดยแบ่งงานลงในแต่ละสาขา ตรวจโค้ดก่อนรวม และแก้ข้อขัดแย้งเมื่อต้องรวมงานของทีม";
-
-export const metadata: Metadata = { title, description: intro };
 
 const branches = [
   { name: "feature/*", description: "แยกจาก develop เพื่อให้แต่ละคนพัฒนาฟีเจอร์ของตัวเอง" },
@@ -48,16 +45,16 @@ const conflict = [
   ">>>>>>> origin/develop",
 ].join("\n");
 
-export default function GitWorkflowLesson() {
+export function GitWorkflowLesson() {
   return (
-    <PortfolioContextPage route="/git-workflow" title={title} intro={intro}>
+    <PortfolioContextSection id="git-workflow" title={title} intro={intro}>
       <section className={styles.section} aria-labelledby="git-branches">
-        <h2 id="git-branches">หน้าที่ของแต่ละสาขา</h2>
+        <h3 id="git-branches" className={styles.sectionTitle}>หน้าที่ของแต่ละสาขา</h3>
         <ol className={styles.flow} role="list">
           {branches.map(({ name, description }, index) => (
             <li key={name}>
               {index > 0 && <span className={styles.flowArrow} aria-hidden="true">→</span>}
-              <h3><code>{name}</code></h3>
+              <h4><code>{name}</code></h4>
               <p>{description}</p>
             </li>
           ))}
@@ -65,12 +62,12 @@ export default function GitWorkflowLesson() {
       </section>
 
       <section className={`${styles.section} ${lessonStyles.reading}`} aria-labelledby="git-example">
-        <h2 id="git-example">ตัวอย่างประกอบการปรับหน้า Blog บนมือถือ</h2>
+        <h3 id="git-example" className={styles.sectionTitle}>ตัวอย่างประกอบการปรับหน้า Blog บนมือถือ</h3>
         <p className={styles.sectionIntro}>ทำงานบนสาขา <code>feature/blog-mobile</code> ตั้งแต่เตรียมสาขาจนถึงส่งให้ทีมตรวจและรวมโค้ด</p>
         <ol className={lessonStyles.steps}>
           {steps.map(({ title, description, commands }) => (
             <li key={title}>
-              <h3>{title}</h3>
+              <h4>{title}</h4>
               <p>{description}</p>
               <CodeBlock caption="ตัวอย่างคำสั่ง" language="Shell">
                 {commands.map((command, index) => (
@@ -85,7 +82,7 @@ export default function GitWorkflowLesson() {
       </section>
 
       <section className={`${styles.section} ${lessonStyles.reading}`} aria-labelledby="git-conflict">
-        <h2 id="git-conflict">ตัวอย่างการแก้ Merge Conflict</h2>
+        <h3 id="git-conflict" className={styles.sectionTitle}>ตัวอย่างการแก้ Merge Conflict</h3>
         <p className={styles.sectionIntro}>
           ถ้าสาขาฟีเจอร์กับ develop แก้ระยะห่างของการ์ดในบรรทัดเดียวกัน ให้ใช้ <code>git status</code> ดูไฟล์ที่ขัดแย้งกัน แล้วเปิดดูการเปลี่ยนแปลงทั้งสองฝั่ง
         </p>
@@ -96,13 +93,13 @@ export default function GitWorkflowLesson() {
       </section>
 
       <section className={styles.section} aria-labelledby="git-sources">
-        <h2 id="git-sources">แหล่งอ้างอิง</h2>
+        <h3 id="git-sources" className={styles.sectionTitle}>แหล่งอ้างอิง</h3>
         <p className={styles.sectionIntro}>บทบาทของสาขาอ้างอิงจากสไลด์ฝึกงานหน้า 4 ตัวอย่างคำสั่งอ้างอิงจากคู่มือ Git</p>
         <ul>
           <li><a href="https://git-scm.com/docs/user-manual.html">คู่มือ Git</a></li>
           <li><a href="https://nvie.com/posts/a-successful-git-branching-model/">บทความต้นฉบับ Gitflow โดย Vincent Driessen</a></li>
         </ul>
       </section>
-    </PortfolioContextPage>
+    </PortfolioContextSection>
   );
 }

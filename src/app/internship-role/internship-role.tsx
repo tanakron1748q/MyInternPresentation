@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
-import { PortfolioContextPage } from "@/components/portfolio-context-page";
+import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import styles from "@/components/project-page.module.css";
 
 const title = "ตำแหน่งและหน้าที่ฝึกงาน";
 const role = "ฝึกงานด้านพัฒนาซอฟต์แวร์ (Software Development)";
-
-export const metadata: Metadata = { title, description: role };
 
 const responsibilities = [
   {
@@ -34,23 +31,23 @@ const responsibilities = [
   },
 ];
 
-export default function InternshipRole() {
+export function InternshipRole() {
   return (
-    <PortfolioContextPage route="/internship-role" title={title} intro={role}>
+    <PortfolioContextSection id="internship-role" title={title} intro={role}>
       <section className={styles.section} aria-labelledby="responsibilities-title">
-        <h2 id="responsibilities-title">งานที่มีส่วนร่วม</h2>
+        <h3 id="responsibilities-title" className={styles.sectionTitle}>งานที่มีส่วนร่วม</h3>
         <p className={styles.sectionIntro}>
           ที่ CodeSmash ผมมีส่วนร่วมตั้งแต่วิเคราะห์โจทย์ก่อนเริ่มพัฒนา ไปจนถึงทดสอบและปรับปรุงซอฟต์แวร์ร่วมกับทีม
         </p>
         <div className={styles.cmsDetails}>
           {responsibilities.map(({ title, description }) => (
             <div key={title}>
-              <h3>{title}</h3>
+              <h4>{title}</h4>
               <p>{description}</p>
             </div>
           ))}
         </div>
       </section>
-    </PortfolioContextPage>
+    </PortfolioContextSection>
   );
 }
