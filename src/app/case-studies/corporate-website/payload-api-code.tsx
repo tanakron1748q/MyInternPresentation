@@ -47,17 +47,17 @@ export function PayloadApiCode({ headingLevel }: { headingLevel: 2 | 3 }) {
         หน้า <code>/portfolio</code> อ่าน <code>q</code> จาก URL แล้วส่งให้ฟังก์ชันค้นหา
         ตัวอย่างสมมติให้ Collection ชื่อ <code>portfolio</code> และค้นจากฟิลด์ <code>title</code>
       </p>
-      <CodeBlock source={formExample} filename="search-form.html" language="html" />
+      <CodeBlock source={formExample} language="html" />
       <div className={styles.codeGrid}>
         <section>
           <ExampleHeading>REST API · เรียก endpoint ผ่าน HTTP</ExampleHeading>
           <p><code>cmsOrigin</code> คือที่อยู่เซิร์ฟเวอร์ Payload ของโปรเจกต์</p>
-          <CodeBlock source={restExample} filename="rest.ts" language="typescript" />
+          <CodeBlock source={restExample} language="typescript" />
         </section>
         <section>
           <ExampleHeading>Local API · เรียก Payload บนเซิร์ฟเวอร์</ExampleHeading>
           <p>ใช้ในโปรเจกต์ฝั่งเซิร์ฟเวอร์ที่เข้าถึง Payload config ได้</p>
-          <CodeBlock source={localExample} filename="local.ts" language="typescript" />
+          <CodeBlock source={localExample} language="typescript" />
         </section>
       </div>
       <p className={styles.sources}>

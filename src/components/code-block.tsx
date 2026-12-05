@@ -35,10 +35,9 @@ const lightTheme: ThemeRegistrationRaw = {
   },
 };
 
-export async function CodeBlock({ language, source, filename }: {
+export async function CodeBlock({ language, source }: {
   language: BundledLanguage | "text";
   source: string;
-  filename?: string;
 }) {
   const lines = await codeToTokensWithThemes(source, {
     lang: language,
@@ -51,13 +50,10 @@ export async function CodeBlock({ language, source, filename }: {
   return (
     <figure className={styles.block}>
       <figcaption className={styles.header} lang="en">
-        <span className={styles.metadata}>
-          <span>{language}</span>
-          {filename && <span className={styles.filename} title={filename}>{filename}</span>}
-        </span>
+        <span>{language}</span>
         <CopyCodeButton source={source} />
       </figcaption>
-      <pre className={styles.code} tabIndex={0} role="region" aria-label={`Code: ${filename ?? language}`}>
+      <pre className={styles.code} tabIndex={0} role="region" aria-label={`Code: ${language}`}>
         <code>{lines.map((tokens, index) => (
           <Fragment key={index}>
             {index > 0 && "\n"}

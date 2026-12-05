@@ -71,15 +71,9 @@
 
 .codeGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   margin-block: 1rem;
-}
-
-.codeGrid section {
-  display: flex;
-  min-inline-size: 0;
-  flex-direction: column;
 }
 
 .sources {
@@ -87,10 +81,4 @@
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   font-size: var(--text-small);
-}
-
-@media (max-width: 48rem) {
-  .codeGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

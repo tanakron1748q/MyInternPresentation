@@ -23,7 +23,7 @@
 - ใช้ [ProjectDisclosures](src/components/project-disclosures.tsx) กับขั้นตอนและ [ProjectProblems](src/components/project-problems.tsx) กับรายการปัญหา ทั้งสองใช้ `<details>` และ `<summary>` เพื่อให้กดเปิด–ปิดด้วยเมาส์ สัมผัส และคีย์บอร์ดได้
 - ใช้ [ProjectTechStack](src/components/project-tech-stack.tsx) จัดกลุ่ม Frontend, Backend, เครื่องมือพัฒนา และ AI แสดงไอคอนพร้อมชื่อสั้น ๆ กลุ่มละ **4 ไอคอนต่อแถว** บนเดสก์ท็อปและมือถือ ให้รายการที่ห้าขึ้นแถวใหม่ เก็บไฟล์ไอคอนร่วมกันใน `public/tech-icons/`
 - ระบุชื่อโมเดลและวิธีใช้งาน AI ตามข้อมูลของแต่ละโปรเจกต์ เช่น **Claude Sonnet 5 · Chat** เมื่อใช้งานผ่านหน้าแชต
-- ใช้ [CodeBlock](src/components/code-block.tsx) แสดงตัวอย่างโค้ด ระบุภาษา และใส่ชื่อไฟล์เมื่อช่วยให้เข้าใจตัวอย่าง คงข้อความต้นฉบับสำหรับปุ่ม Copy และใช้ Shiki แยกสีตามโหมดสว่างหรือมืด
+- ใช้ [CodeBlock](src/components/code-block.tsx) แสดงตัวอย่างโค้ด โดยระบุภาษาในหัวแถบ คงข้อความต้นฉบับสำหรับปุ่ม Copy และใช้ Shiki แยกสีตามโหมดสว่างหรือมืด
 - ใช้ [project-page.module.css](src/components/project-page.module.css) เป็นหลักสำหรับระยะ สี ขนาดตัวอักษร และเลย์เอาต์ responsive ของหน้าแรก
 
 ## ตรวจงานก่อนส่ง

@@ -78,7 +78,7 @@ export function GitWorkflowLesson() {
         <p className={styles.sectionIntro}>
           ถ้าสาขาฟีเจอร์กับ develop แก้ระยะห่างของการ์ดในบรรทัดเดียวกัน ให้ใช้ <code>git status</code> ดูไฟล์ที่ขัดแย้งกัน แล้วเปิดดูการเปลี่ยนแปลงทั้งสองฝั่ง
         </p>
-        <CodeBlock language="css" filename="blog.css" source={conflict} />
+        <CodeBlock language="css" source={conflict} />
         <p className={styles.sectionIntro}>
           คุยกับทีมและคงระยะ 24px บนเดสก์ท็อป โดยใช้ Media Query ลดเป็น 12px บนมือถือ เอาเครื่องหมายขัดแย้งออก แล้วทดสอบทั้งสองขนาดจอ จากนั้นใช้ <code>git add blog.css</code> เพื่อบันทึกว่าแก้ไฟล์แล้ว และใช้ <code>git merge --continue</code> เพื่อจบการรวมก่อนส่งงาน
         </p>
