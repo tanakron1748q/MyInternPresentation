@@ -633,6 +633,11 @@ export function ButtonPlayground() {
         />
       )}
       <Toggle
+        label="Fill container"
+        checked={fullWidth}
+        onChange={(value) => change("fullWidth", value)}
+      />
+      <Toggle
         label="Icon-only"
         checked={iconOnly}
         onChange={(value) => change("iconOnly", value)}
@@ -666,11 +671,6 @@ export function ButtonPlayground() {
           />
         </>
       )}
-      <Toggle
-        label="Fill container"
-        checked={fullWidth}
-        onChange={(value) => change("fullWidth", value)}
-      />
     </Playground>
   );
 }
