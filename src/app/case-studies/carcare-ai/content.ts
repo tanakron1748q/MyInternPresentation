@@ -116,6 +116,10 @@ export const carCare = {
         { name: "Figma", icon: "figma" },
         { name: "Git", icon: "git" },
         { name: "GitHub", icon: "github" },
+        { name: "Android Studio", icon: "android-studio", details: "ทดสอบบน Android" },
+        { name: "Device Hub", icon: "device-hub", details: "ทดสอบบน iOS" },
+        { name: "Xcode", icon: "xcode", details: "Build แอป iOS" },
+        { name: "TestFlight", icon: "testflight", details: "ทดสอบบิลด์บน iOS" },
       ],
     },
     {
