@@ -7,7 +7,7 @@ export function PortfolioIntro() {
     <section
       id="portfolio-intro"
       aria-labelledby="portfolio-title"
-      className="grid max-w-256 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[clamp(1.5rem,4vw,3.5rem)] gap-y-5 py-[clamp(2rem,4.5vw,3.75rem)] portfolio-mobile:grid-cols-1"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[clamp(1.5rem,4vw,3.5rem)] gap-y-5 py-[clamp(2rem,4.5vw,3.75rem)] portfolio-mobile:grid-cols-1"
       data-page-intro
     >
       <div>
@@ -31,7 +31,7 @@ export function PortfolioIntro() {
         loading="eager"
         fetchPriority="high"
         unoptimized
-        className="block size-[clamp(10rem,20vw,15rem)] rounded-lg border border-home-line object-cover portfolio-mobile:size-32"
+        className="block size-[clamp(10rem,20vw,15rem)] justify-self-end rounded-lg border border-home-line object-cover portfolio-mobile:size-32"
       />
     </section>
   );
