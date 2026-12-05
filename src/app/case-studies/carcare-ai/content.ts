@@ -97,6 +97,10 @@ export const carCare = {
       ],
     },
     {
+      category: "ocr",
+      items: [{ name: "OpenThai", icon: "iapp", details: "2.0 OCR Text · ONNX / Local OCR" }],
+    },
+    {
       category: "development",
       items: [
         { name: "Figma", icon: "figma" },
@@ -106,10 +110,7 @@ export const carCare = {
     },
     {
       category: "ai",
-      items: [
-        { name: "Codex", icon: "chatgpt" },
-        { name: "OpenThai", icon: "iapp", details: "2.0 OCR Text · ONNX / Local OCR" },
-      ],
+      items: [{ name: "Codex", icon: "chatgpt" }],
     },
   ] satisfies TechnologyGroup[],
 };

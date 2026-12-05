@@ -5,6 +5,7 @@ const categoryTitles = {
   frontend: "Frontend",
   backend: "Backend",
   "game-engine": "Game engine",
+  ocr: "OCR",
   development: "Development Tools",
   ai: "AI Tools",
 };
