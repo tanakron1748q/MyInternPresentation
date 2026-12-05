@@ -9,6 +9,7 @@ import {
   useState,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
 } from "react";
 import { ProjectDisclosureItem } from "@/components/project-disclosures";
 
@@ -20,7 +21,6 @@ const fieldControl =
 const propertyFieldControl = `${fieldControl} text-[13px]`;
 const propertyBorder = "border-[#e2e2e2]";
 const propertyRow = "flex items-center justify-between gap-2.5";
-const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
 const switchTrack = [
   "relative block h-6 w-10 rounded-full border border-[#bcbcbc] bg-[#efefef]",
   "after:absolute after:inset-bs-0.75 after:inset-s-0.75 after:size-4 after:rounded-full after:bg-white after:ring-1 after:ring-black/20 after:content-['']",
@@ -88,6 +88,7 @@ function Playground({
   previewChange,
   previewStatus,
   className = "",
+  propertiesClassName = "",
   children,
   onReset,
 }: {
@@ -96,6 +97,7 @@ function Playground({
   previewChange: string;
   previewStatus?: string;
   className?: string;
+  propertiesClassName?: string;
   children: ReactNode;
   onReset: () => void;
 }) {
@@ -159,7 +161,7 @@ function Playground({
           )}
         </div>
         <div
-          className={`grid content-start gap-2.5 border-s p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs ${propertyBorder}`}
+          className={`grid content-start gap-2.5 border-s p-4 [@media(max-width:44rem)]:border-s-0 [@media(max-width:44rem)]:border-bs ${propertyBorder} ${propertiesClassName}`}
           role="group"
           aria-label={`${name} Properties`}
         >
@@ -452,12 +454,13 @@ function Toggle({
   );
 }
 
-function Slider({
+function NumericProperty({
   label,
   value,
   min,
   max,
   unit = "px",
+  inputRef,
   onChange,
 }: {
   label: string;
@@ -465,22 +468,41 @@ function Slider({
   min: number;
   max: number;
   unit?: string;
+  inputRef?: Ref<HTMLInputElement>;
   onChange: (value: number) => void;
 }) {
+  const [draft, setDraft] = useState<string | null>(null);
+
+  function applyValue() {
+    if (draft === null) return;
+    const next = Number(draft);
+    if (draft.trim() && Number.isFinite(next)) {
+      onChange(Math.min(max, Math.max(min, Math.round(next))));
+    }
+    setDraft(null);
+  }
+
   return (
-    <label className={propertyLabel}>
-      <span className={propertyRow}>
-        {label}
-        <span className="shrink-0 tabular-nums">{value}{unit && ` ${unit}`}</span>
+    <label className={`${propertyLabel} ${propertyPair}`}>
+      {label}
+      <span className="relative">
+        <input
+          ref={inputRef}
+          className={`${propertyFieldControl} appearance-[textfield] border-transparent bg-[#f3f3f3] tabular-nums hover:bg-[#ededed] focus:bg-white [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${unit ? "pe-8" : ""}`}
+          type="number"
+          inputMode="numeric"
+          min={min}
+          max={max}
+          value={draft ?? value}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={applyValue}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") applyValue();
+            if (event.key === "Escape") setDraft(null);
+          }}
+        />
+        {unit && <span aria-hidden="true" className="pointer-events-none absolute inset-e-2.5 inset-y-0 flex items-center">{unit}</span>}
       </span>
-      <input
-        className={`${propertyInput} w-full`}
-        type="range"
-        min={min}
-        max={max}
-        value={value}
-        onChange={(event) => onChange(event.target.valueAsNumber)}
-      />
     </label>
   );
 }
@@ -1499,20 +1521,28 @@ export function ProductPlayground() {
 }
 
 const layoutPresets = {
-  "Navigation Bar": { title: "Brand", titleLabel: "Brand Name" },
-  "User Profile Card": { title: "Bas Makawat", titleLabel: "Profile Name" },
-  "Pricing Card": { title: "Pro Plan", titleLabel: "Plan Name" },
-  "Notification List": { title: "Alex", titleLabel: "Sender Name" },
+  "Navigation Bar": { title: "Brand", titleLabel: "Brand Name", width: 420, padding: 10, gap: 12 },
+  "User Profile Card": { title: "Bas Makawat", titleLabel: "Profile Name", width: 308, padding: 16, gap: 16 },
+  "Pricing Card": { title: "Pro Plan", titleLabel: "Plan Name", width: 180, padding: 16, gap: 7 },
+  "Notification List": { title: "Alex", titleLabel: "Sender Name", width: 288, padding: 12, gap: 12 },
 } as const;
+
+const framePresets = [
+  { label: "Mobile", width: 420 },
+  { label: "Tablet", width: 768 },
+  { label: "Desktop", width: 1200 },
+];
+const framePresetOptions = [...framePresets.map(({ label }) => label), "Custom"];
 
 type LayoutTemplate = keyof typeof layoutPresets;
 
+const initialLayout = layoutPresets["Navigation Bar"];
 const layoutDefaults = {
   template: "Navigation Bar" as LayoutTemplate,
-  title: layoutPresets["Navigation Bar"].title as string,
-  width: 420,
-  padding: 16,
-  gap: 12,
+  title: initialLayout.title as string,
+  width: initialLayout.width as number,
+  padding: initialLayout.padding as number,
+  gap: initialLayout.gap as number,
   sizing: "Fill Container",
   fixedWidth: 320,
   showMenu: true,
@@ -1538,7 +1568,8 @@ const layoutDefaults = {
 type LayoutProperties = typeof layoutDefaults;
 
 const layoutSurface = "min-w-0 rounded-xl border border-[#e6e7ef] bg-white shadow-[0_2px_6px_#1718430b]";
-const layoutAction = "grid min-h-9 flex-1 place-items-center rounded-md bg-[#5837ec] px-3 py-1.5 text-center text-[0.8125rem] font-semibold text-white";
+const layoutAction = "grid place-items-center rounded-md px-3 py-1 text-center font-semibold";
+const layoutPrimaryAction = `${layoutAction} bg-[#5837ec] text-white`;
 const layoutTags = ["Product Design", "Prototyping", "Design Systems", "Accessibility"];
 const navItems = ["Home", "Products", "Pricing", "About", "Contact"];
 const planFeatures = [
@@ -1550,8 +1581,7 @@ const notificationSamples = [
   { name: "Mike", message: "Started following you", timestamp: "1 hr ago", unread: false },
 ];
 
-function LayoutAvatar({ name, large = false }: { name: string; large?: boolean }) {
-  const size = large ? 64 : 32;
+function LayoutAvatar({ name, size = 32 }: { name: string; size?: number }) {
   return (
     <Image
       alt=""
@@ -1616,14 +1646,14 @@ function LayoutProfile({ properties }: { properties: LayoutProperties }) {
   const { title, role, location, showLocation, showMessage, avatar, showTags, padding, gap } = properties;
   return (
     <article className={`${layoutSurface} flex flex-col`} style={{ padding, gap }}>
-      <div className="flex min-w-0 flex-col items-start @min-[360px]:flex-row" style={{ gap }}>
-        {avatar !== "None" && <LayoutAvatar name={avatar} large />}
-        <div className="grid min-w-0 gap-1">
+      <div className="flex min-w-0 flex-col items-start @min-[260px]:flex-row" style={{ gap }}>
+        {avatar !== "None" && <LayoutAvatar name={avatar} size={72} />}
+        <div className="grid min-w-0 gap-1 text-[0.8125rem] leading-snug">
           <strong className="text-lg leading-snug">{title}</strong>
           <span className="text-[#444969]">{role}</span>
           {showLocation && (
             <span className="flex items-start gap-1 text-[#444969]">
-              <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <svg aria-hidden="true" className="mt-px size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
@@ -1638,8 +1668,8 @@ function LayoutProfile({ properties }: { properties: LayoutProperties }) {
         </ul>
       )}
       <div className="flex flex-wrap" style={{ gap }}>
-        <span className={`${layoutAction} min-w-[min(100%,6rem)]`}>Follow</span>
-        {showMessage && <span className={`${layoutAction} min-w-[min(100%,6rem)] border border-[#d5ccff] bg-white text-[#4829c6]`}>Message</span>}
+        <span className={`${layoutPrimaryAction} min-h-9 min-w-[min(100%,6rem)] flex-[1.1] text-xs`}>Follow</span>
+        {showMessage && <span className={`${layoutAction} min-h-9 min-w-[min(100%,6rem)] flex-1 border border-[#d5ccff] bg-white text-xs text-[#4829c6]`}>Message</span>}
       </div>
     </article>
   );
@@ -1654,20 +1684,20 @@ function LayoutPlan({ title, price, features, padding, gap }: {
 }) {
   return (
     <article className={`${layoutSurface} flex flex-col`} style={{ padding, gap }}>
-      <strong className="text-[#4829c6]">{title}</strong>
+      <strong className="text-[0.8125rem] leading-snug text-[#4829c6]">{title}</strong>
       <span className="flex flex-wrap items-baseline gap-x-2">
-        <strong className="min-w-0 text-2xl leading-tight">{price}</strong>
-        <small className="font-semibold">/ month</small>
+        <strong className="min-w-0 text-[1.625rem] leading-none">{price}</strong>
+        <small className="text-[0.6875rem] font-semibold">/ month</small>
       </span>
       <ul className="m-0 flex flex-1 list-none flex-col p-0" style={{ gap }}>
         {features.map((feature, index) => (
-          <li key={index} className="flex min-w-0 items-start gap-2 text-[0.8125rem]">
-            <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#e1f5eb] font-bold leading-none text-[#168251]" aria-hidden="true">✓</span>
+          <li key={index} className="flex min-w-0 items-start gap-1.5 text-[0.6875rem] leading-snug">
+            <span className="mt-0.5 grid size-3 shrink-0 place-items-center rounded-full bg-[#e1f5eb] text-[0.625rem] font-bold leading-none text-[#168251]" aria-hidden="true">✓</span>
             <span>{feature}</span>
           </li>
         ))}
       </ul>
-      <span className={`${layoutAction} flex-none`}>Get Started</span>
+      <span className={`${layoutPrimaryAction} min-h-7 text-[0.6875rem]`}>Get Started</span>
     </article>
   );
 }
@@ -1694,28 +1724,24 @@ function LayoutNotifications({ properties }: { properties: LayoutProperties }) {
   const notifications = [{ name: title, message, timestamp, unread }, ...notificationSamples];
 
   return (
-    <ul aria-label="Notifications" className={`${layoutSurface} m-0 list-none divide-y divide-[#eeedf4]`} style={{ padding }}>
+    <ul aria-label="Notifications" className={`${layoutSurface} m-0 flex list-none flex-col`} style={{ padding, gap }}>
       {notifications.map((notification, index) => (
         <li
           key={index}
           className="flex min-w-0 items-start justify-between @max-[220px]:flex-wrap"
-          style={{
-            gap,
-            paddingBlockStart: index === 0 ? 0 : gap,
-            paddingBlockEnd: index === notifications.length - 1 ? 0 : gap,
-          }}
+          style={{ gap }}
         >
-          {showAvatar && <LayoutAvatar name={index === 0 ? "Alex" : notification.name} />}
-          <div className="grid min-w-0 flex-1 gap-1 @max-[220px]:order-last @max-[220px]:basis-full">
-            <strong className={notification.unread ? "font-bold" : "font-semibold"}>{notification.name}</strong>
+          {showAvatar && <LayoutAvatar name={index === 0 ? "Alex" : notification.name} size={38} />}
+          <div className="grid min-w-0 flex-1 gap-0.5 text-[0.75rem] leading-tight @max-[220px]:order-last @max-[220px]:basis-full">
+            <strong className={`text-[0.8125rem] leading-tight ${notification.unread ? "font-bold" : "font-semibold"}`}>{notification.name}</strong>
             <span>{notification.message}</span>
-            <span className="flex flex-wrap items-center gap-x-2 text-xs text-[#575b77]">
+            <span className="flex flex-wrap items-center gap-x-2 text-[0.625rem] leading-tight text-[#575b77]">
               <span>{notification.timestamp}</span>
               {index === 0 && online && <span className="font-semibold text-[#168251]">● Online</span>}
             </span>
           </div>
           {showBadge && (
-            <span aria-label={notification.unread ? "Unread" : "Read"} role="img" className={`mbs-1.5 size-2 shrink-0 rounded-full border border-[#5837ec] ${notification.unread ? "bg-[#5837ec]" : ""}`} />
+            <span aria-label={notification.unread ? "Unread" : "Read"} role="img" className={`mbs-1 size-2.5 shrink-0 rounded-full border border-[#5837ec] ${notification.unread ? "bg-[#5837ec]" : ""}`} />
           )}
         </li>
       ))}
@@ -1751,15 +1777,9 @@ function LayoutPreview({ properties, version }: { properties: LayoutProperties; 
 
   return (
     <div className="grid w-full min-w-0 gap-2 text-[#15183d]">
-      {isNavigation && (
-        <p className="m-0 text-center text-xs font-semibold">
-          {width >= 1200 ? "Desktop" : width >= 768 ? "Tablet" : "Mobile"} · {width} px
-          {canScroll && <span className="font-normal"> · Scroll to view full frame</span>}
-        </p>
-      )}
       <div ref={scrollArea} role={canScroll ? "region" : undefined} aria-label={canScroll ? "Scrollable navigation frame" : undefined} tabIndex={canScroll ? 0 : undefined} className="overflow-x-auto rounded-md p-1">
         <div
-          className={`@container mx-auto rounded-md outline outline-dashed outline-[#7257f4] ${isNavigation ? "" : "max-w-full"}`}
+          className={`@container mx-auto ${isNavigation ? "" : "max-w-full"}`}
           style={{ width, zoom }}
         >
           <div className={`mx-auto max-w-full ${!isNavigation && sizing !== "Hug Contents" ? "@container" : ""}`} style={{ width: sizing === "Hug Contents" ? "fit-content" : sizing === "Fixed Width" ? fixedWidth : "100%" }}>
@@ -1767,6 +1787,7 @@ function LayoutPreview({ properties, version }: { properties: LayoutProperties; 
           </div>
         </div>
       </div>
+      {canScroll && <p className="m-0 text-center text-xs">Scroll to view full frame</p>}
     </div>
   );
 }
@@ -1775,40 +1796,60 @@ export function AutoLayoutPlayground() {
   const { properties, change, reset } = useProperties(layoutDefaults);
   const { template, title, width, padding, gap, sizing, fixedWidth } = properties;
   const [previewVersion, setPreviewVersion] = useState(0);
+  const frameWidthInput = useRef<HTMLInputElement>(null);
+  const device = width >= 1200 ? "Desktop" : width >= 768 ? "Tablet" : "Mobile";
 
   return (
     <Playground
       name="Auto Layout"
+      propertiesClassName="text-[13px] [&_:is(button,input,[role=listbox])]:text-[13px]"
       previewChange={`${template}-${sizing}-${previewVersion}`}
+      previewStatus={template === "Navigation Bar" ? `${device} · ${width} px` : undefined}
       onReset={() => {
         reset();
         setPreviewVersion((version) => version + 1);
       }}
       preview={<LayoutPreview properties={properties} version={previewVersion} />}
     >
-      <Choice stacked label="Example" value={template} options={Object.keys(layoutPresets)} onChange={(value) => {
+      <Choice label="Example" value={template} options={Object.keys(layoutPresets)} onChange={(value) => {
         const nextTemplate = value as LayoutTemplate;
+        const preset = layoutPresets[nextTemplate];
         change("template", nextTemplate);
-        change("title", layoutPresets[nextTemplate].title);
+        change("title", preset.title);
+        change("width", preset.width);
+        change("padding", preset.padding);
+        change("gap", preset.gap);
       }} />
-      <TextProperty stacked label={layoutPresets[template].titleLabel} value={title} onChange={(value) => change("title", value)} />
-      <Choice stacked label="Width Mode" value={sizing} options={["Fill Container", "Hug Contents", "Fixed Width"]} onChange={(value) => change("sizing", value)} />
-      {sizing === "Fixed Width" && <Slider label="Fixed Width" value={fixedWidth} min={160} max={640} onChange={(value) => change("fixedWidth", value)} />}
-      <Slider label="Frame Width" value={width} min={160} max={1440} onChange={(value) => change("width", value)} />
-      <Slider label="Padding" value={padding} min={0} max={32} onChange={(value) => change("padding", value)} />
-      <Slider label="Gap" value={gap} min={0} max={32} onChange={(value) => change("gap", value)} />
+      <TextProperty label={layoutPresets[template].titleLabel} value={title} onChange={(value) => change("title", value)} />
       {template === "Navigation Bar" && (
-        <>
-          <Choice stacked label="Frame Preset" value={width >= 1200 ? "Desktop" : width >= 768 ? "Tablet" : "Mobile"} options={["Desktop", "Tablet", "Mobile"]} onChange={(value) => change("width", value === "Desktop" ? 1200 : value === "Tablet" ? 768 : 420)} />
-          <Toggle label="Show Menu" checked={properties.showMenu} onChange={(value) => change("showMenu", value)} />
-        </>
+        <Choice
+          label="Frame Preset"
+          value={framePresets.find((preset) => preset.width === width)?.label ?? "Custom"}
+          options={framePresetOptions}
+          onChange={(value) => {
+            const preset = framePresets.find((preset) => preset.label === value);
+            if (preset) change("width", preset.width);
+            else {
+              frameWidthInput.current?.focus();
+              frameWidthInput.current?.select();
+            }
+          }}
+        />
+      )}
+      <NumericProperty label="Frame Width" value={width} min={160} max={1440} inputRef={frameWidthInput} onChange={(value) => change("width", value)} />
+      <Choice label="Width Mode" value={sizing} options={["Fill Container", "Hug Contents", "Fixed Width"]} onChange={(value) => change("sizing", value)} />
+      {sizing === "Fixed Width" && <NumericProperty label="Fixed Width" value={fixedWidth} min={160} max={640} onChange={(value) => change("fixedWidth", value)} />}
+      <NumericProperty label="Padding" value={padding} min={0} max={32} onChange={(value) => change("padding", value)} />
+      <NumericProperty label="Gap" value={gap} min={0} max={32} onChange={(value) => change("gap", value)} />
+      {template === "Navigation Bar" && (
+        <Toggle label="Show Menu" checked={properties.showMenu} onChange={(value) => change("showMenu", value)} />
       )}
       {template === "User Profile Card" && (
         <>
-          <TextProperty stacked label="Role" value={properties.role} onChange={(value) => change("role", value)} />
+          <TextProperty label="Role" value={properties.role} onChange={(value) => change("role", value)} />
           <Choice label="Avatar" value={properties.avatar} options={["Bas", "Alex", "Jane", "Mike", "None"]} onChange={(value) => change("avatar", value)} />
           <Toggle label="Show Location" checked={properties.showLocation} onChange={(value) => change("showLocation", value)} />
-          {properties.showLocation && <TextProperty stacked label="Location" value={properties.location} onChange={(value) => change("location", value)} />}
+          {properties.showLocation && <TextProperty label="Location" value={properties.location} onChange={(value) => change("location", value)} />}
           <Toggle label="Show Message Button" checked={properties.showMessage} onChange={(value) => change("showMessage", value)} />
           <Toggle label="Show Tags" checked={properties.showTags} onChange={(value) => change("showTags", value)} />
         </>
@@ -1817,15 +1858,15 @@ export function AutoLayoutPlayground() {
         <>
           <TextProperty label="Price" type="number" step="0.01" value={properties.price} onChange={(value) => change("price", value)} />
           <Choice label="Currency" value={properties.currency} options={["USD", "THB"]} onChange={(value) => change("currency", value)} />
-          <Slider label="Feature Count" value={properties.featureCount} min={2} max={10} unit="" onChange={(value) => change("featureCount", value)} />
-          <TextProperty stacked label="First Feature" value={properties.feature} onChange={(value) => change("feature", value)} />
+          <NumericProperty label="Feature Count" value={properties.featureCount} min={2} max={10} unit="" onChange={(value) => change("featureCount", value)} />
+          <TextProperty label="First Feature" value={properties.feature} onChange={(value) => change("feature", value)} />
           <Toggle label="Compare Plans" checked={properties.comparePlans} onChange={(value) => change("comparePlans", value)} />
         </>
       )}
       {template === "Notification List" && (
         <>
-          <TextProperty stacked label="Notification Text" value={properties.message} onChange={(value) => change("message", value)} />
-          <TextProperty stacked label="Timestamp" value={properties.timestamp} onChange={(value) => change("timestamp", value)} />
+          <TextProperty label="Notification Text" value={properties.message} onChange={(value) => change("message", value)} />
+          <TextProperty label="Timestamp" value={properties.timestamp} onChange={(value) => change("timestamp", value)} />
           <Toggle label="Show Avatars" checked={properties.showAvatar} onChange={(value) => change("showAvatar", value)} />
           <Toggle label="Show Badges" checked={properties.showBadge} onChange={(value) => change("showBadge", value)} />
           <Toggle label="Online" checked={properties.online} onChange={(value) => change("online", value)} />
