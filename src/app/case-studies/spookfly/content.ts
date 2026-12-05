@@ -81,11 +81,14 @@ export const spookfly = {
     {
       category: "frontend",
       items: [
-        { name: "Phaser", icon: "phaser" },
         { name: "React", icon: "react" },
         { name: "TypeScript", icon: "typescript" },
         { name: "Tailwind CSS", icon: "tailwindcss" },
       ],
+    },
+    {
+      category: "game-engine",
+      items: [{ name: "Phaser", icon: "phaser" }],
     },
     {
       category: "development",
