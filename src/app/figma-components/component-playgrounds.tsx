@@ -17,7 +17,7 @@ const propertyPair =
   "grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2";
 const fieldControl =
   "w-full min-w-0 min-h-9.5 rounded-md border px-2.5 py-1.5 text-(color:--home-ink)";
-const propertyFieldControl = `${fieldControl} text-[12px]`;
+const propertyFieldControl = `${fieldControl} text-[13px]`;
 const propertyBorder = "border-[#e2e2e2]";
 const propertyRow = "flex items-center justify-between gap-2.5";
 const propertyInput = "m-0 cursor-pointer accent-(color:--primary)";
