@@ -37,7 +37,7 @@ export function SiteFrame({ page, children }: SiteFrameProps) {
           </nav>
         </div>
       </header>
-      <main id="main-content" className="site-container page-main" tabIndex={-1}>
+      <main id="main-content" className="site-container pb-[clamp(3rem,7vw,6rem)]" tabIndex={-1}>
         {children}
       </main>
     </>

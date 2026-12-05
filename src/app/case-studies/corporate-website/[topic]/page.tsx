@@ -11,6 +11,7 @@ type TopicPageProps = {
   params: Promise<{ topic: string }>;
 };
 
+const topicLink = "inline-flex min-h-11 items-center gap-[0.45rem]";
 const contentsHref = "/#problems";
 
 export function generateStaticParams() {
@@ -39,28 +40,28 @@ export default async function TopicPage({ params }: TopicPageProps) {
   const nextTopic = caseStudy.topics[index + 1];
 
   return (
-    <main className={styles.page}>
-      <article className={`site-container ${styles.article}`}>
-        <Link className={styles.returnLink} href={contentsHref}>
+    <main className={`${styles.page} min-h-screen bg-white text-[#151515]`}>
+      <article className="site-container pbs-[clamp(2rem,5vw,4.375rem)] pbe-14">
+        <Link className={`${topicLink} text-portfolio-small text-[#555]!`} href={contentsHref}>
           <span aria-hidden="true">←</span> กลับไปที่ปัญหาทั้งหมด
         </Link>
 
-        <header className={styles.header} data-page-intro>
-          <p className={styles.topicName}>{entry.title}</p>
-          <h1>{entry.heading}</h1>
-          <p className={styles.lead}>{entry.summary}</p>
+        <header className="mbs-4.5 mbe-[clamp(1.75rem,4vw,2.625rem)] border-be border-[#dadada] pbe-[clamp(1.25rem,3vw,1.875rem)]" data-page-intro>
+          <p className="text-portfolio-small text-[#555]">{entry.title}</p>
+          <h1 className="mbs-1.5 mbe-2.5 text-[clamp(2rem,1.65rem+1vw,2.5rem)]">{entry.heading}</h1>
+          <p className="max-inline-184 text-[#555]">{entry.summary}</p>
         </header>
 
         <TopicContent topic={entry} />
 
-        <footer className={styles.footer}>
+        <footer className="mbs-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 border-bs border-[#dadada] pbs-2 text-portfolio-small text-[#555]">
           <span>กรณีศึกษา CODESMASH</span>
           {nextTopic ? (
-            <Link href={caseStudyTopicHref(nextTopic.id)}>
+            <Link className={topicLink} href={caseStudyTopicHref(nextTopic.id)}>
               เรื่องถัดไป · {nextTopic.title} <span aria-hidden="true">→</span>
             </Link>
           ) : (
-            <Link href={contentsHref}>
+            <Link className={topicLink} href={contentsHref}>
               ดูปัญหาทั้งหมด <span aria-hidden="true">→</span>
             </Link>
           )}
