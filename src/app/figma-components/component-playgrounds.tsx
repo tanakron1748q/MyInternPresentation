@@ -43,7 +43,7 @@ const playgroundPanel = [
   "grid grid-cols-[minmax(0,1fr)_minmax(15rem,17.5rem)] rounded-portfolio-control border bg-white text-[0.875rem] wrap-anywhere",
   propertyBorder,
   "[&_:is(button,input)]:[font-family:inherit]",
-  "[&_:is(button,input):focus-visible]:[outline:2px_solid_var(--home-muted)]!",
+  "[&_:is(button,input):focus-visible]:[outline:2px_solid_var(--playground-focus,var(--home-muted))]!",
   "[&_:is(button,input):focus-visible]:outline-offset-1!",
   "[@media(max-width:44rem)]:grid-cols-[minmax(0,1fr)]",
 ].join(" ");
@@ -51,21 +51,28 @@ const playgroundPanel = [
 const demoButton = [
   buttonPress,
   "motion-safe:transition-[scale,width,min-height,padding,background-color,border-color,color,box-shadow,font-size]",
-  "inline-flex w-max min-h-10.5 max-w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 font-bold leading-[1.4]",
-  "[--button-color:var(--primary)] [--button-ink:white] [--button-tint:0%]",
-  "bg-[color-mix(in_srgb,var(--button-color),#281912_var(--button-tint))] text-(color:--button-ink)",
+  "inline-flex w-max min-h-(--button-height) max-w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-[var(--button-icon-padding,var(--button-padding))] py-2 font-bold leading-[1.4]",
+  "[--button-height:2.625rem] [--button-padding:1rem] [--button-color:var(--demo-primary,var(--primary))] [--button-ink:white]",
+  "bg-[var(--button-state-color,var(--button-color))] text-(color:--button-ink)",
   "data-[full-width=true]:w-full",
-  "data-[variant=Secondary]:[--button-color:#fce1dd] data-[variant=Secondary]:[--button-ink:#832416]",
-  "data-[variant=Outline]:[--button-color:white] data-[variant=Outline]:[--button-ink:var(--accent-deep)] data-[variant=Outline]:border-current",
-  "data-[variant=Ghost]:[--button-color:transparent] data-[variant=Ghost]:[--button-ink:#342c28]",
-  "data-[variant=Danger]:[--button-color:#8f1637]",
-  "data-[size=Small]:min-h-8 data-[size=Small]:px-2.5 data-[size=Small]:py-1.5 data-[size=Small]:text-[0.8125rem]",
-  "data-[size=Large]:min-h-13 data-[size=Large]:px-5 data-[size=Large]:py-2.5 data-[size=Large]:text-[1.0625rem]",
-  "[&:is(:enabled:hover:not(:active,[data-state=Pressed]),[data-state=Hover]:not(:active))]:[--button-tint:14%]",
-  "[&:is(:enabled:active,[data-state=Pressed])]:[--button-tint:27%] [&:is(:enabled:active,[data-state=Pressed])]:shadow-[inset_0_2px_3px_#0003]",
-  "data-[state=Focus]:outline-3 data-[state=Focus]:outline-offset-2 data-[state=Focus]:outline-(color:--primary)",
-  "data-[state=Disabled]:disabled:cursor-not-allowed data-[state=Disabled]:disabled:border-[#d7d5d5] data-[state=Disabled]:disabled:[--button-color:#e7e5e5] data-[state=Disabled]:disabled:[--button-ink:#575353]",
+  "data-[size=Small]:[--button-height:2rem] data-[size=Small]:[--button-padding:0.625rem] data-[size=Small]:py-1.5 data-[size=Small]:text-[0.8125rem]",
+  "data-[size=Large]:[--button-height:3.25rem] data-[size=Large]:[--button-padding:1.25rem] data-[size=Large]:py-2.5 data-[size=Large]:text-[1.0625rem]",
+  "[&:is(:enabled:hover:not(:active,[data-state=Pressed]),[data-state=Hover]:not(:active))]:[--button-state-color:var(--button-hover,color-mix(in_srgb,var(--button-color),#281912_14%))]",
+  "[&:is(:enabled:active,[data-state=Pressed])]:[--button-state-color:var(--button-pressed,color-mix(in_srgb,var(--button-color),#281912_27%))] [&:is(:enabled:active,[data-state=Pressed])]:shadow-[inset_0_2px_3px_#0003]",
+  "data-[state=Focus]:outline-3 data-[state=Focus]:outline-offset-2 data-[state=Focus]:outline-[var(--playground-focus,var(--primary))]",
+  "data-[state=Disabled]:disabled:cursor-not-allowed data-[state=Disabled]:disabled:border-[var(--demo-disabled-border,#d7d5d5)] data-[state=Disabled]:disabled:[--button-color:var(--demo-disabled,#e7e5e5)] data-[state=Disabled]:disabled:[--button-ink:var(--demo-disabled-ink,#575353)]",
   "data-[state=Loading]:cursor-wait",
+].join(" ");
+
+const lessonButton = [
+  demoButton,
+  "[--demo-primary:#0754f6] [--demo-disabled:#d3d4d7] [--demo-disabled-border:transparent] [--demo-disabled-ink:white] [--playground-focus:#94b8fc] [--demo-blue-ink:#2148ec]",
+  "data-[variant=Primary]:[--button-hover:#065bd6] data-[variant=Primary]:[--button-pressed:#0036a6]",
+  "data-[variant=Secondary]:[--button-color:#eae6fd] data-[variant=Secondary]:[--button-ink:var(--demo-blue-ink)]",
+  "data-[variant=Outline]:[--button-color:white] data-[variant=Outline]:[--button-ink:var(--demo-blue-ink)] data-[variant=Outline]:border-[#7b9ff8]",
+  "data-[variant=Ghost]:[--button-color:transparent] data-[variant=Ghost]:[--button-ink:var(--demo-blue-ink)] data-[variant=Ghost]:[--button-hover:#edf3ff] data-[variant=Ghost]:[--button-pressed:#dce8ff]",
+  "data-[variant=Danger]:[--button-color:#fd5653]",
+  "data-[icon-only=true]:[--button-icon-padding:0px] data-[icon-only=true]:leading-none [&[data-icon-only=true]:not([data-full-width=true])]:w-(--button-height)",
 ].join(" ");
 
 function useProperties<T extends object>(defaults: T) {
@@ -471,6 +478,7 @@ const icons: Readonly<Record<string, string>> = {
   Arrow: "→",
   Star: "★",
 };
+const iconOnlyOptions = ["Search", ...Object.keys(icons)];
 
 function ToggleChoice({
   toggleLabel,
@@ -523,6 +531,8 @@ const buttonDefaults = {
   leadingIcon: "Plus",
   trailingIcon: "Arrow",
   fullWidth: false,
+  iconOnly: false,
+  icon: "Search",
 };
 
 export function ButtonPlayground() {
@@ -538,8 +548,12 @@ export function ButtonPlayground() {
     leadingIcon,
     trailingIcon,
     fullWidth,
+    iconOnly,
+    icon,
   } = properties;
   const loading = state === "Loading";
+  const hasLabel = !iconOnly && label.trim().length > 0;
+  const accessibleLabel = iconOnly ? (loading ? "Loading" : icon) : "Demo button";
 
   return (
     <Playground
@@ -554,14 +568,15 @@ export function ButtonPlayground() {
         <div className="grid w-80 grid-cols-[minmax(0,1fr)] justify-items-center gap-2">
           <button
             type="button"
-            className={demoButton}
+            className={lessonButton}
             data-variant={variant}
             data-size={size}
             data-state={state}
             data-full-width={fullWidth}
+            data-icon-only={iconOnly}
             disabled={state === "Disabled" || loading}
             aria-busy={loading}
-            aria-label={label.trim() ? undefined : "Demo button"}
+            aria-label={hasLabel ? undefined : accessibleLabel}
             onClick={() => setPresses((count) => count + 1)}
           >
             {loading ? (
@@ -569,11 +584,18 @@ export function ButtonPlayground() {
                 className="size-[1em] shrink-0 rounded-full border-2 border-current border-e-transparent motion-safe:animate-spin motion-safe:[animation-duration:750ms]"
                 aria-hidden="true"
               />
-            ) : (
-              leading && <span aria-hidden="true">{icons[leadingIcon]}</span>
-            )}
-            <span className="min-w-0">{label}</span>
-            {trailing && <span aria-hidden="true">{icons[trailingIcon]}</span>}
+            ) : iconOnly ? (
+              icon === "Search" ? (
+                <span
+                  className="relative block size-[1em] shrink-0 before:absolute before:start-0 before:top-0 before:size-[0.72em] before:rounded-full before:border-2 before:border-current after:absolute after:start-[0.58em] after:top-[0.58em] after:h-0.5 after:w-[0.42em] after:origin-left after:rotate-45 after:rounded-full after:bg-current"
+                  aria-hidden="true"
+                />
+              ) : (
+                <span aria-hidden="true">{icons[icon]}</span>
+              )
+            ) : leading && <span aria-hidden="true">{icons[leadingIcon]}</span>}
+            {hasLabel && <span className="min-w-0">{label}</span>}
+            {!iconOnly && trailing && <span aria-hidden="true">{icons[trailingIcon]}</span>}
           </button>
         </div>
       }
@@ -603,29 +625,45 @@ export function ButtonPlayground() {
         ]}
         onChange={(value) => change("state", value)}
       />
-      <TextProperty
-        label="Text"
-        value={label}
-        onChange={(value) => change("label", value)}
+      <Toggle
+        label="Icon-only"
+        checked={iconOnly}
+        onChange={(value) => change("iconOnly", value)}
       />
-      <ToggleChoice
-        toggleLabel="Prefix"
-        choiceLabel="Prefix Icon"
-        checked={leading}
-        value={leadingIcon}
-        options={Object.keys(icons)}
-        onToggle={(value) => change("leading", value)}
-        onChange={(value) => change("leadingIcon", value)}
-      />
-      <ToggleChoice
-        toggleLabel="Suffix"
-        choiceLabel="Suffix Icon"
-        checked={trailing}
-        value={trailingIcon}
-        options={Object.keys(icons)}
-        onToggle={(value) => change("trailing", value)}
-        onChange={(value) => change("trailingIcon", value)}
-      />
+      {iconOnly ? (
+        <Choice
+          label="Icon"
+          value={icon}
+          options={iconOnlyOptions}
+          onChange={(value) => change("icon", value)}
+        />
+      ) : (
+        <>
+          <TextProperty
+            label="Text"
+            value={label}
+            onChange={(value) => change("label", value)}
+          />
+          <ToggleChoice
+            toggleLabel="Prefix"
+            choiceLabel="Prefix Icon"
+            checked={leading}
+            value={leadingIcon}
+            options={Object.keys(icons)}
+            onToggle={(value) => change("leading", value)}
+            onChange={(value) => change("leadingIcon", value)}
+          />
+          <ToggleChoice
+            toggleLabel="Suffix"
+            choiceLabel="Suffix Icon"
+            checked={trailing}
+            value={trailingIcon}
+            options={Object.keys(icons)}
+            onToggle={(value) => change("trailing", value)}
+            onChange={(value) => change("trailingIcon", value)}
+          />
+        </>
+      )}
       <Toggle
         label="Fill container"
         checked={fullWidth}
