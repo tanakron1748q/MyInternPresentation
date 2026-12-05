@@ -150,7 +150,7 @@
   overflow: auto;
   margin: 0;
   padding: 0.875rem var(--code-gutter) 1rem;
-  font: 0.875rem/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font: 0.6875rem/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   tab-size: 4;
   white-space: pre;
 }
