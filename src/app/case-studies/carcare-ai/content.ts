@@ -125,8 +125,8 @@ export const carCare = {
     {
       category: "ai",
       items: [
-        { name: "Sol 6.1", icon: "chatgpt", details: "Codex" },
-        { name: "Sol 6.2", icon: "chatgpt", details: "Codex" },
+        { name: "GPT-6.1-Sol", icon: "chatgpt", details: "Codex" },
+        { name: "GPT-6.2-Sol", icon: "chatgpt", details: "Codex" },
         { name: "mattpocock", icon: "ai-skill", details: "Skill" },
         { name: "frontend-design", icon: "ai-skill", details: "Skill" },
         { name: "vercel-react-best-practices", icon: "ai-skill", details: "Skill" },
