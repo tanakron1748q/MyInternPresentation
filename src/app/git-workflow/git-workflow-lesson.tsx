@@ -1,11 +1,12 @@
 import { CodeBlock } from "@/components/code-block";
 import { PortfolioContextSection } from "@/components/portfolio-context-section";
 import { projectClasses } from "@/components/project-classes";
+import { GitBranchGraph } from "./git-branch-graph";
 
 const readingSection = `${projectClasses.section} [&>:not(h3)]:max-inline-192`;
 
 const title = "บทเรียน Git และ Gitflow";
-const intro = "ผมฝึกใช้ Git และการทำงานแบบ Gitflow ที่ CodeSmash โดยแบ่งงานลงในแต่ละสาขา ตรวจโค้ดก่อนรวม และแก้ข้อขัดแย้งเมื่อต้องรวมงานของทีม";
+const intro = "ผมฝึกใช้ Git และการทำงานแบบ Gitflow ที่ CodeSmash โดยแบ่งงานลงในแต่ละสาขา พักงานที่ยังทำไม่เสร็จด้วย stash ตรวจโค้ดก่อนรวม และแก้ข้อขัดแย้งเมื่อต้องรวมงานของทีม";
 
 const branches = [
   { name: "feature/*", description: "แยกจาก develop เพื่อให้แต่ละคนพัฒนาฟีเจอร์ของตัวเอง" },
@@ -36,6 +37,18 @@ const steps = [
   },
 ];
 
+const stashExample = [
+  "git status",
+  'git stash push -u -m "WIP: mobile blog layout"',
+  "git switch develop",
+  "git log -1 --oneline",
+  "git switch feature/blog-mobile",
+  "git stash list",
+  'git stash show --stat -u "stash@{0}"',
+  'git stash pop "stash@{0}"',
+  "git status",
+].join("\n");
+
 const conflict = [
   "<<<<<<< HEAD",
   ".blog-grid { gap: 12px; }",
@@ -58,6 +71,7 @@ export function GitWorkflowLesson() {
             </li>
           ))}
         </ol>
+        <GitBranchGraph />
       </section>
 
       <section className={readingSection} aria-labelledby="git-example">
@@ -72,6 +86,20 @@ export function GitWorkflowLesson() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className={readingSection} aria-labelledby="git-stash">
+        <h3 id="git-stash" className={projectClasses.sectionTitle}>พักงานชั่วคราวด้วย git stash</h3>
+        <p className={projectClasses.sectionIntro}>
+          ถ้ากำลังแก้ <code>blog.css</code> บน <code>feature/blog-mobile</code> แล้วต้องสลับไปดู commit ล่าสุดบน <code>develop</code> ให้ใช้ <code>git stash push</code> พักงานไว้ในเครื่องก่อนสร้าง commit ตัวเลือก <code>-u</code> เก็บไฟล์ใหม่ที่ Git ยังไม่ได้ติดตามด้วย และ <code>-m</code> ตั้งชื่อให้หาเจอง่ายเมื่อกลับมาทำต่อ
+        </p>
+        <CodeBlock language="bash" source={stashExample} />
+        <p className={projectClasses.sectionIntro}>
+          เมื่อกลับมาที่สาขาฟีเจอร์ ให้ใช้ <code>git stash list</code> ดูรายการและ <code>git stash show</code> ตรวจไฟล์ที่เก็บไว้ ในตัวอย่าง <code>{"stash@{0}"}</code> คือรายการล่าสุด ตรวจชื่อให้ตรงกับงานก่อนใช้ <code>git stash pop</code> ซึ่งนำการเปลี่ยนแปลงกลับมาและลบรายการเมื่อคืนงานสำเร็จ
+        </p>
+        <p className={projectClasses.sectionIntro}>
+          หากต้องการเก็บรายการไว้ใช้ซ้ำ ให้ใช้ <code>git stash apply</code> แทน ถ้า <code>pop</code> เกิด conflict รายการจะยังอยู่ ให้ใช้ <code>git status</code> ดูไฟล์ที่ต้องแก้ แล้วค่อยใช้ <code>git stash drop</code> กับรายการนั้นหลังตรวจว่างานกลับมาครบแล้ว
+        </p>
       </section>
 
       <section className={readingSection} aria-labelledby="git-conflict">
