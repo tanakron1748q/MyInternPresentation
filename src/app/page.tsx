@@ -7,7 +7,6 @@ import { ProjectDisclosures } from "@/components/project-disclosures";
 import { ProjectProblems } from "@/components/project-problems";
 import { ProjectTechStack } from "@/components/project-tech-stack";
 import { projectClasses } from "@/components/project-classes";
-import styles from "@/components/project-page.module.css";
 import { BetterStorageProject } from "./case-studies/better-storage/better-storage-project";
 import { CarCareAiProject } from "./case-studies/carcare-ai/carcare-ai-project";
 import { caseStudy } from "./case-studies/corporate-website/content";
@@ -34,7 +33,7 @@ const contentFlow = [
 
 export default function Home() {
   const content = (
-    <main id="main-content" className={`${styles.page} min-h-screen bg-white text-[1rem] leading-[1.7] text-(color:--home-ink)`} tabIndex={-1}>
+    <main id="main-content" className="portfolio-home min-h-screen bg-white text-[1rem] leading-[1.7] text-(color:--home-ink)" tabIndex={-1}>
       <div className="mx-auto w-[min(100%_-_2_*_var(--gutter),71.25rem)]">
         <CompanyProfile />
         <InternshipRole />
@@ -151,7 +150,7 @@ export default function Home() {
 
   return (
     <>
-      <a className={`skip-link ${styles.skipLink}`} href="#main-content">ข้ามไปยังเนื้อหา</a>
+      <a className="skip-link z-11!" href="#main-content">ข้ามไปยังเนื้อหา</a>
       <PortfolioNavbar />
       {content}
     </>

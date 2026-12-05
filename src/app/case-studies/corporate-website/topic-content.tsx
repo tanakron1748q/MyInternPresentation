@@ -2,7 +2,6 @@ import { MasonryPreview } from "@/components/masonry-preview";
 import type { caseStudy } from "./content";
 import { PayloadApiCode } from "./payload-api-code";
 import { PayloadSearchForm } from "./payload-search-form";
-import styles from "./topic-content.module.css";
 
 type Topic = (typeof caseStudy.topics)[number];
 
@@ -69,14 +68,14 @@ function TopicIllustration({ topic }: { topic: Exclude<Topic["id"], "payload-api
           <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] [align-items:end] gap-[clamp(0.5rem,2vw,1rem)]" aria-hidden="true">
             <div className={`${articleDevice} rounded-[calc(var(--radius-control)-2px)]`}>
               <div className={articleTitle} />
-              <div className={`${styles.articlePhoto} aspect-[2.45]`} />
+              <div className="case-study-article-photo aspect-[2.45]" />
               <div className={articleLine} />
               <div className={articleLine} />
               <div className={articleLine} />
             </div>
             <div className={`${articleDevice} rounded-xl`}>
               <div className={articleTitle} />
-              <div className={`${styles.articlePhoto} ${styles.phonePhoto} aspect-[1.05]`} />
+              <div className="case-study-article-photo case-study-phone-photo aspect-[1.05]" />
               <div className={articleLine} />
               <div className={articleLine} />
               <div className={articleLine} />

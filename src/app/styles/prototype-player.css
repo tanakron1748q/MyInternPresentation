@@ -1,31 +1,31 @@
-.tabs button:hover,
-.tabs button[aria-selected="true"] {
+.prototype-tabs button:hover,
+.prototype-tabs button[aria-selected="true"] {
   background: #fff;
   color: var(--home-ink);
 }
 
-.tabs button[aria-selected="true"] {
+.prototype-tabs button[aria-selected="true"] {
   border-block-end-color: var(--home-ink);
   font-weight: var(--weight-strong);
 }
 
-.tabs button:focus-visible {
+.prototype-tabs button:focus-visible {
   outline-offset: -5px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tabs button {
+  .prototype-tabs button {
     transition:
       background-color var(--motion-fast) var(--motion-ease),
       border-color var(--motion-fast) var(--motion-ease),
       color var(--motion-fast) var(--motion-ease);
   }
 
-  .copy {
+  .prototype-copy {
     animation: prototype-copy-enter var(--motion-fast) var(--motion-ease);
   }
 
-  .poster .play {
+  .prototype-poster .prototype-play {
     transition:
       background-color var(--motion-fast) var(--motion-ease),
       color var(--motion-fast) var(--motion-ease);
@@ -39,32 +39,32 @@
   }
 }
 
-.screen[data-playing="true"] {
+.prototype-screen[data-playing="true"] {
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
 
-.poster:focus-visible {
+.prototype-poster:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -6px;
 }
 
-.play span {
+.prototype-play span {
   border-block: 0.375rem solid transparent;
   border-inline-start: 0.5625rem solid currentColor;
 }
 
-.poster:hover .play {
+.prototype-poster:hover .prototype-play {
   background: #fff;
   color: var(--home-ink);
 }
 
-.actions .action:focus-visible {
+.prototype-actions .prototype-action:focus-visible {
   outline-color: #fff;
   outline-offset: -2px;
 }
 
-.action svg {
+.prototype-action svg {
   flex: none;
   inline-size: 1rem;
   block-size: 1rem;
@@ -75,25 +75,25 @@
   stroke-linejoin: round;
 }
 
-.enterFullscreen,
-.player:fullscreen .exitFullscreen {
+.prototype-enter-fullscreen,
+.prototype-player:fullscreen .prototype-exit-fullscreen {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
 }
 
-.exitFullscreen,
-.player:fullscreen .enterFullscreen {
+.prototype-exit-fullscreen,
+.prototype-player:fullscreen .prototype-enter-fullscreen {
   display: none;
 }
 
-.player:fullscreen {
+.prototype-player:fullscreen {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   background: var(--home-ink);
 }
 
-.player:fullscreen .screen {
+.prototype-player:fullscreen .prototype-screen {
   min-block-size: 0;
   block-size: auto;
   aspect-ratio: auto;
@@ -101,7 +101,7 @@
   border-radius: 0;
 }
 
-.player:fullscreen .actions {
+.prototype-player:fullscreen .prototype-actions {
   border-radius: 0;
   padding-block-end: max(0.25rem, env(safe-area-inset-bottom));
 }

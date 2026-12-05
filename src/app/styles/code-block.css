@@ -1,4 +1,4 @@
-.theme {
+.code-block {
   --code-surface: #fcfaf4;
   --code-border: #e8e4d9;
   --code-text: #1f1f1f;
@@ -13,67 +13,41 @@
   color-scheme: light;
 }
 
-.header {
+.code-block-header {
   font: 300 0.8125rem/1.45 system-ui, var(--font-reading);
 }
 
-.copyButton {
-  --copy-size: 2.25rem;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  min-block-size: var(--copy-size);
-  min-inline-size: var(--copy-size);
-  padding: 0;
-  border: 0;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.copyButton:hover {
+.code-copy-button:hover {
   background: var(--code-hover);
   color: var(--code-text);
 }
 
-.copyButton:active {
+.code-copy-button:active {
   background: var(--code-active);
 }
 
-.copyButton[data-status="copied"] {
+.code-copy-button[data-status="copied"] {
   color: var(--code-success);
 }
 
-.copyButton[data-status="failed"] {
+.code-copy-button[data-status="failed"] {
   color: var(--code-error);
 }
 
-.copyStatus {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.theme :is(.copyButton, .code):focus-visible {
+.code-block :is(.code-copy-button, .code-block-source):focus-visible {
   outline: 2px solid var(--code-focus);
   outline-offset: -2px;
 }
 
-.copyIcon,
-.checkIcon {
+.code-copy-icon,
+.code-copy-check {
   position: relative;
   inline-size: 1rem;
   block-size: 1rem;
 }
 
-.copyIcon::before,
-.copyIcon::after {
+.code-copy-icon::before,
+.code-copy-icon::after {
   position: absolute;
   inline-size: 0.625rem;
   block-size: 0.625rem;
@@ -82,24 +56,24 @@
   content: "";
 }
 
-.copyIcon::before {
+.code-copy-icon::before {
   inset: 0 0 auto auto;
 }
 
-.copyIcon::after {
+.code-copy-icon::after {
   inset: auto auto 0 0;
   background: var(--code-surface);
 }
 
-.copyButton:hover .copyIcon::after {
+.code-copy-button:hover .code-copy-icon::after {
   background: var(--code-hover);
 }
 
-.copyButton:active .copyIcon::after {
+.code-copy-button:active .code-copy-icon::after {
   background: var(--code-active);
 }
 
-.checkIcon::before {
+.code-copy-check::before {
   position: absolute;
   inset: 0.125rem 0.25rem auto auto;
   inline-size: 0.375rem;
@@ -110,7 +84,7 @@
   content: "";
 }
 
-.errorIcon {
+.code-copy-error {
   display: grid;
   inline-size: 1rem;
   block-size: 1rem;
@@ -119,28 +93,28 @@
   border-radius: 50%;
 }
 
-.errorIcon::before {
+.code-copy-error::before {
   font-weight: 600;
   line-height: 1;
   content: "!";
 }
 
 /* Only the code area scrolls, keeping the language and Copy control visible. */
-.code {
+.code-block-source {
   font: 0.75rem/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   tab-size: 4;
 }
 
-.code code {
+.code-block-source code {
   font: inherit;
 }
 
-.code span {
+.code-block-source span {
   color: var(--token-light, inherit);
 }
 
 @media (prefers-color-scheme: dark) {
-  .theme {
+  .code-block {
     --code-surface: #282a36;
     --code-border: #3d4050;
     --code-text: #f8f8f2;
@@ -153,39 +127,33 @@
     color-scheme: dark;
   }
 
-  .code span {
+  .code-block-source span {
     color: var(--token-dark, inherit);
   }
 }
 
-@media (pointer: coarse) {
-  .copyButton {
-    --copy-size: 2.75rem;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .copyButton,
-  .copyIcon::after {
+  .code-copy-button,
+  .code-copy-icon::after {
     transition: color var(--motion-fast) var(--motion-ease),
       background-color var(--motion-fast) var(--motion-ease);
   }
 
-  .copyButton > :is(.copyIcon, .checkIcon, .errorIcon) {
+  .code-copy-button > :is(.code-copy-icon, .code-copy-check, .code-copy-error) {
     transition: transform var(--motion-fast) var(--motion-ease);
   }
 
-  .copyButton:active > :is(.copyIcon, .checkIcon, .errorIcon) {
+  .code-copy-button:active > :is(.code-copy-icon, .code-copy-check, .code-copy-error) {
     transform: scale(0.88);
   }
 
-  .copyButton[data-status="copied"] > .checkIcon,
-  .copyButton[data-status="failed"] > .errorIcon {
-    animation: copy-feedback 220ms var(--motion-ease) both;
+  .code-copy-button[data-status="copied"] > .code-copy-check,
+  .code-copy-button[data-status="failed"] > .code-copy-error {
+    animation: code-copy-feedback 220ms var(--motion-ease) both;
   }
 }
 
-@keyframes copy-feedback {
+@keyframes code-copy-feedback {
   from {
     opacity: 0;
     transform: scale(0.7);

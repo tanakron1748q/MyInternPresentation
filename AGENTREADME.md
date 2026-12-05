@@ -25,7 +25,7 @@
 - ระบุชื่อโมเดลและวิธีใช้งาน AI ตามข้อมูลของแต่ละโปรเจกต์ เช่น **Claude Sonnet 5 · Chat** เมื่อใช้งานผ่านหน้าแชต
 - ใช้ [CodeBlock](src/components/code-block.tsx) แสดงตัวอย่างโค้ด โดยระบุภาษาในหัวแถบ คงข้อความต้นฉบับสำหรับปุ่ม Copy และใช้ Shiki แยกสีตามโหมดสว่างหรือมืด
 - ใช้ Tailwind utilities ใน JSX สำหรับระยะ สี ขนาดตัวอักษร และเลย์เอาต์ responsive โดยใช้คลาสร่วมจาก [project-classes.ts](src/components/project-classes.ts) กับหน้าแรกและส่วนแสดงโปรเจกต์
-- ใช้ [project-page.module.css](src/components/project-page.module.css) สำหรับกฎการเลื่อนตามลิงก์และแอนิเมชันของลิงก์และรายการเปิด–ปิด ใช้ [globals.css](src/app/globals.css) สำหรับฟอนต์ ตัวแปรธีม และสไตล์พื้นฐานของเว็บ
+- ใช้ [globals.css](src/app/globals.css) สำหรับฟอนต์ ตัวแปรธีม และสไตล์พื้นฐานของเว็บ ส่วนกฎเฉพาะของคอมโพเนนต์ เช่น แอนิเมชันรายการเปิด–ปิด อยู่ใน [src/app/styles](src/app/styles) และจำกัดขอบเขตด้วยคลาสของคอมโพเนนต์
 
 ## ตรวจงานก่อนส่ง
 

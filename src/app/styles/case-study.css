@@ -1,0 +1,20 @@
+.case-study-topic a {
+  color: #151515;
+}
+
+.case-study-topic a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.case-study-topic :focus-visible {
+  outline-color: #151515;
+}
+
+.case-study-article-photo {
+  background: #ddd url("../../../public/case-studies/codesmash/masonry.jpg") left 46% / 207% auto no-repeat;
+}
+
+.case-study-phone-photo {
+  background-position: 10% center;
+  background-size: auto 115%;
+}

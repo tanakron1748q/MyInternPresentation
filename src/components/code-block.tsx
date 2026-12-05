@@ -2,7 +2,6 @@ import { Fragment, type CSSProperties } from "react";
 import { codeToTokensWithThemes, type BundledLanguage, type ThemeRegistrationRaw } from "shiki";
 import dracula from "shiki/themes/dracula.mjs";
 import { CopyCodeButton } from "./copy-code-button";
-import styles from "./code-block.module.css";
 
 const darkTheme: ThemeRegistrationRaw = {
   ...dracula,
@@ -48,12 +47,12 @@ export async function CodeBlock({ language, source }: {
   });
 
   return (
-    <figure className={`${styles.theme} mbs-2.5 flex min-inline-0 max-inline-full flex-col overflow-hidden rounded-xl border border-(--code-border) bg-(--code-surface) text-(--code-text)`}>
-      <figcaption className={`${styles.header} flex items-center justify-between gap-2 border-be border-(--code-border) py-0.5 ps-(--code-gutter) pe-[calc(var(--code-gutter)-0.5rem)] text-(--code-muted)`} lang="en">
+    <figure className="code-block mbs-2.5 flex min-inline-0 max-inline-full flex-col overflow-hidden rounded-xl border border-(--code-border) bg-(--code-surface) text-(--code-text)">
+      <figcaption className="code-block-header flex items-center justify-between gap-2 border-be border-(--code-border) py-0.5 ps-(--code-gutter) pe-[calc(var(--code-gutter)-0.5rem)] text-(--code-muted)" lang="en">
         <span>{language}</span>
         <CopyCodeButton source={source} />
       </figcaption>
-      <pre className={`${styles.code} m-0 min-inline-0 max-h-[min(32rem,65svh)] overflow-auto px-(--code-gutter) pt-3.5 pb-4 whitespace-pre`} tabIndex={0} role="region" aria-label={`Code: ${language}`}>
+      <pre className="code-block-source m-0 min-inline-0 max-h-[min(32rem,65svh)] overflow-auto px-(--code-gutter) pt-3.5 pb-4 whitespace-pre" tabIndex={0} role="region" aria-label={`Code: ${language}`}>
         <code>{lines.map((tokens, index) => (
           <Fragment key={index}>
             {index > 0 && "\n"}
