@@ -10,6 +10,7 @@ import { projectClasses } from "@/components/project-classes";
 import { BetterStorageProject } from "./case-studies/better-storage/better-storage-project";
 import { CarCareAiProject } from "./case-studies/carcare-ai/carcare-ai-project";
 import { caseStudy } from "./case-studies/corporate-website/content";
+import { PortfolioDataFlow } from "./case-studies/corporate-website/portfolio-data-flow";
 import { TopicContent } from "./case-studies/corporate-website/topic-content";
 import { GobbletProject } from "./case-studies/gobblet/gobblet-project";
 import { PrototypeProject } from "./case-studies/prototypes/prototype-project";
@@ -104,7 +105,10 @@ export default function Home() {
             id,
             title,
             content: description ? (
-              <p className={projectClasses.sectionIntro}>{description}</p>
+              <>
+                <p className={projectClasses.sectionIntro}>{description}</p>
+                {id === "figma-design" ? <PortfolioDataFlow /> : null}
+              </>
             ) : (
               <div className={projectClasses.developmentWork}>
                 <div>
