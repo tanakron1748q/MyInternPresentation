@@ -1,0 +1,79 @@
+.portfolio-home {
+  --home-ink: #151515;
+  --home-muted: #555;
+  --home-line: #d6d6d6;
+  --home-wash: #f3f3f3;
+}
+
+html:has(.portfolio-home) {
+  --portfolio-navbar-height: 4rem;
+  scroll-padding-block-start: var(--portfolio-navbar-height);
+}
+
+.project-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-disclosure-summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.project-disclosure-summary:hover,
+.project-disclosure[open] > .project-disclosure-summary {
+  background: var(--home-wash);
+}
+
+.project-disclosure-chevron {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.project-disclosure[open] > .project-disclosure-summary .project-disclosure-chevron {
+  transform: translateY(25%) rotate(225deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-hero-link[href^="#"] > span[aria-hidden="true"] {
+    display: inline-block;
+    transition: translate var(--motion-fast) var(--motion-ease);
+  }
+
+  .project-hero-link[href^="#"]:is(:hover, :focus-visible) > span[aria-hidden="true"] {
+    translate: 0 0.2em;
+  }
+
+  .project-disclosure-summary {
+    transition: background-color var(--motion-fast) var(--motion-ease);
+  }
+
+  .project-disclosure-chevron {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .project-disclosure::details-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 0fr;
+      transition:
+        grid-template-rows 280ms var(--motion-ease),
+        content-visibility 280ms allow-discrete;
+    }
+
+    .project-disclosure[open]::details-content {
+      grid-template-rows: 1fr;
+    }
+
+    .project-disclosure-body {
+      min-block-size: 0;
+      overflow: clip;
+    }
+
+    .project-disclosure:not([open]) > .project-disclosure-body {
+      interactivity: inert;
+    }
+  }
+}

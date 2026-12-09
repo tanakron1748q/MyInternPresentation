@@ -1,0 +1,107 @@
+.prototype-tabs button:hover,
+.prototype-tabs button[aria-selected="true"] {
+  background: #fff;
+  color: var(--home-ink);
+}
+
+.prototype-tabs button[aria-selected="true"] {
+  border-block-end-color: var(--home-ink);
+  font-weight: var(--weight-strong);
+}
+
+.prototype-tabs button:focus-visible {
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prototype-tabs button {
+    transition:
+      background-color var(--motion-fast) var(--motion-ease),
+      border-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+
+  .prototype-copy {
+    animation: prototype-copy-enter var(--motion-fast) var(--motion-ease);
+  }
+
+  .prototype-poster .prototype-play {
+    transition:
+      background-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+}
+
+@keyframes prototype-copy-enter {
+  from {
+    opacity: 0.7;
+    translate: 0 0.25rem;
+  }
+}
+
+.prototype-screen[data-playing="true"] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.prototype-poster:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+.prototype-play span {
+  border-block: 0.375rem solid transparent;
+  border-inline-start: 0.5625rem solid currentColor;
+}
+
+.prototype-poster:hover .prototype-play {
+  background: #fff;
+  color: var(--home-ink);
+}
+
+.prototype-actions .prototype-action:focus-visible {
+  outline-color: #fff;
+  outline-offset: -2px;
+}
+
+.prototype-action svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prototype-enter-fullscreen,
+.prototype-player:fullscreen .prototype-exit-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.prototype-exit-fullscreen,
+.prototype-player:fullscreen .prototype-enter-fullscreen {
+  display: none;
+}
+
+.prototype-player:fullscreen {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--home-ink);
+}
+
+.prototype-player:fullscreen .prototype-screen {
+  min-block-size: 0;
+  block-size: auto;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.prototype-player:fullscreen .prototype-actions {
+  border-radius: 0;
+  padding-block-end: max(0.25rem, env(safe-area-inset-bottom));
+}
